@@ -775,9 +775,9 @@ update(); renderSample();
 </script>
 <script>
 (()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
-function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';}
+function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.style.visibility=t==='main'?'':'hidden';}
 const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
-B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,document.querySelector('.tabbar').offsetTop);});
+B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
 addEventListener('hashchange',()=>show(cur()));show(cur());})();
 </script>
 <script type="module" src="custom/designer.js"></script>
