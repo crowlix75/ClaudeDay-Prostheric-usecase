@@ -132,7 +132,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </style>
 </head>
 <body>
-<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="home" aria-selected="true">Home</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Concepts</span><button role="tab" data-tab="main" aria-selected="false">Concepts &amp; tools</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Analysis</span><button role="tab" data-tab="walk" aria-selected="false">Walk analysis</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Daily use</span><button role="tab" data-tab="prototype" aria-selected="false">Mobile app</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="home" aria-selected="true">Home</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Concepts</span><button role="tab" data-tab="main" aria-selected="false">Concepts &amp; tools</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Analysis</span><button role="tab" data-tab="walk" aria-selected="false">Walk analysis</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Daily use</span><button role="tab" data-tab="prototype" aria-selected="false">Mobile app</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button><button role="tab" data-tab="pods" aria-selected="false">Next: Stryd pods</button></div></div>
 <nav class="nav subnav" aria-label="Sections on this tab"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 <section class="band" id="home" hidden><div class="in">
 
@@ -479,14 +479,17 @@ addEventListener('DOMContentLoaded',gallery);setTimeout(gallery,0);})();
 <h2>User App Prototype: Gait Check, a phone app that spots alignment drift and guides safe self-tuning</h2>
 <p class="lede">No sensors to buy: the phone films the walk and listens to how it feels. Baseline video is recorded at the prosthetist's alignment session. Self-tuning only happens within limits the prosthetist sets. All numbers are sample data.</p>
 <div class="protoRow">
-<div class="phone"><iframe id="protoFrame" src="prototype/Main.dc.html" title="Gait Check app prototype" width="390" height="844" loading="lazy"></iframe></div>
+<div class="phone"><iframe id="protoFrame" src="prototype/Main.dc.html" title="Gait Check app prototype" width="390" height="844" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
 <div class="protoSide">
 <h3>Screens</h3>
 <div class="protoBtns" id="protoBtns"><button data-scr="Main.dc.html">1. Home</button><button data-scr="Check.dc.html">2. Start a check</button><button data-scr="Video.dc.html">3. Film your walk</button><button data-scr="Voice.dc.html">4. Say how it feels</button><button data-scr="Result.dc.html">5. Check result</button><button data-scr="Tune.dc.html">6. Self-tune step by step</button><button data-scr="Tuned.dc.html">7. Tuning result</button><button data-scr="Report.dc.html">8. Share with prosthetist</button><button data-scr="Leg.dc.html">9. My leg: adjuster options</button></div>
-<p class="note">Click through the app inside the phone, or jump to a screen with the buttons.</p>
+<p><button type="button" class="pri" id="protoFs">Play fullscreen</button></p>
+<style>.phone:fullscreen{width:100vw;max-width:none;height:100vh;border:0;border-radius:0;background:#0f1317;display:flex;align-items:center;justify-content:center}.phone:fullscreen iframe{flex:none;transform-origin:center}</style>
+<script>(()=>{const ph=document.querySelector('#prototype .phone'),fr=document.getElementById('protoFrame');document.getElementById('protoFs').onclick=()=>(ph.requestFullscreen||ph.webkitRequestFullscreen).call(ph);
+const fit=()=>{const on=document.fullscreenElement===ph;fr.style.transform=on?'scale('+Math.min(innerHeight/844,innerWidth/390)+')':'';};document.addEventListener('fullscreenchange',fit);addEventListener('resize',fit)})()</script><p class="note">Click through the app inside the phone, or jump to a screen with the buttons.</p>
 <h3>Safety guardrails</h3>
 <ol class="steps">
-<li>The prosthetist decides which screw can be turned and how far (here: foot angle, max 2 quarter turns each way).</li>
+<li>The prosthetist decides which dial can be turned and how far (here: foot angle, max 2 clicks each way, 1° per click).</li>
 <li>One small step at a time, then a check walk.</li>
 <li>If the walk gets worse, the app asks you to undo.</li>
 <li>Past the safe range, tuning locks and the app sends you to the clinic.</li>
@@ -689,6 +692,170 @@ addEventListener('DOMContentLoaded',gallery);setTimeout(gallery,0);})();
 <p class="note">Paste a design JSON into the prompt box and press Generate to load it.</p>
 </div>
 </div>
+</div></section>
+<section class="band" id="pods" hidden><div class="in">
+<h2>Next iteration: Stryd foot pods for continuous observation</h2>
+<p class="lede" style="max-width:75ch">The app's video check is a snapshot: it sees the alignment on the day the patient films. The patient told us alignment is lost after a couple of weeks, when the floor, shoes, weight or body change. Foot pods watch every step, all day, so they can catch that drift early and confirm that a click adjustment really helped. This tab explores Stryd, the running pod, as the off-the-shelf way to try this, and says plainly where it falls short for a prosthesis.</p>
+
+<div class="read" style="max-width:900px">
+<div class="kpi"><b>8 g</b><span>per pod, clips to the shoe laces</span></div>
+<div class="kpi"><b>2 pods</b><span>"Stryd Duo": left vs. right balance metrics</span></div>
+<div class="kpi"><b>~€330</b><span>single pod list price (often discounted)</span></div>
+<div class="kpi"><b>~€660</b><span>Duo list price; ~$399 at launch offer</span></div>
+<div class="kpi"><b>~1 month</b><span>battery for a typical running schedule</span></div>
+</div>
+<p class="note" style="margin-top:8px">Prices from the5krunner spec page and Stryd's launch post (Oct 2025); Stryd's membership is $14.99 or €13.99 per month. Check stryd.com before quoting a figure: launch offers and regions differ.</p>
+
+<h3 style="margin-top:28px">Where the pods sit in the loop</h3>
+<div class="podloop">
+<div class="card pod"><span class="pill pendp">Pods</span><h3>1 · Detect</h3><p>Pods log every step. The app compares this week with the baseline from the prosthetist's alignment session and flags drift, e.g. the prosthetic side's stance getting shorter.</p></div>
+<div class="card"><span class="pill">App · language</span><h3>2 · Describe</h3><p>The app asks how it feels, in the patient's own words: "pressure on the front of the shin", "I'm tipping outwards".</p></div>
+<div class="card"><span class="pill">App · video</span><h3>3 · Diagnose</h3><p>A short phone video measures what pods can't: pylon tilt and load line. Words + video point to the cause.</p></div>
+<div class="card"><span class="pill">Click adjuster</span><h3>4 · Adjust</h3><p>The app suggests one indexed step, e.g. "two clicks back on the foot", within the limits the prosthetist set.</p></div>
+<div class="card pod"><span class="pill pendp">Pods</span><h3>5 · Confirm</h3><p>Over the next day of normal walking the pods check that the balance is back inside the baseline band. If not, undo or go to the clinic.</p></div>
+</div>
+<p class="note">Without pods, steps 1 and 5 rely on the patient noticing a problem and remembering to film again. With pods, the app starts the check itself and the result is measured on hundreds of real steps, not 4–5 strides in front of a camera.</p>
+
+<h3 style="margin-top:28px">Explore: catching drift with sample data</h3>
+<div class="drift">
+<div><svg id="driftSvg" viewBox="0 0 720 300" class="gc" role="img" aria-label="Sample: daily stance-time balance over 28 days with baseline band, drift and recovery"></svg></div>
+<div class="panel">
+<div class="psl"><label for="dThr">Flag when outside baseline band by <output id="dThrO"></output></label><input type="range" id="dThr" min="0.5" max="4" step="0.5" value="1.5"></div>
+<div class="psl"><label for="dDays">…for this many days in a row <output id="dDaysO"></output></label><input type="range" id="dDays" min="1" max="5" step="1" value="2"></div>
+<div class="btns"><button type="button" class="pri" data-sc="shoes">New shoes (day 13)</button><button type="button" data-sc="weight">Slow weight gain</button><button type="button" data-sc="noise">No real change</button></div>
+<p class="status" id="dStat"></p>
+<p class="note" id="dNote"></p>
+</div>
+</div>
+<p class="note">Sample data, not patient data. Line: daily median of stance-time balance (prosthetic vs. sound side, %; negative = shorter on the prosthesis, which is typical). Grey band: baseline week after the prosthetist's alignment, mean ± 2 SD. Red dots: days outside the band by more than the threshold. A low threshold flags early but also on ordinary bad days; a high one waits longer. The "No real change" case shows how often a threshold raises a false alarm.</p>
+
+<h3 style="margin-top:28px">What a Stryd pod measures, and what it means for a prosthesis user</h3>
+<div class="scroll"><table class="wt podt"><thead><tr><th>Metric</th><th>Pods needed</th><th>Use for alignment</th><th>Confidence when walking with a prosthesis</th></tr></thead><tbody>
+<tr><td><b>Cadence, step count, pace</b></td><td>1</td><td>Activity and wear time. Context: only compare days at similar walking speed.</td><td><span class="pill okp">good</span> Cadence was valid when walking (Gait &amp; Posture 2021).</td></tr>
+<tr><td><b>Ground contact (stance) time</b></td><td>1</td><td>Shorter prosthetic stance = the patient leaves the prosthesis early (see the Walk analysis tab: 0.44–0.61 of the sound side).</td><td><span class="pill">weak</span> Overestimated in every walking condition tested; not valid as an absolute value.</td></tr>
+<tr><td><b>Ground contact time balance</b></td><td>2 (Duo)</td><td>The key drift signal: how much longer one foot stays on the ground, in %.</td><td><span class="pill pendp">to test</span> A trend against the patient's own baseline may still work even if absolute values are biased. Not validated for walking or prostheses.</td></tr>
+<tr><td><b>Impact loading rate balance</b></td><td>2 (Duo)</td><td>Harder landing on one side; may track a foot set too far forward/back or a stiff heel.</td><td><span class="pill pendp">to test</span> Built from running impact; a carbon foot has no ankle, so its pattern differs from a human foot.</td></tr>
+<tr><td><b>Vertical oscillation balance, leg spring stiffness balance</b></td><td>2 (Duo)</td><td>Running-specific; little direct meaning for walking alignment.</td><td><span class="pill">weak</span> Defined for running bounce; skip for now.</td></tr>
+<tr><td><b>Running power</b></td><td>1</td><td>None for alignment.</td><td><span class="pill">n/a</span></td></tr>
+<tr><td><b>Pylon tilt, load line, socket angle</b></td><td>—</td><td>The actual alignment angles.</td><td><span class="pill">no</span> A shoe pod can't see them. Video stays, or an IMU on the pylon.</td></tr>
+<tr><td><b>Point pressure in the socket</b></td><td>—</td><td>The patient's definition of a perfect fit: no point pressure, smooth walk.</td><td><span class="pill">no</span> Only the patient's words (step 2) or a pressure liner.</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:28px">Where to put the pods on a below-knee user</h3>
+<div class="drift">
+<svg viewBox="0 0 360 380" class="gc podfig" role="img" aria-label="Pod placement: sound-side shoe, prosthetic shoe, pylon and pelvis">
+<g fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round">
+<path d="M150 60 L150 150"/><path d="M135 150 L215 150"/>
+<path d="M140 150 L132 245 L128 330"/><path d="M128 330 L98 342 L158 342 Z"/>
+<path d="M205 150 L212 225"/>
+</g>
+<path d="M200 220 L224 220 L220 262 L206 262 Z" fill="var(--skin)" stroke="var(--ti)"/>
+<rect x="208" y="262" width="12" height="16" fill="var(--blue)"/>
+<line x1="214" y1="278" x2="214" y2="328" stroke="var(--carb)" stroke-width="6"/>
+<path d="M200 328 L246 328 L246 342 L194 342 Z" fill="var(--carb)"/>
+<circle cx="150" cy="40" r="16" fill="none" stroke="var(--ti)" stroke-width="3"/>
+<g font-size="12">
+<circle cx="140" cy="335" r="7" fill="var(--ok)"/><text x="40" y="370">① sound shoe</text>
+<circle cx="226" cy="334" r="7" fill="#c08a00"/><text x="214" y="370">② prosthetic shoe</text>
+<circle cx="214" cy="300" r="7" fill="#a855f7"/><text x="232" y="304">③ pylon</text>
+<circle cx="175" cy="150" r="7" fill="var(--mut)"/><text x="226" y="154">④ pelvis / belt</text>
+</g>
+</svg>
+<div>
+<ol class="steps">
+<li><b>Sound-side shoe</b> <span class="pill okp">works as designed</span>. Stryd reads a human foot here. This is the reference side.</li>
+<li><b>Prosthetic shoe</b> <span class="pill pendp">to test</span>. The pod clips on fine, but Stryd's algorithm expects an ankle and a rolling human foot. A carbon foot bends differently, so values are biased. As long as the bias stays constant, the balance against the patient's own baseline can still show drift.</li>
+<li><b>Pylon</b> <span class="pill">not Stryd</span>. The best place for alignment: an IMU here gives pylon tilt in every stance phase, i.e. the video measurement on every step. Stryd isn't made for it and gives no raw data, so this needs an open IMU (see below).</li>
+<li><b>Pelvis</b> <span class="pill">not Stryd</span>. Hip drop and trunk sway (what the walk clips showed). The phone in a belt pocket could do this for free.</li>
+</ol>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Stryd vs. other sensors</h3>
+<div class="scroll"><table class="wt podt"><thead><tr><th>Option</th><th>Ready to use</th><th>Raw data / own algorithm</th><th>All-day wear</th><th>Fits which placement</th><th>Cost</th></tr></thead><tbody>
+<tr class="rec"><td><b>Stryd Duo</b><br><span class="note">2 shoe pods + app</span></td><td>Yes, today. Phone app, cloud dashboard (PowerCenter).</td><td>No public API, no raw IMU. Export as FIT/CSV by email link.</td><td>~1 month battery; made for runs, not all-day walking logs.</td><td>① ②</td><td>~€660 list + €13.99/month</td></tr>
+<tr><td><b>Movella DOT</b><br><span class="note">research IMU</span></td><td>SDK for Android, iOS, Python; you write the gait logic.</td><td>Yes, streams up to 60 Hz.</td><td>~8 h per charge, 11 g.</td><td>① ② ③ ④</td><td>Price on request (5-sensor kits)</td></tr>
+<tr><td><b>MbientLab MetaMotionS</b><br><span class="note">open IMU</span></td><td>Open-source APIs (Swift, Java, JS…), on-board logging.</td><td>Yes.</td><td>Logs to memory; battery depends on rate.</td><td>① ② ③ ④</td><td>Check vendor</td></tr>
+<tr><td><b>Sensor in the coupling</b><br><span class="note">concept E</span></td><td>No, our own product step.</td><td>Yes, and it knows each click position.</td><td>Always on, part of the leg.</td><td>③ + coupling angle</td><td>Part of concept E estimate</td></tr>
+<tr><td><b>Phone only</b><br><span class="note">pocket</span></td><td>Yes, sensors already there.</td><td>Yes (motion APIs).</td><td>Whenever carried.</td><td>④ roughly</td><td>€0</td></tr>
+</tbody></table></div>
+
+<div class="cols" style="margin-top:24px">
+<div class="card bad"><h3>Limits and open questions</h3><ul>
+<li><b>Built for runners.</b> All metrics and the algorithm target running. The one walking study found cadence valid but ground contact time overestimated in every walking condition.</li>
+<li><b>No study on prosthesis users.</b> We found no validation of Stryd with a prosthetic foot. General IMU studies with transtibial users show stance time can match motion capture, which supports the idea but not this device.</li>
+<li><b>Closed data.</b> Stryd's algorithms are proprietary and there is no raw-data API, so the app could only read exported files, not live data.</li>
+<li><b>Walk context.</b> Speed, slopes, stairs and new shoes all change the numbers. The app must compare like with like (cadence band, level walking) before it calls something drift.</li>
+<li><b>Health data and regulation.</b> Stryd stores data in its own cloud; gait data of a patient is health data under GDPR. Once the app flags alignment problems, it is likely medical-device software under the MDR.</li>
+</ul></div>
+<div class="card good"><h3>Recommendation: three steps</h3><ol>
+<li><b>Pilot (weeks):</b> one Stryd Duo, pod ① on the sound shoe and ② on the prosthetic shoe. Record a baseline week right after a prosthetist alignment. Use only cadence and ground-contact-time balance as a <i>trend against baseline</i>, never as absolute values.</li>
+<li><b>Validate:</b> in the same sessions, film the walk with the app. Check that when the video shows a misalignment (e.g. Clip 1 vs. Clip 2), the pod balance moves the same way. If it does, pods can trigger the video check.</li>
+<li><b>Own sensor:</b> move to an open IMU on the pylon ③ (raw data, pylon tilt every step), and long term into the coupling itself (concept E), so the leg knows its click setting and its walk.</li>
+</ol></div>
+</div>
+
+<h3 style="margin-top:28px">Pilot test protocol</h3>
+<ol class="steps">
+<li>Prosthetist aligns the leg; patient walks with both pods for 7 days of normal life. This is the baseline band.</li>
+<li>In the clinic, set three known misalignments within the safe envelope (e.g. foot 5 mm out, 2 clicks plantarflexion, 2 clicks dorsiflexion). Each time: 10 m walkway, 8+ strides at a metronome pace, pods + side and front video.</li>
+<li>Compare: does GCT balance and impact balance move outside the baseline band for each misalignment, and in a consistent direction?</li>
+<li>Back to the aligned setting, then 4 weeks at home. Log shoes, weight and any discomfort in the app. See whether real drift shows up in the pods before the patient reports it.</li>
+</ol>
+
+<h3 style="margin-top:28px">Sources for this tab</h3>
+<div class="src">
+<p><a href="https://blog.stryd.com/2025/10/07/introducing-stryd-5-0-stryd-duo-5-0-and-stryd-adaptive-training/">Stryd 5.0, Duo 5.0 and Adaptive Training (Stryd blog, Oct 2025)</a></p>
+<p><a href="https://the5krunner.com/specs/stryd/5-0/">Stryd 5.0 specs and prices (the5krunner)</a></p>
+<p><a href="https://help.stryd.com/en/articles/12474550-faq-stryd-5-0-stryd-duo-5-0-adaptive-training-stryd-membership-price-update">Stryd FAQ: membership price</a></p>
+<p><a href="https://help.stryd.com/en/articles/8548514-understanding-the-new-stryd-duo-metrics">Stryd Duo balance metrics (Stryd help)</a></p>
+<p><a href="https://blog.stryd.com/2026/05/12/using-stryd-duo-data-as-a-fatigue-signal/">Using Stryd Duo data as a fatigue signal (Stryd blog, 2026)</a></p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/34896839/">Reliability and validity of the Stryd power meter during walking (Gait &amp; Posture 2021)</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7404478">Stryd metrics: proprietary algorithms (PMC7404478)</a></p>
+<p><a href="https://intercom.help/stryd/en/articles/6879381">Stryd data export, FIT/CSV (Stryd help)</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8468528">IMU vs. motion capture in lower-limb prosthesis users (pilot, PMC8468528)</a></p>
+<p><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8747521/">Single wearable sensor, gait and pelvis asymmetry in amputees (PMC8747521)</a></p>
+<p><a href="https://movella.com/xsens-dot">Movella DOT</a> · <a href="https://mbientlab.com/metamotions/">MbientLab MetaMotionS</a></p>
+</div>
+
+<style>
+.podloop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 0 8px}
+.podloop .card{padding:12px}.podloop .card p{font-size:14px;margin:0}.podloop .card h3{margin:8px 0 4px}
+.podloop .card.pod{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+@media(max-width:900px){.podloop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drift{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:800px){.drift{grid-template-columns:minmax(0,1fr)}}
+.podfig{max-width:360px}.podfig text{fill:var(--ink)}
+.podt{min-width:760px}
+.psl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}.psl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<script>
+(()=>{const svg=document.getElementById('driftSvg'),thr=document.getElementById('dThr'),dys=document.getElementById('dDays'),st=document.getElementById('dStat'),nt=document.getElementById('dNote'),SB=[...document.querySelectorAll('#pods [data-sc]')];
+let sc='shoes';
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s/2147483647)-.5}}
+function data(k){const r=rnd(k==='noise'?7:k==='weight'?11:3),d=[];for(let i=0;i<28;i++){let v=-4+r()*1.6;
+if(k==='shoes'){if(i>=12&&i<17)v-=Math.min(4,(i-11)*1.1);if(i>=17)v-=3.8-Math.min(3.5,(i-16)*1.3)}
+if(k==='weight'&&i>=7)v-=(i-7)*0.16;
+if(k==='noise'&&(i===15||i===22))v-=2.2;d.push(v)}return d}
+const SCN={shoes:{adj:17,txt:'New shoes with a softer heel on day 13: the prosthetic stance gets shorter. After the flag, the app runs words + video and suggests two clicks; the adjustment on day 18 brings the balance back.'},weight:{adj:null,txt:'Slow weight gain over weeks: no single bad day, a steady slide. A rolling window catches it, but later than a sudden change.'},noise:{adj:null,txt:'No real change, only two ordinary bad days (tired, a long hill walk). A threshold that flags here would annoy the patient: these are false alarms.'}};
+function draw(){const d=data(sc),b=d.slice(0,7),m=b.reduce((a,x)=>a+x,0)/7,sd=Math.sqrt(b.reduce((a,x)=>a+(x-m)**2,0)/6),lo=m-2*sd,hi=m+2*sd,T=+thr.value,N=+dys.value;
+document.getElementById('dThrO').textContent=T.toFixed(1)+' pts';document.getElementById('dDaysO').textContent=N+(N>1?' days':' day');
+const X=i=>50+i*(650/27);const y=v=>30+((-1)-v)*(220/9);
+let s='';for(let g=-1;g>=-10;g-=3){s+=`<line x1="50" x2="706" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="44" y="${y(g)+4}" text-anchor="end">${g}%</text>`}
+s+=`<rect x="50" y="${y(hi)}" width="656" height="${y(lo)-y(hi)}" fill="var(--ti)" opacity=".18"/>`;
+s+=`<line x1="${X(6.5)}" x2="${X(6.5)}" y1="24" y2="254" stroke="var(--ti)" stroke-dasharray="4 4"/><text x="${X(3)}" y="22" text-anchor="middle">baseline week</text>`;
+let run=0,flag=null,out=[];d.forEach((v,i)=>{const o=i>=7&&(v<lo-T||v>hi+T);out.push(o);run=o?run+1:0;if(run>=N&&flag===null)flag=i});
+const adj=SCN[sc].adj;if(adj!==null&&flag!==null&&flag<adj){s+=`<line x1="${X(adj)}" x2="${X(adj)}" y1="24" y2="254" stroke="var(--blue)" stroke-width="2"/><text x="${X(adj)+4}" y="40">click adjustment</text>`}
+if(flag!==null)s+=`<line x1="${X(flag)}" x2="${X(flag)}" y1="24" y2="254" stroke="var(--red)" stroke-width="2"/><text x="${X(flag)-4}" y="58" text-anchor="end" style="fill:var(--red)">flag day ${flag+1}</text>`;
+s+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2.5" points="${d.map((v,i)=>X(i)+','+y(v)).join(' ')}"/>`;
+d.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${y(v)}" r="${out[i]?5:3}" fill="${out[i]?'var(--red)':'var(--blue)'}"/>`});
+for(let i=0;i<28;i+=7)s+=`<text x="${X(i)}" y="276" text-anchor="middle">day ${i+1}</text>`;
+s+=`<text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">GCT balance</text>`;
+svg.innerHTML=s;
+if(flag===null){st.className='status good';st.textContent='No flag raised.'}else{st.className='status '+(sc==='noise'?'bad':'good');st.textContent=sc==='noise'?`False alarm on day ${flag+1}.`:`Drift flagged on day ${flag+1}.`}
+nt.textContent=SCN[sc].txt}
+SB.forEach(b=>b.onclick=()=>{sc=b.dataset.sc;SB.forEach(x=>x.classList.toggle('pri',x===b));draw()});thr.oninput=draw;dys.oninput=draw;draw()})();
+</script>
 </div></section>
 <section class="band" id="sources"><div class="in">
 <h2>Sources</h2>
@@ -984,7 +1151,7 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['home','walk','gaitcmp','criteria','prototype','compare','custom'];
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['home','walk','gaitcmp','criteria','prototype','compare','custom','pods'];
 function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';if(window.setH)setH();}
 const cur=()=>{const h=location.hash.slice(1);return P.includes(h)?h:(!h?'home':'main');};
 B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='home'?location.pathname:'#'+(b.dataset.tab==='main'?'tools':b.dataset.tab));show(b.dataset.tab);window.scrollTo(0,0);});

@@ -17,30 +17,29 @@ a{color:#2457D6}a:hover{color:#1A3FA0}
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #14171F; display: flex; flex-direction: column; padding: 24px 20px 28px">
 <div style="display: flex; justify-content: space-between; align-items: center">
 <a href="Result.dc.html" aria-label="Close tuning" style="width: 44px; height: 44px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14171F" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
-<div style="font-size: 13px; font-weight: 600; color: #5B6170">Step {{stepNo}} of 5</div>
+<div style="font-size: 13px; font-weight: 600; color: #5B6170">Step {{stepNo}} of 4</div>
 </div>
-<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><div style="{{b.style}}"></div></sc-for>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><div style="{{b.style}}"></div></sc-for>
 </div>
 <h1 style="margin: 18px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">{{title}}</h1>
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #3D4250">{{body}}</p>
 <div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 18px; padding: 12px; display: flex; justify-content: center">
-<svg width="240" height="200" viewBox="0 0 300 250" role="img" aria-label="Top view of the ankle adapter with four adjuster screws: front, back, left and right">
+<svg width="240" height="200" viewBox="0 0 300 250" role="img" aria-label="Top view of the ankle adapter with the foot-angle click dial and its centre bolt">
 <text x="150" y="20" text-anchor="middle" font-size="12" fill="#5B6170" font-family="Inter, sans-serif">Front (toes)</text>
 <text x="150" y="244" text-anchor="middle" font-size="12" fill="#5B6170" font-family="Inter, sans-serif">Back (heel)</text>
 <rect x="80" y="45" width="140" height="160" rx="18" fill="#EEF0F4" stroke="#8A8F99" stroke-width="2"></rect>
-<rect x="110" y="85" width="80" height="80" rx="10" fill="#D9DDE4" stroke="#8A8F99" stroke-width="2"></rect>
-<text x="150" y="130" text-anchor="middle" font-size="11" fill="#3D4250" font-family="Inter, sans-serif">pylon</text>
-<circle cx="150" cy="58" r="14" fill="{{frontFill}}" stroke="#14171F" stroke-width="2"></circle>
-<path d="M144 58h12M150 52v12" stroke="#14171F" stroke-width="2"></path>
-<circle cx="150" cy="192" r="14" fill="{{backFill}}" stroke="#14171F" stroke-width="2"></circle>
-<path d="M144 192h12M150 186v12" stroke="#14171F" stroke-width="2"></path>
-<circle cx="93" cy="125" r="14" fill="{{sideFill}}" stroke="#14171F" stroke-width="2"></circle>
-<path d="M87 125h12M93 119v12" stroke="#14171F" stroke-width="2"></path>
-<circle cx="207" cy="125" r="14" fill="{{sideFill}}" stroke="#14171F" stroke-width="2"></circle>
-<path d="M201 125h12M207 119v12" stroke="#14171F" stroke-width="2"></path>
-<text x="236" y="62" font-size="12" font-weight="600" fill="#14171F" font-family="Inter, sans-serif">{{frontNote}}</text>
-<text x="236" y="196" font-size="12" font-weight="600" fill="#14171F" font-family="Inter, sans-serif">{{backNote}}</text>
+<circle cx="150" cy="125" r="62" fill="#FFFFFF" stroke="#8A8F99" stroke-width="2"></circle>
+<g stroke="#5B6170" stroke-width="2">
+<line x1="150" y1="66" x2="150" y2="76" transform="rotate(-40 150 125)"></line><line x1="150" y1="66" x2="150" y2="76" transform="rotate(-20 150 125)"></line><line x1="150" y1="63" x2="150" y2="79" stroke="#14171F" stroke-width="3"></line><line x1="150" y1="66" x2="150" y2="76" transform="rotate(20 150 125)"></line><line x1="150" y1="66" x2="150" y2="76" transform="rotate(40 150 125)"></line>
+</g>
+<text x="150" y="58" text-anchor="middle" font-size="10" fill="#5B6170" font-family="Inter, sans-serif">0</text>
+<g style="{{dialStyle}}"><path d="M150 82 L143 96 L157 96 Z" fill="#2457D6"></path></g>
+<circle cx="150" cy="125" r="18" fill="{{boltFill}}" stroke="#14171F" stroke-width="2"></circle>
+<path d="M142 125h16M150 117v16" stroke="#14171F" stroke-width="2"></path>
+<text x="150" y="172" text-anchor="middle" font-size="11" fill="#3D4250" font-family="Inter, sans-serif">centre bolt</text>
+<text x="226" y="70" font-size="12" font-weight="600" fill="#14171F" font-family="Inter, sans-serif">{{dialNote}}</text>
+<text x="226" y="130" font-size="12" font-weight="600" fill="#14171F" font-family="Inter, sans-serif">{{boltNote}}</text>
 </svg>
 </div>
 <div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 14px; padding: 12px 14px">
@@ -51,10 +50,10 @@ a{color:#2457D6}a:hover{color:#1A3FA0}
 <div style="position: absolute; left: 50%; top: 3px; width: 2px; height: 16px; background: #5B6170"></div>
 <div style="{{markerStyle}}"></div>
 </div>
-<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6170; margin-top: 2px"><span>Locked</span><span>2 turns back</span><span>Baseline</span><span>2 turns fwd</span><span>Locked</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6170; margin-top: 2px"><span>Locked</span><span>2 clicks back</span><span>Baseline</span><span>2 clicks fwd</span><span>Locked</span></div>
 </div>
 <sc-if value="{{showConfirm}}" hint-placeholder-val="{{ false }}">
-<label style="margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{confirmed}}" onChange="{{toggle}}" style="width: 22px; height: 22px; accent-color: #2457D6">All four screws are tight</label>
+<label style="margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{confirmed}}" onChange="{{toggle}}" style="width: 22px; height: 22px; accent-color: #2457D6">The centre bolt is tight</label>
 </sc-if>
 <div style="margin-top: auto; background: #FFF4EC; border: 1px solid #F3C9A8; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: #7C2D12">Stop and call your clinic if you feel pain, or the leg feels loose or unstable. You can always undo this change.</div>
 <div style="margin-top: 12px; display: grid; grid-template-columns: 1fr 2fr; gap: 10px">
@@ -74,27 +73,27 @@ class Component extends DCLogic {
   renderVals() {
     const O = '#F59E62', B = '#8FB0F0', N = '#FFFFFF';
     const steps = [
-      { title: 'Before you start', body: 'Your prosthetist has allowed home tuning of the foot angle only, up to two quarter turns either way. Past that, the app stops and sends you to the clinic. You can undo to your last good setting at any time.', f: N, b: N, s: N, fn: '', bn: '' },
-      { title: 'Loosen the front and back screws', body: 'Turn each one a half turn to the left. Leave the two side screws alone.', f: O, b: O, s: N, fn: 'Loosen ½ turn', bn: 'Loosen ½ turn' },
-      { title: 'Tilt the foot forward', body: 'Loosen the back screw a quarter turn more, then tighten the front screw a quarter turn. This tips the foot about 1°.', f: B, b: O, s: N, fn: 'Tighten ¼ turn', bn: 'Loosen ¼ turn' },
-      { title: 'Tighten all four screws', body: 'Tighten each screw firmly, in a cross pattern: front, back, left, right.', f: B, b: B, s: B, fn: 'Tighten', bn: 'Tighten' },
-      { title: 'Check your walk', body: 'Film a short walk and say how it feels. We compare both with your baseline and tell you if the change worked.', f: N, b: N, s: N, fn: '', bn: '' }
+      { title: 'Loosen the centre bolt', body: 'Use the key from your kit: one full turn to the left. The teeth lift apart just enough for the dial to turn. The foot cannot slip between clicks.', bolt: O, c: 0, dn: '', bn: 'Loosen 1 turn' },
+      { title: 'Turn the foot-angle dial 1 click forward', body: 'Turn the dial towards the toes until you hear and feel one click. This tips the foot forward by 1°.', bolt: O, c: 1, dn: '+1 click', bn: '' },
+      { title: 'Tighten the centre bolt', body: 'Turn the key to the right until it stops. The teeth now hold the foot at the new click.', bolt: B, c: 1, dn: '+1 click', bn: 'Tighten' },
+      { title: 'Check your walk', body: 'Film a short walk and say how it feels. We compare both with your baseline and tell you if the change worked.', bolt: N, c: 1, dn: '+1 click', bn: '' }
     ];
     const i = this.state.step, st = steps[i];
-    const pos = i >= 2 ? 1 : 0;
+    const pos = st.c;
     const left = 50 + pos * 12.5;
-    const showConfirm = i === 3, blocked = showConfirm && !this.state.confirmed;
+    const showConfirm = i === 2, blocked = showConfirm && !this.state.confirmed;
     return {
       stepNo: i + 1, title: st.title, body: st.body,
-      frontFill: st.f, backFill: st.b, sideFill: st.s, frontNote: st.fn, backNote: st.bn,
+      boltFill: st.bolt, dialNote: st.dn, boltNote: st.bn,
+      dialStyle: 'transform: rotate(' + (pos * 20) + 'deg); transform-origin: 150px 125px; transition: transform .3s',
       bars: steps.map((_, k) => ({ style: 'height: 6px; border-radius: 3px; background: ' + (k <= i ? '#2457D6' : '#D9DDE4') })),
-      rangeLabel: pos ? 'Now: 1 quarter turn forward' : 'Now: at baseline',
+      rangeLabel: pos ? 'Now: 1 click forward' : 'Now: at baseline',
       markerStyle: 'position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 9px; background: #2457D6; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #2457D6; left: calc(' + left + '% - 9px)',
       showConfirm, confirmed: this.state.confirmed,
       toggle: () => this.setState({ confirmed: !this.state.confirmed }),
-      isLast: i === 4, notLast: i !== 4,
+      isLast: i === 3, notLast: i !== 3,
       back: () => this.setState({ step: Math.max(0, i - 1) }),
-      next: () => { if (!blocked) this.setState({ step: Math.min(4, i + 1) }); },
+      next: () => { if (!blocked) this.setState({ step: Math.min(3, i + 1) }); },
       nextStyle: 'font-family: inherit; font-size: 16px; font-weight: 600; min-height: 52px; border-radius: 14px; border: none; cursor: pointer; color: #FFFFFF; background: ' + (blocked ? '#8A8F99' : '#14171F')
     };
   }

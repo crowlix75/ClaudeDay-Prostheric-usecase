@@ -44,7 +44,7 @@ a{color:#2457D6}a:hover{color:#1A3FA0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { phase: 'done' }; }
+  constructor(p) { super(p); this.state = { phase: 'idle' }; }
   renderVals() {
     const ph = this.state.phase;
     const rec = ph === 'rec';
