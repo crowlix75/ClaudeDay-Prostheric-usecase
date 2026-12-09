@@ -132,12 +132,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </style>
 </head>
 <body>
-<header class="band top"><div class="in">
-<h1>Free-Align: aligning a below-knee prosthesis from the patient, not from the catalogue</h1>
-<p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
-</div></header>
-
-<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="home" aria-selected="true">Home</button><button role="tab" data-tab="main" aria-selected="false">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="home" aria-selected="true">Home</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Concepts</span><button role="tab" data-tab="main" aria-selected="false">Concepts &amp; tools</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Analysis</span><button role="tab" data-tab="walk" aria-selected="false">Walk analysis</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><span class="tsep" aria-hidden="true"></span><span class="tgrp">Daily use</span><button role="tab" data-tab="prototype" aria-selected="false">Mobile app</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
 <nav class="nav subnav" aria-label="Sections on this tab"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 <section class="band" id="home" hidden><div class="in">
 
@@ -152,7 +147,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <figure class="sl-photo"><img src="docs/home/hero-walk.jpg" alt="Person walking outdoors with a below-knee prosthesis"></figure>
 </div>
 
-<div class="hs slide" data-title="Problem">
+<div class="hs slide hs-click" data-title="Problem" data-goto-sim title="Open the alignment simulator">
 <p class="sl-num">1 · The problem</p>
 <h3 class="sl-h">Every alignment starts at the same catalogue position, then reaches the patient by trial and error</h3>
 <div class="sl-body sl-2">
@@ -171,7 +166,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <div><b>5–9 M</b><span>worldwide <em>(low confidence: 20–40% of 23.1 M people with lower-limb loss)</em></span></div>
 </div>
 <p class="hs-src">Estimated number of leg-prosthesis users. Indicative ranges: Germany from published estimates, Europe extrapolated from WHO country surveys; actual worldwide use is unknown.</p>
-<a class="sl-open" href="#tools" data-goto="main" data-scroll="problem">Problem and literature →</a>
+<a class="sl-open" href="#tools" data-goto="main" data-scroll="sim">Open the alignment simulator →</a> <a class="sl-open" href="#tools" data-goto="main" data-scroll="problem">Problem and literature →</a>
 </div>
 
 <div class="hs slide" data-title="Solution concepts">
@@ -243,7 +238,8 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </div></section>
 <div class="hm-pbar" id="hmBar" hidden><button id="hmPrev" aria-label="Previous slide">←</button><span id="hmPos"></span><button id="hmNext" aria-label="Next slide">→</button><button id="hmExit">Exit (Esc)</button></div>
 <style>
-header.top[hidden]{display:none}
+.hs-click{cursor:pointer}.hs-click:hover{border-color:var(--blue)}body.presenting .hs-click{cursor:default}
+.tabbar{padding-inline:max(3vw,12px)}.tabbar button{padding:12px 9px}.tsep{flex:none;width:1px;align-self:stretch;margin:10px 4px;background:var(--line)}.tgrp{flex:none;align-self:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 2px 0 4px}
 #home>.in{display:grid;gap:28px}
 .hs{position:relative;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3.6vw,52px);display:flex;flex-direction:column;gap:clamp(12px,1.6vw,22px);min-height:min(56.25vw,760px);box-sizing:border-box;overflow:hidden}
 .sl-num{margin:0;font-size:clamp(13px,1.1vw,16px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
@@ -330,6 +326,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.querySelectorAll('#home [data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector('.tabbar [data-tab="'+a.dataset.goto+'"]').click();if(a.dataset.scroll)setTimeout(()=>document.getElementById(a.dataset.scroll)?.scrollIntoView(),30);}));
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadPhones();io.disconnect();}},{rootMargin:'300px'});io.observe(document.getElementById('hmPhones'));
 addEventListener('resize',fit);new ResizeObserver(fit).observe(document.getElementById('home'));
+document.querySelector('[data-goto-sim]').addEventListener('click',e=>{if(body.classList.contains('presenting')||e.target.closest('a'))return;document.querySelector('.tabbar [data-tab=main]').click();setTimeout(()=>document.getElementById('sim').scrollIntoView(),30);});
 addEventListener('DOMContentLoaded',gallery);setTimeout(gallery,0);})();
 </script>
 <section class="band" id="sim"><div class="in">
@@ -986,10 +983,10 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['home','walk','gaitcmp','criteria','prototype','compare','custom'],hdr=document.querySelector('header.top');
-function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';hdr.hidden=t==='home';if(window.setH)setH();}
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['home','walk','gaitcmp','criteria','prototype','compare','custom'];
+function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';if(window.setH)setH();}
 const cur=()=>{const h=location.hash.slice(1);return P.includes(h)?h:(!h?'home':'main');};
-B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='home'?location.pathname:'#'+(b.dataset.tab==='main'?'tools':b.dataset.tab));show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
+B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='home'?location.pathname:'#'+(b.dataset.tab==='main'?'tools':b.dataset.tab));show(b.dataset.tab);window.scrollTo(0,0);});
 window.setH=()=>{const r=document.documentElement.style,h=document.querySelector('.tabbar').offsetHeight,n=nav.hidden?0:nav.offsetHeight;r.setProperty('--tbh',h+'px');r.setProperty('--stk',(h+n+8)+'px')};setH();addEventListener('resize',setH);addEventListener('hashchange',()=>show(cur()));show(cur());})();
 </script>
 <script type="module" src="custom/designer.js"></script>
