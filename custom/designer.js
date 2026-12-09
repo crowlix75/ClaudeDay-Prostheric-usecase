@@ -254,6 +254,25 @@ function finishOverlay(g, d){
   }
 }
 
+const Y0=85, Y1=362, Y0_=Y0, Y1_=Y1;
+/* ---------- user picture ---------- */
+const pic={ img:null, on:'cover', size:70, y:72, plate:true };
+const COVER_CIRC=190, COVER_H=Y1_-Y0_; // mm, for aspect correction on the cover canvas
+function picRect(W, H, mmW, mmH){ // size in % of the visible width (≈ ⅓ of the circumference), keeps aspect in mm
+  const iw=pic.img.naturalWidth||pic.img.width, ih=pic.img.naturalHeight||pic.img.height;
+  const wMM=(mmW/3)*pic.size/100*1.6, hMM=Math.min(wMM*ih/iw, mmH*.9);
+  const w=hMM/(ih/iw)/mmW*W, h=hMM/mmH*H;
+  return { w, h, cy: H*(.08+.84*(1-pic.y/100)) };
+}
+function drawPic(g, a, cx, W, H, mmW, mmH, plateCol){
+  const r=picRect(W,H,mmW,mmH), x=cx-r.w/2, y=Math.min(Math.max(r.cy-r.h/2, 0), H-r.h);
+  if(a){ a.fillStyle='#fff'; if(pic.plate) a.fillRect(x-12,y-12,r.w+24,r.h+24); else a.drawImage(pic.img,x,y,r.w,r.h); }
+  if(pic.plate && plateCol){ g.fillStyle=plateCol; g.fillRect(x-12,y-12,r.w+24,r.h+24); }
+  g.drawImage(pic.img,x,y,r.w,r.h);
+}
+const picOnCover=()=>pic.img && ['cover','coverback','wrap','both'].includes(pic.on);
+const picOnSocket=()=>pic.img && ['socket','both'].includes(pic.on);
+
 function makeTextures(d){
   const cc=document.createElement('canvas'), ac=document.createElement('canvas'); cc.width=cc.height=ac.width=ac.height=TS;
   const g=cc.getContext('2d'), a=ac.getContext('2d');
@@ -276,6 +295,11 @@ function makeTextures(d){
     g.fillStyle=d.base; for(const u of [.25,.75]) g.fillRect(TS*(u-.03),0,TS*.06,TS);
   }
   if(d.coverage==='frame'){ a.fillStyle='#fff'; a.fillRect(0,0,TS,TS); }
+  if(pic.img && pic.on==='wrap'){ // tile the picture all round, replacing the pattern
+    const iw=pic.img.naturalWidth, ih=pic.img.naturalHeight, n=Math.max(1,Math.round(6-pic.size/20)), tw=TS/n, th=tw*ih/iw*(COVER_CIRC/COVER_H);
+    for(let y=0;y<TS;y+=th) for(let x=0;x<TS;x+=tw) g.drawImage(pic.img,x,y,tw,th);
+    a.globalCompositeOperation='source-over'; a.fillStyle='#fff'; a.fillRect(0,0,TS,TS);
+  }
   a.globalCompositeOperation='destination-in'; a.drawImage(m,0,0); a.globalCompositeOperation='source-over';
   // engraving / text on the front, with a solid plate behind it
   if(d.text && d.coverage!=='none'){
@@ -289,13 +313,16 @@ function makeTextures(d){
       g.fillText(d.text, cx, cy, TS*.45);
     }
   }
+  if(picOnCover() && pic.on!=='wrap' && d.coverage!=='none'){
+    const back = pic.on==='coverback' || d.coverage==='half';
+    for(const cx of back?[0,TS]:[TS*.5]) drawPic(g, a, cx, TS, TS, COVER_CIRC, COVER_H, d.base);
+  }
   const map=new THREE.CanvasTexture(cc); map.colorSpace=THREE.SRGBColorSpace; map.anisotropy=4; map.wrapS=THREE.RepeatWrapping;
   const alpha=new THREE.CanvasTexture(ac); alpha.wrapS=THREE.RepeatWrapping;
   return { map, alpha };
 }
 
 /* ---------- geometry ---------- */
-const Y0=85, Y1=362;
 const bump=(v,p,w)=>Math.exp(-(((v-p)/w)**2));
 function radius(shape, v, th){
   const back=(1+Math.cos(th))/2, front=1-back;
@@ -314,8 +341,8 @@ function coverGeometry(shape){
   const nu=geo?9:72, nv=geo?7:48, pos=[], uv=[], idx=[];
   for(let j=0;j<=nv;j++){ const v=j/nv, y=Y0+v*(Y1-Y0);
     for(let i=0;i<=nu;i++){ const u=i/nu, th=u*Math.PI*2, r=radius(geo?'natural':shape,v,th)*(geo?1.06:1);
-      pos.push(r*Math.sin(th), y, -r*Math.cos(th)); uv.push(u,v); } }
-  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const a=j*(nu+1)+i, b=a+1, c=a+nu+1, e=c+1; idx.push(a,c,b, b,c,e); }
+      pos.push(-r*Math.sin(th), y, -r*Math.cos(th)); uv.push(u,v); } }
+  for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const a=j*(nu+1)+i, b=a+1, c=a+nu+1, e=c+1; idx.push(a,b,c, b,e,c); }
   let g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx);
   if(geo) g=g.toNonIndexed();
   g.computeVertexNormals();
@@ -332,7 +359,7 @@ function material(d, tex){
 }
 
 /* ---------- scene ---------- */
-let renderer, scene, camera, controls, cover, adapterMats=[], inited=false;
+let renderer, scene, camera, controls, cover, adapterMats=[], inited=false, sockMat=null;
 const stage=$('dzStage'), canvas=$('dzCanvas');
 function init(){
   inited=true;
@@ -353,7 +380,8 @@ function init(){
   mk(new THREE.CylinderGeometry(30,24,26,6),ad,385);                            // coupling (pyramid side)
   mk(new THREE.CylinderGeometry(34,34,14,32),ad,405);                           // coupling (socket side)
   const sock=new THREE.MeshPhysicalMaterial({color:0x24292f, roughness:.4, clearcoat:1, side:THREE.DoubleSide});
-  mk(new THREE.CylinderGeometry(72,46,190,48,1,true),sock,507);                 // socket wall
+  sockMat=new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:.4, clearcoat:1, side:THREE.DoubleSide});
+  mk(new THREE.CylinderGeometry(72,46,190,48,1,true,Math.PI),sockMat,507);     // socket wall (u=.5 = front)
   mk(new THREE.SphereGeometry(46,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),sock,412); // socket bottom
   const foot=new THREE.Mesh(new RoundedBoxGeometry(92,52,250,4,18),new THREE.MeshStandardMaterial({color:0x5d656d, roughness:.75})); foot.position.set(0,28,55); scene.add(foot);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(220,48),new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.25})); shadow.rotation.x=-Math.PI/2; shadow.position.y=1; scene.add(shadow);
@@ -374,6 +402,10 @@ function build(){
     cover=new THREE.Mesh(geo,mat); scene.add(cover);
   }
   adapterMats.forEach(m=>m.color.set(design.adapter));
+  sockMat.map?.dispose(); sockMat.map=null;
+  { const c=document.createElement('canvas'); c.width=1024; c.height=512; const g=c.getContext('2d'); g.fillStyle='#24292f'; g.fillRect(0,0,1024,512);
+    if(picOnSocket()) drawPic(g, null, 512, 1024, 512, 2*Math.PI*60, 190, null);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; sockMat.map=t; sockMat.needsUpdate=true; }
   render();
 }
 function schedule(){ if(pending) return; pending=true; requestAnimationFrame(()=>{ pending=false; build(); $('dzEst').textContent=estimate(design); }); }
@@ -446,9 +478,23 @@ function setupUI(){
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>{ $('dzPrompt').value=t; done('Shown in box'); });
     else { $('dzPrompt').value=t; done('Shown in box'); }
   };
+  const box=$('dzPic'), upd=()=>{ pic.on=$('dzImgOn').value; pic.size=+$('dzImgSize').value; pic.y=+$('dzImgY').value; pic.plate=$('dzImgPlate').checked; schedule(); };
+  ['dzImgOn','dzImgSize','dzImgY','dzImgPlate'].forEach(id=>$(id).addEventListener('input',upd));
+  $('dzImg').addEventListener('change',e=>{
+    const f=e.target.files[0]; if(!f || !f.type.startsWith('image/')) return;
+    const url=URL.createObjectURL(f), im=new Image();
+    im.onload=()=>{ // downscale big photos so textures stay light
+      const k=Math.min(1, 1024/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      const out=new Image(); out.onload=()=>{ pic.img=out; box.classList.add('on'); $('dzImgDel').hidden=false; $('dzImgName').textContent=f.name+' · change'; upd(); }; out.src=c.toDataURL('image/png');
+    };
+    im.onerror=()=>{ $('dzImgName').textContent='That file could not be read as a picture.'; };
+    im.src=url;
+  });
+  $('dzImgDel').onclick=()=>{ pic.img=null; $('dzImg').value=''; box.classList.remove('on'); $('dzImgDel').hidden=true; $('dzImgName').textContent='Upload a picture (logo, photo, drawing)'; schedule(); };
   generate();
 }
 
 setupUI();
 new ResizeObserver(()=>{ if(stage.clientWidth>0){ if(!inited) init(); else resize(); } }).observe(stage);
-window.__dz={ parsePrompt, get design(){ return design; } };
+window.__dz={ parsePrompt, pic, schedule, get design(){ return design; } };

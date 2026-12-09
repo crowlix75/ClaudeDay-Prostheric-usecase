@@ -21,3 +21,10 @@
 .dzCtl input[type=range]{height:24px}
 @media(max-width:860px){.dz{grid-template-columns:minmax(0,1fr)}.dzStage{height:420px}}
 @media(max-width:600px){#custom .stack td.num{text-align:left}}
+.dzPic{border:1px solid var(--line);border-radius:8px;padding:10px 14px 12px;margin:14px 0 6px;display:grid;gap:10px}
+.dzPic legend{font-weight:700;padding:0 6px}
+.dzFile{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;font-size:14px}
+.dzFile:hover{border-color:var(--blue)}.dzFile input{position:absolute;width:1px;height:1px;opacity:0}
+.dzFile::before{content:"⬆";font-size:16px;color:var(--blue)}
+.dzPic.on .dzFile{border-style:solid;border-color:var(--blue)}
+#dzImgDel{justify-self:start}

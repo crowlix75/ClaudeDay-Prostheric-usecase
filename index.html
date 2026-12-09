@@ -463,7 +463,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </ul></div>
 </div>
 <h3 style="margin-top:32px;font-size:22px">Design your cover</h3>
-<p class="note">Describe it in plain words. Everything runs in your browser; no AI service, no upload.</p>
+<p class="note">Describe it in plain words. Everything runs in your browser; no AI service, no upload. Add your own picture below the prompt.</p>
 <div class="dz">
 <div class="dzL">
 <div class="dzStage" id="dzStage"><canvas id="dzCanvas" aria-label="3D preview of the cover"></canvas><span class="dzHint">Drag to turn</span></div>
@@ -476,6 +476,17 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <div class="dzChips" id="dzChips"></div>
 <p class="dzUnd" id="dzUnd"></p>
 <div class="dzCtl" id="dzCtl"></div>
+<fieldset class="dzPic" id="dzPic"><legend>Your picture</legend>
+<label class="dzFile"><input type="file" id="dzImg" accept="image/*"><span id="dzImgName">Upload a picture (logo, photo, drawing)</span></label>
+<div class="dzCtl">
+<label>Put it on<select id="dzImgOn"><option value="cover">Cover, front</option><option value="coverback">Cover, calf side</option><option value="wrap">Cover, all round</option><option value="socket">Socket</option><option value="both">Cover + socket</option></select></label>
+<label>Size<input type="range" id="dzImgSize" min="20" max="100" value="70"></label>
+<label>Height<input type="range" id="dzImgY" min="0" max="100" value="72"></label>
+<label class="chk"><input type="checkbox" id="dzImgPlate" checked>Solid plate behind it</label>
+</div>
+<button type="button" id="dzImgDel" hidden>Remove picture</button>
+<p class="note">The picture stays in your browser and is not uploaded anywhere.</p>
+</fieldset>
 <p class="note">Paste a design JSON into the prompt box and press Generate to load it.</p>
 </div>
 </div>
