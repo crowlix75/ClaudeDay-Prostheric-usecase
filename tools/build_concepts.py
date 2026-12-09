@@ -228,7 +228,7 @@ def compare_html():
     rows = ''
     for c in order:
         m = CMP[c['id']]; hl, hn = HOME[m['home']]
-        rows += (f'<tr><td><a href="concepts/{c["slug"]}.html"><b>{e(c["id"])} · {e(c["title"])}</b></a>{" <span class=pill>recommended</span>" if c.get("rec") else ""}</td>'
+        rows += (f'<tr data-mode="{m["home"]}"><td><a href="concepts/{c["slug"]}.html"><b>{e(c["id"])} · {e(c["title"])}</b></a>{" <span class=pill>recommended</span>" if c.get("rec") else ""}</td>'
                  f'<td><span class="dots" title="{m["ease"]}/5">{"●" * m["ease"]}{"○" * (5 - m["ease"])}</span><br><span class="note">{e(m["ease_t"])}</span></td>'
                  f'<td><span class="hm h{hn}">{e(hl)}</span><br><span class="note">{e(m["home_t"])}</span></td>'
                  f'<td class="num">{wtxt(c["id"])}{"" if m["worn"] else "<br><span class=note>not worn daily</span>"}</td>'
@@ -238,7 +238,7 @@ def compare_html():
         out = ''
         for c in order:
             m = CMP[c['id']]; lo, hi = m[key]; w0 = 100 * lo / mx; w1 = 100 * min(hi, mx) / mx
-            out += f'<div class="br"><span>{e(c["id"])}</span><div class="bt"><i style="left:{w0:.1f}%;width:{max(w1 - w0, 0.8):.1f}%"></i>{"<em style=left:" + f"{100 * BASE_G / mx:.1f}" + "%></em>" if key == "g" else ""}</div><span class="num">{fmt(lo, hi)}</span></div>'
+            out += f'<div class="br" data-mode="{m["home"]}"><span>{e(c["id"])}</span><div class="bt"><i class="m-{m["home"]}" style="left:{w0:.1f}%;width:{max(w1 - w0, 0.8):.1f}%"></i>{"<em style=left:" + f"{100 * BASE_G / mx:.1f}" + "%></em>" if key == "g" else ""}</div><span class="num">{fmt(lo, hi)}</span></div>'
         return out
     wb = bars('g', 'g', 1000, lambda a, b: f'{a}–{b} g' if b <= 1000 else f'{a / 1000:.0f}–{b / 1000:.0f} kg')
     cb = bars('prod', '€', 4000, lambda a, b: f'€{a / 1000:.1f}–{b / 1000:.1f}k' if a >= 1000 else f'€{a}–{b:,}')
@@ -246,6 +246,21 @@ def compare_html():
 <section class="band" id="compare" hidden><div class="in">
 <h2>Concept comparison: build, home adjustment, weight, cost</h2>
 <p class="lede" style="max-width:75ch">Estimates for orientation, not quotes. Weight is the coupling between socket and pylon; the standard pyramid + tube clamp set weighs about {BASE_G} g. Cost is the parts of a product version without certification (ISO 10328 testing and MDR approval add a lot), plus a lab-demo build.</p>
+<div class="mflt" role="group" aria-label="Filter by home adjustment">
+<button class="on" data-f="all">All</button>
+<button data-f="auto"><i class="m-auto"></i>Fully automated</button>
+<button data-f="semi"><i class="m-semi"></i>Semi-automated</button>
+<button data-f="guided"><i class="m-guided"></i>Manual, guided</button>
+<button data-f="manual"><i class="m-manual"></i>Manual, unguided</button>
+<button data-f="clinic"><i class="m-clinic"></i>Clinic only</button>
+</div>
+<style>
+.mflt{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}}.mflt button{{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}}
+.mflt button.on{{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}}.mflt i{{width:12px;height:12px;border-radius:3px;display:inline-block}}
+.m-auto{{background:#16a34a!important}}.m-semi{{background:#a855f7!important}}.m-guided{{background:#2563eb!important}}.m-manual{{background:#d97706!important}}.m-clinic{{background:#94a3b8!important}}
+#compare .f-off{{display:none}}
+</style>
+<script>(()=>{{const r=document.getElementById('compare'),B=r.querySelectorAll('.mflt button');B.forEach(b=>b.onclick=()=>{{B.forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;r.querySelectorAll('[data-mode]').forEach(el=>el.classList.toggle('f-off',f!=='all'&&el.dataset.mode!==f));}});}})();</script>
 <div class="scroll"><table class="wt cmpt"><thead><tr><th>Concept</th><th>How easy to build<br><span class="note">● = easier</span></th><th>Adjustment at home by the user</th><th>Weight<br><span class="note">vs. standard set</span></th><th>Lab demo</th><th>Product parts</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="cols2" style="margin-top:20px">
 <div><h3>Weight (coupling only)</h3><div class="bars2">{wb}</div><p class="note">Grey marker = standard set ({BASE_G} g). Bars clipped at 1 kg; I (robot) weighs 2–4 kg and is not worn.</p></div>
