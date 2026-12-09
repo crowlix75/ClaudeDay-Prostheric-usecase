@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free-Align Transtibial Coupling</title>
-<meta name="claude:search" content="A lab-day concept page for aligning a below-knee (transtibial) prosthesis freely within a limited envelope instead of from fixed start positions. It has a live side and front view simulator of socket, coupling, pylon and foot with a red load line, a comparison of coupling concepts, a short literature review, and a photo and video landmark tool that measures socket angle, pylon tilt and load-line position. Similar to an O&P alignment sheet or a clinical gait-analysis tool.">
+<meta name="claude:search" content="A lab-day concept page for aligning a below-knee (transtibial) prosthesis freely within a limited envelope instead of from fixed start positions. It has a live side and front view simulator of socket, coupling, pylon and foot with a red load line, a comparison of coupling concepts including 6-DOF hexapod (Stewart platform) couplings with a live strut-length panel, a short literature review, and a photo and video landmark tool that measures socket angle, pylon tilt and load-line position. Similar to an O&P alignment sheet or a clinical gait-analysis tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,14 @@ ol.steps{padding-left:1.3em;margin:0}
 ol.steps li{margin-bottom:8px;max-width:75ch}
 .src{font-size:14px;columns:2 320px}
 .src a{color:var(--blue);overflow-wrap:anywhere}
+.hexw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.st{display:grid;grid-template-columns:2.2em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.st .bar{position:relative;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.st .bar i{position:absolute;top:-3px;width:4px;height:16px;border-radius:2px;background:var(--blue)}
+.st .bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--ti)}
+.st.bad .bar i{background:var(--red)}.st.bad{color:var(--red)}
+.st output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:980px){.hexw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl{grid-column:1/-1}.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sim{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -138,22 +146,50 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </div></section>
 
 <section class="band alt" id="concepts"><div class="in">
-<h2>Connection concepts: a lockable ball joint on an X–Y slide gives free placement with one lock</h2>
+<h2>Connection concepts: a 6-DOF coupling that tilts about the socket's own reference point removes the trial and error</h2>
+<p>A pyramid tilts about the pyramid, so every angle change also moves the foot under the socket and shifts the load line, and that is then corrected with a second adapter. Parallel 6-DOF mechanisms, the family of flight simulators and of the Taylor Spatial Frame used in bone-deformity correction, can rotate about any chosen virtual pivot. With the pivot at the socket's MPT reference point, a tilt changes only the angle. The hexapod panel below shows this live.</p>
 <div class="scroll">
 <table class="stack">
-<thead><tr><th>Concept</th><th>Degrees of freedom</th><th>How it locks</th><th>Free in envelope</th><th>Height / mass</th><th>Re-adjustable</th><th>Verdict</th></tr></thead>
+<thead><tr><th>Concept</th><th>DOF</th><th>Tilts about</th><th>How it locks</th><th>Free in envelope</th><th>Height / mass</th><th>Readable, re-adjustable</th><th>Best role</th></tr></thead>
 <tbody>
-<tr><td><b>A · Pyramid + sliding adapter</b> (today)</td><td>2 tilts, 2 shifts in separate parts</td><td>4 set screws + slide clamp</td><td class="dots">●○○</td><td>Low</td><td>Yes, stepwise</td><td>Baseline; coupled and stepwise</td></tr>
-<tr class="rec"><td><b>B · Ball-lock + X–Y cross-slide</b></td><td>3 rotations + 2 shifts</td><td>One clamping collar (taper) + 2 slide screws</td><td class="dots">●●●</td><td>Medium, ~45 mm</td><td>Yes, continuous</td><td>Recommended for the demo</td></tr>
-<tr><td><b>C · Hexapod alignment unit</b></td><td>6 (incl. height)</td><td>6 lockable struts with length scales</td><td class="dots">●●●</td><td>High</td><td>Yes, and readable</td><td>Good as a clinic alignment jig, then transfer</td></tr>
-<tr><td><b>D · Set-and-cure coupling</b></td><td>Any, set in a jig</td><td>Resin, low-temp thermoplastic or granular jamming</td><td class="dots">●●○</td><td>Low</td><td>No (or re-heat)</td><td>For the definitive leg after alignment</td></tr>
-<tr><td><b>E · Instrumented B</b></td><td>As B</td><td>As B, plus IMU / angle encoders</td><td class="dots">●●●</td><td>Medium</td><td>Yes, with read-out</td><td>Next step: records the final alignment</td></tr>
+<tr><td colspan="8" style="font-weight:700;background:var(--bg)">Serial joints (one axis after another)</td></tr>
+<tr><td><b>A · Pyramid + sliding adapter</b> (today)</td><td>2 tilts, 2 shifts, rotation</td><td>Pyramid centre</td><td>4 set screws + slide clamp</td><td class="dots">●○○</td><td>Low</td><td>No scale; stepwise</td><td>Baseline</td></tr>
+<tr><td><b>B · Ball-lock + X–Y cross-slide</b></td><td>3 rotations + 2 shifts</td><td>Ball centre</td><td>One clamping collar + 2 slide screws</td><td class="dots">●●●</td><td>Medium, ~45 mm</td><td>Continuous; scales possible</td><td>Physical demo part; take-home leg</td></tr>
+<tr><td><b>F · Goniometer cradle + X–Y + turntable</b></td><td>2 tilts, 2 shifts, rotation</td><td>Arc centre placed at MPT point (remote centre)</td><td>Clamp per axis</td><td class="dots">●●●</td><td>High (arc rails)</td><td>Every axis on its own scale, fully decoupled</td><td>Clinic alignment jig</td></tr>
+<tr><td><b>G · Serrated (Hirth) face couplings</b></td><td>Tilts + rotation in 1° teeth</td><td>Face centre</td><td>Form fit, one bolt</td><td class="dots">●●○</td><td>Low, very stiff</td><td>Indexed: tooth count is the record</td><td>Definitive leg, robust</td></tr>
+<tr><td colspan="8" style="font-weight:700;background:var(--bg)">Parallel mechanisms (6-DOF simulator family)</td></tr>
+<tr class="rec"><td><b>C · Manual hexapod (Stewart / Taylor-frame style)</b></td><td>6 (incl. height)</td><td>Any virtual pivot, chosen in software</td><td>6 lockable turnbuckle struts with mm scales</td><td class="dots">●●●</td><td>Medium–high, 60–80 mm</td><td>Strut lengths are the record; planned from photo</td><td>Alignment unit: plan, set, walk, lock</td></tr>
+<tr><td><b>H · Tripod (3-RPS) + X–Y slide</b></td><td>2 tilts + height, + 2 shifts</td><td>Virtual, limited</td><td>3 strut locks + slide</td><td class="dots">●●○</td><td>Medium</td><td>3 lengths to record</td><td>Cheaper hexapod alternative</td></tr>
+<tr><td><b>I · Motorised hexapod alignment robot</b></td><td>6</td><td>Any, changed while walking</td><td>Motor brakes; then transfer</td><td class="dots">●●●</td><td>Heavy, clinic only</td><td>Closed loop with load cell / IMU</td><td>Research: automatic dynamic alignment</td></tr>
+<tr><td><b>J · Hydraulic-lock hexapod</b></td><td>6</td><td>Any</td><td>6 linked cylinders, one valve closes all</td><td class="dots">●●●</td><td>Medium</td><td>One-action lock; pressure sensors</td><td>Free-float, then single lock</td></tr>
+<tr><td colspan="8" style="font-weight:700;background:var(--bg)">Lock-anywhere couplings</td></tr>
+<tr><td><b>D · Set-and-cure</b></td><td>Any, set in a jig</td><td>Jig</td><td>Resin or lamination</td><td class="dots">●●○</td><td>Low</td><td>No</td><td>Definitive after alignment</td></tr>
+<tr><td><b>K · Phase-change lock</b></td><td>3 rotations (ball)</td><td>Ball centre</td><td>Low-melting alloy (47–62 °C) or thermoplastic sleeve: heat, align, cool</td><td class="dots">●●●</td><td>Low</td><td>Re-heat to re-adjust</td><td>Light take-home leg</td></tr>
+<tr><td><b>L · Jamming lock</b></td><td>3 rotations (ball)</td><td>Ball centre</td><td>Vacuum granular or layer jamming</td><td class="dots">●●●</td><td>Low</td><td>Instant, reversible; lower stiffness</td><td>Trial socket stage only</td></tr>
+<tr><td colspan="8" style="font-weight:700;background:var(--bg)">Digital</td></tr>
+<tr><td><b>M · Patient-specific printed adapter</b></td><td>Fixed</td><td>None</td><td>One piece (Ti or CF-PA print)</td><td class="dots">○○○</td><td>Lowest</td><td>Geometry file is the record</td><td>Definitive, copied from C or B</td></tr>
+<tr><td><b>E · Sensors on B or C</b></td><td>As base</td><td>As base</td><td>As base + IMU / encoders</td><td class="dots">●●●</td><td>+ electronics</td><td>Logs the final alignment</td><td>Next step</td></tr>
 </tbody></table>
 </div>
+<h3 style="margin-top:24px">Hexapod coupling, live: the six strut lengths for the pose set in the simulator above</h3>
+<div class="hexw">
+<div class="fig" id="figH" style="min-height:360px"><svg id="svgH" aria-label="Hexapod coupling"></svg></div>
+<div class="panel">
+<div class="row">
+<label>Virtual pivot<select id="piv"><option value="140">Socket MPT point</option><option value="0">Coupling centre</option></select></label>
+<label>Rotation (toe-out) °<input id="rz" type="number" value="0" min="-25" max="25" step="1"></label>
+<label>Height mm<input id="dh" type="number" value="0" min="-15" max="15" step="1"></label>
+</div>
+<div id="struts"></div>
+<div class="read" id="hread" style="margin-top:0"></div>
+<p class="note">Pose = socket flexion, abd/adduction and the two slides from the simulator, applied about the chosen pivot. Stroke ±12 mm per strut. Base Ø 96 mm, top Ø 72 mm, 55 mm high: a sketch, not a design.</p>
+<p class="note"><b>Trade-off seen here:</b> tilting about the distant MPT point decouples angle from load line, but the platform must also slide, so struts need more stroke (about ±15 mm for 12° flexion versus ±7 mm about the coupling centre).</p>
+</div>
+</div>
 <div class="cols" style="margin-top:20px">
-<div><h3>Proposed operating envelope (concept B)</h3><p>Sagittal tilt ±15°, coronal tilt ±10°, A–P shift ±15 mm, M–L shift ±10 mm, rotation ±20°, foot dorsi/plantar ±10°. Chosen to cover the 6° and 15 mm perturbations used in the studies with margin; to be confirmed with a prosthetist.</p></div>
-<div><h3>Workflow with B</h3><p>Measure limb geometry, pre-set the ball and slides to it (not to the catalogue point), patient stands, fine-tune freely, one lock, photo check, walk, video check, record the values.</p></div>
-<div><h3>Risks to test</h3><p>Lock slip under cyclic load (ISO 10328 test loads), build height for long limbs, ball-joint wear, and that "free" does not mean "unbounded": hard stops at the envelope.</p></div>
+<div><h3>Recommendation</h3><p>Two stages. Find the alignment on a hexapod (C) with its pivot at the MPT point, planned from the photo measurement and then fine-tuned while walking. Then copy the strut lengths into a slim take-home coupling (B or K) or a printed adapter (M). For the lab demo: B as the physical part, C in simulation.</p></div>
+<div><h3>Proposed operating envelope</h3><p>Sagittal tilt ±15°, coronal tilt ±10°, A–P shift ±15 mm, M–L shift ±10 mm, rotation ±20°, height ±10 mm. It covers the 6° and 15 mm perturbations of the studies with margin; to be confirmed with a prosthetist.</p></div>
+<div><h3>Risks to test</h3><p>Lock slip and strength under ISO 10328 loads, build height for long residual limbs, wear of ball and strut joints, mass at the distal end, and hard stops so "free" never means "unbounded".</p></div>
 </div>
 </div></section>
 
@@ -200,7 +236,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <ol class="steps">
 <li>Show the problem: press <b>Start position</b>, then <b>Flexion contracture</b> (socket must sit at 12°); the load line leaves the target zone.</li>
 <li>Free-align: move the A–P slide (about −12 mm) until the line is back in the green band; for <b>Varus limb</b>, use the M–L slide (about +8 mm). Everything stays inside the envelope.</li>
-<li>Show the concept table and the recommended ball-lock + X–Y slide coupling.</li>
+<li>Concepts: show the table, then the hexapod panel. Switch the pivot between coupling centre and socket MPT point: with the MPT pivot the tilt no longer moves the load line.</li>
 <li>Validation: <b>Sample from simulator</b>, show the measured numbers matching; then load a real photo or a short walking video and mark the points live.</li>
 <li>Close with the next steps: build concept B, lock-slip test, instrumented version E.</li>
 </ol>
@@ -222,6 +258,11 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <p><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10857008">Patent: self-alignment adapter in 3 planes</a></p>
 <p><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10478121">Patent: detecting incorrect alignment of prostheses</a></p>
 <p><a href="https://www.ottobock.com/en-au/product/6A53">Ottobock 6A53 sliding adapter</a> · <a href="https://www.cascade-usa.com/Sliding-Adapter-with-Pyramid-and-Pyramid-Receiver/6A54">Cascade 6A54</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Taylor_Spatial_Frame">Taylor Spatial Frame (hexapod fixator, virtual hinge)</a></p>
+<p><a href="https://www.hss.edu/files/LL-Intraoperative_Measurement.pdf">TSF origin / virtual hinge measurement (HSS)</a></p>
+<p><a href="https://www.kth.se/social/files/605e056c00dea3cd45db771f/socketsense-final-report.pdf">SocketSense: Stewart platform for socket testing (KTH)</a></p>
+<p><a href="https://link.springer.com/article/10.1007/s11370-025-00646-6">Parallel-mechanism transtibial ankle (Springer 2025)</a></p>
+<p><a href="https://etheses.whiterose.ac.uk/id/eprint/21471/1/BYM_PhD_Thesis.pdf">Variable-stiffness joints: LMPA, jamming (Sheffield thesis)</a></p>
 <p><a href="https://digital.wpi.edu/downloads/2227mr222?locale=en">WPI thesis: quantitative alignment adaptor</a></p>
 </div>
 </div></section>
@@ -296,7 +337,7 @@ function update(){
     el.classList.toggle('out',o); el.querySelector('output').textContent=(v>0?'+':'')+v+UNIT[k];
     el.querySelector('input').value=v;
   }
-  draw(svgS,'sag'); draw(svgC,'cor');
+  draw(svgS,'sag'); draw(svgC,'cor'); if(typeof hex==='function')hex();
   const L=loadLine(P), okS=L.pct>=TGT.lo&&L.pct<=TGT.hi, okC=Math.abs(L.ml)<=TGT.ml;
   const S=loadLine(PRE.start);
   $('read').innerHTML=[
@@ -314,6 +355,49 @@ for(const b of document.querySelectorAll('[data-p]')) b.addEventListener('click'
   const q=PRE[b.dataset.p]; Object.assign(P,{th:q.th,dx:q.dx,pf:q.pf,ph:q.ph,dz:q.dz});
   update();
 });
+
+/* ---------- hexapod ---------- */
+const HB=[15,105,135,225,255,345].map(a=>[48*Math.cos(a*D2R),48*Math.sin(a*D2R),0]);
+const HP=[45,75,165,195,285,315].map(a=>[36*Math.cos(a*D2R),36*Math.sin(a*D2R),0]);
+const H0=55, STROKE=12;
+const mul=(M,v)=>[M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]];
+const mm=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+function rotM(th,ph,rz){const a=th*D2R,b=-ph*D2R,c=rz*D2R;
+  const Ry=[[Math.cos(a),0,Math.sin(a)],[0,1,0],[-Math.sin(a),0,Math.cos(a)]];
+  const Rx=[[1,0,0],[0,Math.cos(b),-Math.sin(b)],[0,Math.sin(b),Math.cos(b)]];
+  const Rz=[[Math.cos(c),-Math.sin(c),0],[Math.sin(c),Math.cos(c),0],[0,0,1]];
+  return mm(Rz,mm(Ry,Rx));}
+function hexPose(pz,th,ph,rz,dx,dz,dh){
+  const Rm=rotM(th,ph,rz), q=[0,0,H0+pz], o=mul(Rm,[0,0,-pz]), c=[q[0]+o[0]+dx,q[1]+o[1]+dz,q[2]+o[2]+dh];
+  const top=HP.map(p=>{const r=mul(Rm,p);return [c[0]+r[0],c[1]+r[1],c[2]+r[2]]});
+  const L=top.map((t,i)=>Math.hypot(t[0]-HB[i][0],t[1]-HB[i][1],t[2]-HB[i][2]));
+  const ax=mul(Rm,[0,0,1]), mpt=[c[0]+ax[0]*(140),c[1]+ax[1]*140,c[2]+ax[2]*140];
+  return {top,L,c,ax,mpt};}
+const L0=hexPose(0,0,0,0,0,0,0).L;
+function hex(){
+  const svg=$('svgH'); if(!svg)return; const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H)return;
+  const pz=+$('piv').value, rz=+$('rz').value||0, dh=+$('dh').value||0;
+  const h=hexPose(pz,P.th,P.ph,rz,P.dx,P.dz,dh), n=hexPose(pz,0,0,0,0,0,0);
+  const k=Math.min(W/260,H/300), ox=W/2, oy=H-40;
+  const pr=v=>[ox+(v[0]-v[1])*0.866*k,oy-(v[2]-(v[0]+v[1])*0.5*0.6)*k], s=v=>pr(v).map(x=>x.toFixed(1)).join(',');
+  const dL=h.L.map((l,i)=>l-L0[i]), bad=dL.map(d=>Math.abs(d)>STROKE);
+  const sock=[h.c,[h.c[0]+h.ax[0]*95,h.c[1]+h.ax[1]*95,h.c[2]+h.ax[2]*95]];
+  const piv=pz?n.mpt:[0,0,H0];
+  svg.innerHTML=`<polygon points="${HB.map(s).join(' ')}" fill="var(--ti)" opacity=".5" stroke="var(--ti)"/>
+<line x1="${pr([0,0,0])[0]}" y1="${pr([0,0,0])[1]}" x2="${pr([0,0,-60])[0]}" y2="${pr([0,0,-60])[1]}" stroke="var(--ti)" stroke-width="${22*k}"/>
+${h.top.map((t,i)=>`<line x1="${pr(HB[i])[0]}" y1="${pr(HB[i])[1]}" x2="${pr(t)[0]}" y2="${pr(t)[1]}" stroke="${bad[i]?'var(--red)':'var(--blue)'}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+<polygon points="${h.top.map(s).join(' ')}" fill="var(--blue)" opacity=".35" stroke="var(--blue)"/>
+<line x1="${pr(sock[0])[0]}" y1="${pr(sock[0])[1]}" x2="${pr(sock[1])[0]}" y2="${pr(sock[1])[1]}" stroke="var(--carb)" stroke-width="${30*k}" opacity=".85"/>
+<circle cx="${pr(piv)[0]}" cy="${pr(piv)[1]}" r="6" fill="var(--red)"/>
+<text x="${Math.min(pr(piv)[0]+12,W-110)}" y="${pr(piv)[1]+4}">Virtual pivot</text>
+<text x="${pr(HB[3])[0]-10}" y="${H-10}">Pylon</text>`;
+  $('struts').innerHTML=dL.map((d,i)=>`<div class="st ${bad[i]?'bad':''}"><span>S${i+1}</span><span class="bar"><i style="left:calc(${Math.max(0,Math.min(100,50+d/STROKE/2*100*0.9))}% - 2px)"></i></span><output>${(d>0?'+':'')+d.toFixed(1)} mm</output></div>`).join('');
+  const sh=Math.hypot(h.mpt[0]-n.mpt[0]-P.dx,h.mpt[1]-n.mpt[1]-P.dz);
+  $('hread').innerHTML=[['MPT point moved by the tilt',sh.toFixed(1)+' mm',sh<0.5],['Struts in stroke',bad.filter(b=>!b).length+' / 6',!bad.some(Boolean)]]
+    .map(([t,v,g])=>`<div class="kpi ${g?'good':'bad'}"><b>${v}</b><span>${t}</span></div>`).join('');
+}
+['piv','rz','dh'].forEach(id=>$(id).addEventListener('input',hex));
+const ro3=new ResizeObserver(hex); ro3.observe($('svgH'));
 const ro=new ResizeObserver(update); ro.observe(svgS); ro.observe(svgC);
 
 /* ---------- validation tool ---------- */
