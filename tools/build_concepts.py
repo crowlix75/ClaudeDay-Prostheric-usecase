@@ -189,11 +189,92 @@ GAIT = {
    fix=['Re-align to the recorded encoder values (5° flexion), then lock the collar to the specified torque.', 'Log 50 steps: encoder change must stay under 0.5°.', 'If it slips again, the collar design fails the requirement: escalate to concept C or G.']),
 }
 
+
+# Concept comparison (estimates). ease 1-5 (5 = easiest); home: clinic | manual | guided | semi | auto
+# weight g = coupling between socket and pylon; baseline = standard pyramid + tube clamp set (~130 g)
+BASE_G = 130
+CMP = {
+ 'A': dict(ease=5, ease_t='Off the shelf; nothing to build', home='manual', home_t='Allen key and slide screws: possible, but no scale or record, so the user cannot tell how far they moved it. Prosthetist only', g=(200, 260), demo=(250, 450), prod=(400, 800), worn=True),
+ 'B': dict(ease=4, ease_t='Camera ball head + two macro rails for the demo; product needs a Ti ball, collar and scaled slides', home='guided', home_t='One collar and two scaled slides. An app gives "release collar, slide −6 mm, lock", so the user can follow it at home', g=(260, 360), demo=(120, 250), prod=(600, 1200), worn=True),
+ 'F': dict(ease=3, ease_t='Two long-radius goniometer stages + XY stage; bulky', home='clinic', home_t='Scales on every axis, but too high and heavy to wear; fitting jig only', g=(600, 900), demo=(400, 800), prod=(2000, 4000), worn=False),
+ 'G': dict(ease=3, ease_t='Hirth rings exist; rockers must be milled or printed', home='guided', home_t='Count teeth: "turn 12 teeth inward". Indexed, repeatable and hard to get wrong: the best manual home option', g=(220, 320), demo=(150, 300), prod=(700, 1500), worn=True),
+ 'C': dict(ease=3, ease_t='Printed rings, 6 turnbuckles, 12 rod ends; needs the strut calculator', home='guided', home_t='App computes six strut lengths; the user turns six turnbuckles with scales. Possible but slow and error-prone at home', g=(380, 600), demo=(80, 160), prod=(1500, 3000), worn=True),
+ 'H': dict(ease=4, ease_t='Three struts + one XY rail; fewer parts than the hexapod', home='guided', home_t='Three strut lengths + two slides from the app; simpler than six struts', g=(320, 480), demo=(70, 140), prod=(1000, 2000), worn=True),
+ 'I': dict(ease=1, ease_t='Research build: 6 actuators, controller, load cell, safety', home='auto', home_t='Fully automated, but too heavy and powered to wear: clinic or treadmill only. Result is transferred to B, G or M', g=(2000, 4000), demo=(2000, 5000), prod=(15000, 40000), worn=False),
+ 'J': dict(ease=2, ease_t='Six lockable gas/hydraulic cylinders with one shared valve; sealing is the hard part', home='semi', home_t='Open valve, stand evenly, close valve: one action, no tools. The user can redo it at home, guided by video feedback', g=(500, 800), demo=(200, 400), prod=(2000, 4000), worn=True),
+ 'D': dict(ease=4, ease_t='Any jig (B or C) + standard lamination resin', home='clinic', home_t='One-time: set in the jig, cure. No re-adjustment; a change means cutting and recasting', g=(130, 220), demo=(30, 80), prod=(100, 300), worn=True),
+ 'K': dict(ease=3, ease_t='Ball in a cup of Field\'s metal + built-in heater and thermostat', home='semi', home_t='Press "heat", adjust while standing, let it cool: no tools. Needs a heater, a battery and a 62 °C safety cut-off', g=(320, 480), demo=(100, 220), prod=(500, 1000), worn=True),
+ 'L': dict(ease=5, ease_t='Balloon of granules + hand vacuum pump', home='semi', home_t='Pump on and it locks; easy, but too soft for walking: static trial fitting only', g=(250, 400), demo=(30, 60), prod=(300, 600), worn=False),
+ 'M': dict(ease=4, ease_t='Design is automatic from the recorded alignment; needs a titanium printing (SLM) service', home='clinic', home_t='Not adjustable: a new alignment means a new print. Cheapest daily solution once the alignment is known', g=(80, 160), demo=(5, 20), prod=(200, 600), worn=True),
+ 'E': dict(ease=4, ease_t='IMU board + encoders + microcontroller with Bluetooth on top of B or C', home='semi', home_t='Turns B or C into guided self-adjustment: the app shows the live angle and says when it matches the target', g=(20, 60), demo=(30, 80), prod=(150, 400), worn=True, addon=True),
+}
+HOME = {'clinic': ('Clinic only', 0), 'manual': ('Manual, unguided', 1), 'guided': ('Manual, guided', 2), 'semi': ('Semi-automated', 3), 'auto': ('Fully automated', 4)}
+
 ORDER = [c['id'] for c in C]
 
 LIC = {'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
        'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/'}
 e = html.escape
+
+def wtxt(i):
+    m = CMP[i]; lo, hi = m['g']
+    if m.get('addon'): return f'+{lo}–{hi} g'
+    d0, d1 = lo - BASE_G, hi - BASE_G
+    sg = lambda v: ('+' if v > 0 else '−' if v < 0 else '±') + str(abs(v))
+    return f'{lo}–{hi} g ({sg(d0)} to {sg(d1)} g)'
+
+def compare_html():
+    order = [c for c in C]
+    rows = ''
+    for c in order:
+        m = CMP[c['id']]; hl, hn = HOME[m['home']]
+        rows += (f'<tr><td><a href="concepts/{c["slug"]}.html"><b>{e(c["id"])} · {e(c["title"])}</b></a>{" <span class=pill>recommended</span>" if c.get("rec") else ""}</td>'
+                 f'<td><span class="dots" title="{m["ease"]}/5">{"●" * m["ease"]}{"○" * (5 - m["ease"])}</span><br><span class="note">{e(m["ease_t"])}</span></td>'
+                 f'<td><span class="hm h{hn}">{e(hl)}</span><br><span class="note">{e(m["home_t"])}</span></td>'
+                 f'<td class="num">{wtxt(c["id"])}{"" if m["worn"] else "<br><span class=note>not worn daily</span>"}</td>'
+                 f'<td class="num">€{m["demo"][0]:,}–{m["demo"][1]:,}</td><td class="num">€{m["prod"][0]:,}–{m["prod"][1]:,}</td></tr>')
+    # weight and cost bars (worn concepts, midpoints)
+    def bars(key, unit, mx, fmt):
+        out = ''
+        for c in order:
+            m = CMP[c['id']]; lo, hi = m[key]; w0 = 100 * lo / mx; w1 = 100 * min(hi, mx) / mx
+            out += f'<div class="br"><span>{e(c["id"])}</span><div class="bt"><i style="left:{w0:.1f}%;width:{max(w1 - w0, 0.8):.1f}%"></i>{"<em style=left:" + f"{100 * BASE_G / mx:.1f}" + "%></em>" if key == "g" else ""}</div><span class="num">{fmt(lo, hi)}</span></div>'
+        return out
+    wb = bars('g', 'g', 1000, lambda a, b: f'{a}–{b} g' if b <= 1000 else f'{a / 1000:.0f}–{b / 1000:.0f} kg')
+    cb = bars('prod', '€', 4000, lambda a, b: f'€{a / 1000:.1f}–{b / 1000:.1f}k' if a >= 1000 else f'€{a}–{b:,}')
+    return f'''<!--CMP-START-->
+<section class="band" id="compare" hidden><div class="in">
+<h2>Concept comparison: build, home adjustment, weight, cost</h2>
+<p class="lede" style="max-width:75ch">Estimates for orientation, not quotes. Weight is the coupling between socket and pylon; the standard pyramid + tube clamp set weighs about {BASE_G} g. Cost is the parts of a product version without certification (ISO 10328 testing and MDR approval add a lot), plus a lab-demo build.</p>
+<div class="scroll"><table class="wt cmpt"><thead><tr><th>Concept</th><th>How easy to build<br><span class="note">● = easier</span></th><th>Adjustment at home by the user</th><th>Weight<br><span class="note">vs. standard set</span></th><th>Lab demo</th><th>Product parts</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="cols2" style="margin-top:20px">
+<div><h3>Weight (coupling only)</h3><div class="bars2">{wb}</div><p class="note">Grey marker = standard set ({BASE_G} g). Bars clipped at 1 kg; I (robot) weighs 2–4 kg and is not worn.</p></div>
+<div><h3>Product cost estimate</h3><div class="bars2">{cb}</div><p class="note">Bars clipped at €4k; I costs €15–40k.</p></div>
+</div>
+<div class="cols" style="margin-top:20px">
+<div class="card"><h3>Adjustment at home</h3><ul>
+<li><span class="hm h4">Fully automated</span> only I, the clinic robot. A worn, motorised coupling would add more than 1 kg and need a battery.</li>
+<li><span class="hm h3">Semi-automated</span> J (one valve), K (heat and cool) and E (live read-out on top of B or C): no tools, one action, the app or video confirms the result.</li>
+<li><span class="hm h2">Manual, guided</span> G (count teeth) is the safest: indexed steps can't drift. B, then H and C, follow mm and degree scales from an app.</li>
+<li><span class="hm h0">Clinic only</span> F, D and M: a jig, a cured part or a printed part.</li>
+</ul></div>
+<div class="card good"><h3>Best combinations</h3><ul>
+<li><b>Lightest and cheapest for daily use:</b> M (80–160 g, €200–600), once the alignment is known.</li>
+<li><b>Home fine-tuning with the least risk:</b> G + E, i.e. indexed steps with a live read-out (about €850–1,900).</li>
+<li><b>Fastest fitting in the clinic:</b> B + E or C + E to find the alignment, then M for daily wear.</li>
+<li><b>Safety for any home adjustment:</b> mechanical end stops at the envelope (±15°/±10°/±15 mm), and a prosthetist approves the range once.</li>
+</ul></div>
+</div>
+</div></section>
+<!--CMP-END-->'''
+
+def update_index():
+    p = os.path.join(ROOT, 'index.html'); s = open(p).read(); block = compare_html()
+    if '<!--CMP-START-->' in s:
+        a, b = s.index('<!--CMP-START-->'), s.index('<!--CMP-END-->') + len('<!--CMP-END-->'); s = s[:a] + block + s[b:]
+    else:
+        s = s.replace('<section class="band" id="sources">', block + '\n<section class="band" id="sources">', 1)
+    open(p, 'w').write(s)
 
 def page(c, i):
     prev, nxt = C[i - 1], C[(i + 1) % len(C)]
@@ -239,6 +320,16 @@ def page(c, i):
 <div><h2>How it works</h2><ol>{li(c["how"])}</ol></div>
 <div><h2>Key data</h2><table>{spec}</table></div>
 </div></section>
+<section class="band alt"><div class="in">
+<h2>At a glance</h2>
+<div class="glance">
+<div><span class="gk">Build</span><b>{"●" * CMP[c["id"]]["ease"]}{"○" * (5 - CMP[c["id"]]["ease"])}</b><span class="note">{e(CMP[c["id"]]["ease_t"])}</span></div>
+<div><span class="gk">Adjust at home</span><b>{e(HOME[CMP[c["id"]]["home"]][0])}</b><span class="note">{e(CMP[c["id"]]["home_t"])}</span></div>
+<div><span class="gk">Weight</span><b>{wtxt(c["id"])}</b><span class="note">{"Added on top of B or C" if CMP[c["id"]].get("addon") else f"Standard pyramid set ≈ {BASE_G} g" + ("" if CMP[c["id"]]["worn"] else "; not worn daily")}</span></div>
+<div><span class="gk">Cost estimate</span><b>€{CMP[c["id"]]["prod"][0]:,}–{CMP[c["id"]]["prod"][1]:,}</b><span class="note">Product parts, without certification. Lab demo: €{CMP[c["id"]]["demo"][0]:,}–{CMP[c["id"]]["demo"][1]:,}</span></div>
+</div>
+<p class="note"><a href="../index.html#compare">Compare all concepts →</a> Estimates for orientation, not quotes.</p>
+</div></section>
 <section class="band" id="gait"><div class="in">
 <h2>Gait check: {e(GAIT[c["id"]]["short"])}</h2>
 <p class="note">Simulated walk of the same leg. Deviations are drawn exaggerated; numbers are real values. Dashed line = load line: green in front of the knee, red behind it.</p>
@@ -276,4 +367,5 @@ def page(c, i):
 for i, c in enumerate(C):
     open(os.path.join(ROOT, 'concepts', c['slug'] + '.html'), 'w').write(page(c, i))
 json.dump({c['id']: c['slug'] for c in C}, open(os.path.join(ROOT, 'concepts', 'index.json'), 'w'))
-print('wrote', len(C), 'pages')
+update_index()
+print('wrote', len(C), 'pages + comparison')
