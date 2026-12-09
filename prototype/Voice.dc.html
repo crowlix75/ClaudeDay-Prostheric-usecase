@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Say how it feels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2457D6}a:hover{color:#1A3FA0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #14171F; display: flex; flex-direction: column; padding: 24px 20px 28px">
+<a href="Video.dc.html" aria-label="Back to video" style="width: 44px; height: 44px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14171F" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">How does it feel?</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #3D4250">Talk the way you would to your prosthetist. Where do you feel pressure? When does it start? Anything new?</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<button type="button" onClick="{{toggle}}" aria-label="{{micLabel}}" style="{{micStyle}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<div style="font-size: 13px; font-weight: 600; color: #5B6170">{{micHint}}</div>
+</div>
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 16px; padding: 14px 16px">
+<div style="font-size: 12px; color: #5B6170">What you said</div>
+<div style="margin-top: 6px; font-size: 15px; line-height: 1.5">"It feels like wearing the wrong shoe size. There's pressure at the front of the knee after about twenty minutes, and my back aches in the evening."</div>
+</div>
+<div style="margin-top: 12px; font-size: 12px; color: #5B6170">What we picked up. Tap one to correct it.</div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #FBE7D8; color: #7C2D12; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600">Feels: wrong shoe size</span>
+<span style="background: #FBE7D8; color: #7C2D12; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600">Where: front of knee</span>
+<span style="background: #E4EAF8; color: #1A3FA0; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600">When: after 20 min</span>
+<span style="background: #E4EAF8; color: #1A3FA0; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600">Also: back ache, evenings</span>
+</div>
+</sc-if>
+<div style="margin-top: auto">
+<sc-if value="{{done}}" hint-placeholder-val="{{ true }}">
+<a href="Result.dc.html" style="background: #14171F; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; border-radius: 14px; min-height: 52px; display: flex; align-items: center; justify-content: center">See my result</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { phase: 'done' }; }
+  renderVals() {
+    const ph = this.state.phase;
+    const rec = ph === 'rec';
+    return {
+      done: ph === 'done',
+      toggle: () => this.setState({ phase: rec ? 'done' : 'rec' }),
+      micLabel: rec ? 'Stop recording' : 'Start talking',
+      micHint: rec ? 'Listening… tap to stop' : (ph === 'done' ? 'Tap to talk again' : 'Tap to start talking'),
+      micStyle: 'width: 88px; height: 88px; border-radius: 44px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; background: ' + (rec ? '#B8400B' : '#2457D6') + '; box-shadow: 0 0 0 ' + (rec ? '10px #FBE7D8' : '8px #E4EAF8')
+    };
+  }
+}
+</script>
+</body>
+</html>

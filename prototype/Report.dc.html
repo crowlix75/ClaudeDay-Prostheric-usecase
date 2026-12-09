@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share with prosthetist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2457D6}a:hover{color:#1A3FA0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #14171F; display: flex; flex-direction: column; padding: 24px 20px 28px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14171F" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Report for your prosthetist</h1>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #3D4250">Your prosthetist sees the same data before you come in, so the visit starts with facts, not memory.</p>
+<div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="font-size: 15px; font-weight: 600">[Your clinic name]</div>
+<div style="font-size: 12px; color: #5B6170">3 Nov to 9 Dec</div>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><div style="width: 8px; height: 8px; border-radius: 4px; background: #C2410C; margin-top: 6px; flex: none"></div><div style="font-size: 14px; line-height: 1.45">Step length symmetry down from 93% to 84% over 3 weeks (video checks)</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><div style="width: 8px; height: 8px; border-radius: 4px; background: #C2410C; margin-top: 6px; flex: none"></div><div style="font-size: 14px; line-height: 1.45">Change began with a new pair of shoes on 24 Nov</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><div style="width: 8px; height: 8px; border-radius: 4px; background: #C2410C; margin-top: 6px; flex: none"></div><div style="font-size: 14px; line-height: 1.45">Says: “like wearing the wrong shoe size”, pressure at the front of the knee after 20 min</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><div style="width: 8px; height: 8px; border-radius: 4px; background: #C2410C; margin-top: 6px; flex: none"></div><div style="font-size: 14px; line-height: 1.45">Pylon leans 4° forward at mid-stance (1° at baseline)</div></div>
+</div>
+<label for="note" style="margin-top: 18px; font-size: 14px; font-weight: 600">Add a note (optional)</label>
+<textarea id="note" rows="3" placeholder="For example: some pain on the inside of the knee after long walks" style="margin-top: 8px; font-family: inherit; font-size: 14px; line-height: 1.45; padding: 12px; border-radius: 12px; border: 1px solid #C5CAD3; background: #FFFFFF; color: #14171F; resize: none"></textarea>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; background: #EEF2FC; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45"><strong>Sent.</strong> Your clinic will reply with a time for a short adjustment visit. You can keep using the leg as normal.</div>
+</sc-if>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{send}}" style="{{sendStyle}}">{{sendLabel}}</button>
+<a href="Main.dc.html" style="color: #14171F; text-decoration: none; font-size: 15px; font-weight: 600; border-radius: 14px; min-height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #C5CAD3; background: #FFFFFF">Back to home</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() {
+    const sent = this.state.sent;
+    return {
+      sent,
+      send: () => this.setState({ sent: true }),
+      sendLabel: sent ? 'Request sent' : 'Send report and request adjustment',
+      sendStyle: 'font-family: inherit; font-size: 16px; font-weight: 600; border-radius: 14px; min-height: 52px; border: none; cursor: pointer; color: ' + (sent ? '#14171F' : '#FFFFFF') + '; background: ' + (sent ? '#D9E1F5' : '#14171F')
+    };
+  }
+}
+</script>
+</body>
+</html>

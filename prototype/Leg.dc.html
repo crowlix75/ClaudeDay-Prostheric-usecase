@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My leg's adjuster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2457D6}a:hover{color:#1A3FA0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F8; font-family: Inter, system-ui, sans-serif; color: #14171F; display: flex; flex-direction: column; padding: 16px 20px 20px">
+<div style="display: flex; align-items: center; gap: 4px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14171F" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="font-size: 13px; font-weight: 600; color: #5B6170">My leg</div>
+</div>
+<h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 600; line-height: 1.2">Which adjuster is on your leg?</h1>
+<p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: #3D4250">It decides what you can tune at home. Pick yours, or compare the ones you could get.</p>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="margin-top: 10px">
+<div style="{{g.labelStyle}}"><span style="{{g.dotStyle}}"></span>{{g.label}}</div>
+<div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{g.items}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="{{o.style}}"><span style="font-weight: 700">{{o.key}}</span> {{o.short}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #E2E5EA; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.2">{{sel.key}} · {{sel.name}}</div>
+<div style="{{badgeStyle}}">{{sel.badge}}</div>
+</div>
+<div style="font-size: 13.5px; line-height: 1.45; color: #3D4250">{{sel.what}}</div>
+<div style="display: grid; grid-template-columns: 92px 1fr; row-gap: 6px; column-gap: 8px; font-size: 13px; line-height: 1.35; border-top: 1px solid #EEF0F4; padding-top: 8px">
+<div style="color: #5B6170">You can tune</div><div style="font-weight: 600">{{sel.tune}}</div>
+<div style="color: #5B6170">Lock</div><div>{{sel.lock}}</div>
+<div style="color: #5B6170">Safe because</div><div>{{sel.safe}}</div>
+</div>
+</div>
+<div style="margin-top: auto; font-size: 11.5px; line-height: 1.4; color: #5B6170">Options from the Free-Align concept study (A–M). Home limits are proposals, to be set by your prosthetist.</div>
+<a href="{{ctaHref}}" style="margin-top: 10px; background: #14171F; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; border-radius: 14px; min-height: 52px; display: flex; align-items: center; justify-content: center">{{ctaLabel}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'A' }; }
+  renderVals() {
+    const H = 'home', C = 'clinic', F = 'fixed';
+    const opts = [
+      { key: 'A', short: 'Pyramid', g: H, name: 'Pyramid + sliding adapter', badge: 'Your leg today', what: "Today's standard. Four set screws tilt the foot; a slide shifts it in 2 mm steps.", tune: 'Foot angle, in quarter turns of the screws', lock: '4 set screws, tightened in a cross pattern', safe: 'Max 2 quarter turns each way, check walk after each step, undo' },
+      { key: 'B', short: 'Ball-lock', g: H, name: 'Ball-lock + X–Y slide', badge: 'Best take-home', what: 'A ball joint with one locking collar, plus two slides with mm scales. Proposed as the take-home leg.', tune: 'Forward/back and side shift on the scaled slides', lock: 'Collar stays locked at home; 2 slide screws', safe: 'The scale shows the exact mm, so the app can check you are within ±limits' },
+      { key: 'G', short: 'Click teeth', g: H, name: 'Serrated (Hirth) faces', badge: 'Safest', what: 'Toothed faces that click in fixed 1° steps. Very stiff, and the tooth count is the record.', tune: 'Foot angle in 1° clicks, rotation in steps', lock: 'One central bolt, teeth carry the load', safe: "Can't be set between steps or slip; the app counts clicks from baseline" },
+      { key: 'E', short: 'Sensor add-on', g: H, name: 'Sensors on B or C', badge: 'Add-on', what: 'Encoders and a motion sensor read the alignment and log it.', tune: 'Nothing extra: it confirms what you changed', lock: 'Same as the adjuster it sits on', safe: 'Warns if the setting slips, and logs every change for the prosthetist' },
+      { key: 'C', short: 'Hexapod', g: C, name: 'Manual hexapod', badge: 'Clinic', what: 'Six lockable struts with mm scales; software pivots the socket about the right point.', tune: 'Not at home. Used to find your alignment', lock: '6 turnbuckle struts', safe: 'The app sends your video and words to the prosthetist instead' },
+      { key: 'F', short: 'Cradle', g: C, name: 'Goniometer cradle', badge: 'Clinic jig', what: 'Arc rails centred on the socket: tilting moves nothing else.', tune: 'Not at home', lock: 'Clamp per axis', safe: 'The app sends a report to the clinic' },
+      { key: 'H', short: 'Tripod', g: C, name: 'Tripod (3-RPS) + slide', badge: 'Clinic', what: 'Three struts set two tilts and height; a slide adds the shifts.', tune: 'Not at home', lock: '3 strut locks + slide screws', safe: 'The app sends a report to the clinic' },
+      { key: 'I', short: 'Motorised', g: C, name: 'Motorised hexapod', badge: 'Clinic, research', what: 'Motors change the alignment while you walk on a treadmill, guided by a load cell.', tune: 'Not at home', lock: 'Motor brakes', safe: 'Result is copied to a take-home adjuster (B or M)' },
+      { key: 'J', short: 'Hydraulic', g: C, name: 'Hydraulic-lock hexapod', badge: 'Clinic', what: 'Six linked cylinders float freely; one valve locks them all.', tune: 'Not at home', lock: 'One valve', safe: 'The app sends a report to the clinic' },
+      { key: 'K', short: 'Heat-set', g: C, name: 'Phase-change lock', badge: 'Clinic', what: 'Heat to about 62 °C, align, cool: the alloy sets around the ball. Re-heatable.', tune: 'Not at home (needs heat and a jig)', lock: 'Alloy solidifies', safe: 'The app sends a report to the clinic' },
+      { key: 'L', short: 'Vacuum', g: C, name: 'Jamming lock', badge: 'Trial stage', what: 'Granules around the ball go rigid under vacuum. Instant and reversible.', tune: 'Not at home', lock: 'Vacuum', safe: 'Softer lock can drift: the app watches for it' },
+      { key: 'D', short: 'Resin', g: F, name: 'Set-and-cure coupling', badge: 'Fixed', what: 'Resin fixes the found alignment for good. No adjuster left on the leg.', tune: 'Nothing. Re-adjusting means cut and recast', lock: 'Cured resin', safe: 'The app still spots drift (shoes, weight) and tells the clinic' },
+      { key: 'M', short: 'Printed', g: F, name: 'Printed patient adapter', badge: 'Fixed', what: 'Your found alignment as one printed titanium part with the exact angles.', tune: 'Nothing. A change means a new print', lock: 'One solid part', safe: 'The app spots drift and sends the clinic a report for a reprint' }
+    ];
+    const meta = { home: ['Tune at home with the app', '#1F7A4D'], clinic: ['Clinic only: the app sends a report', '#2457D6'], fixed: ['Fixed: no adjusting', '#5B6170'] };
+    const sel = opts.find(o => o.key === this.state.sel);
+    const chip = o => {
+      const on = o.key === this.state.sel, c = meta[o.g][1];
+      return 'font-family: inherit; font-size: 13px; min-height: 32px; padding: 0 10px; border-radius: 10px; cursor: pointer; ' +
+        (on ? 'background: ' + c + '; color: #FFFFFF; border: 1px solid ' + c : 'background: #FFFFFF; color: #14171F; border: 1px solid #D5D9E0');
+    };
+    const groups = [H, C, F].map(g => ({ label: meta[g][0], labelStyle: 'display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: ' + meta[g][1], dotStyle: 'width: 8px; height: 8px; border-radius: 4px; background: ' + meta[g][1],
+      items: opts.filter(o => o.g === g).map(o => ({ key: o.key, short: o.short, style: chip(o), pick: () => this.setState({ sel: o.key }) })) }));
+    const home = sel.g === H;
+    return {
+      groups, sel,
+      badgeStyle: 'flex: none; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 4px 9px; background: ' + (home ? '#E6F4EC' : sel.g === C ? '#E8EEFB' : '#EEF0F4') + '; color: ' + meta[sel.g][1],
+      ctaHref: home ? 'Tune.dc.html' : 'Report.dc.html',
+      ctaLabel: home ? 'Self-tune this adjuster' : 'Send my check to the prosthetist'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -127,7 +127,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <header class="band top"><div class="in">
 <h1>Free-Align: aligning a below-knee prosthesis from the patient, not from the catalogue</h1>
 <p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
-<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
+<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#prototype">User App Prototype</a><a href="#sources">Sources</a></nav>
 </div></header>
 
 <div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button></div></div>
@@ -274,6 +274,29 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <li>Validation: <b>Sample from simulator</b>, show the measured numbers matching; then load a real photo or a short walking video and mark the points live.</li>
 <li>Close with the next steps: build concept B, lock-slip test, instrumented version E.</li>
 </ol>
+</div></section>
+
+<section class="band alt" id="prototype"><div class="in">
+<h2>User App Prototype: Gait Check, a phone app that spots alignment drift and guides safe self-tuning</h2>
+<p class="lede">No sensors to buy: the phone films the walk and listens to how it feels. Baseline video is recorded at the prosthetist's alignment session. Self-tuning only happens within limits the prosthetist sets. All numbers are sample data.</p>
+<div class="protoRow">
+<div class="phone"><iframe id="protoFrame" src="prototype/Main.dc.html" title="Gait Check app prototype" width="390" height="844" loading="lazy"></iframe></div>
+<div class="protoSide">
+<h3>Screens</h3>
+<div class="protoBtns" id="protoBtns"><button data-scr="Main.dc.html">1. Home</button><button data-scr="Check.dc.html">2. Start a check</button><button data-scr="Video.dc.html">3. Film your walk</button><button data-scr="Voice.dc.html">4. Say how it feels</button><button data-scr="Result.dc.html">5. Check result</button><button data-scr="Tune.dc.html">6. Self-tune step by step</button><button data-scr="Tuned.dc.html">7. Tuning result</button><button data-scr="Report.dc.html">8. Share with prosthetist</button><button data-scr="Leg.dc.html">9. My leg: adjuster options</button></div>
+<p class="note">Click through the app inside the phone, or jump to a screen with the buttons.</p>
+<h3>Safety guardrails</h3>
+<ol class="steps">
+<li>The prosthetist decides which screw can be turned and how far (here: foot angle, max 2 quarter turns each way).</li>
+<li>One small step at a time, then a check walk.</li>
+<li>If the walk gets worse, the app asks you to undo.</li>
+<li>Past the safe range, tuning locks and the app sends you to the clinic.</li>
+<li>Every change is logged for the prosthetist.</li>
+</ol>
+<p class="note">Adjuster options come from the concepts A–M above. A, B and G can be self-tuned at home within limits (E adds sensors that log each change). Clinic-only parts (C, F, H, I, J, K, L) and fixed parts (D, M) get a report to the prosthetist instead.</p>
+</div></div>
+<style>.protoRow{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:18px}.phone{flex:none;width:392px;max-width:100%;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}.phone iframe{display:block;border:0;width:390px;max-width:100%;height:844px}.protoSide{flex:1 1 320px;max-width:560px}.protoBtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.protoBtns button{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.protoBtns button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}</style>
+<script>(()=>{const f=document.getElementById('protoFrame'),B=[...document.querySelectorAll('#protoBtns button')];B.forEach(b=>b.addEventListener('click',()=>{f.src='prototype/'+b.dataset.scr;B.forEach(x=>x.setAttribute('aria-pressed',x===b))}));B[0].setAttribute('aria-pressed','true')})()</script>
 </div></section>
 
 <section class="band" id="walk" hidden><div class="in">
