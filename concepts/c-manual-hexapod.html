@@ -29,9 +29,9 @@
 </div></section>
 <section class="band" id="gait"><div class="in">
 <h2>Gait check: aligned vs. misaligned, foot too anterior</h2>
-<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<p>The clip runs in three steps: <b>1</b> the misaligned walk with its socket/coupling setting on top, <b>2</b> the correction on the socket (yellow arrows to the green target), <b>3</b> the aligned walk. Deviations are drawn exaggerated so they are easy to see; all numbers are the real values. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
 <div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
-<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-seq="0">1 · Misaligned</button><button data-seq="1">2 · Correction</button><button data-seq="2">3 · Aligned</button>
 <input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
 <div class="gcols">
 <div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
@@ -55,6 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Hexapod_positioner_aka_Stewart_platform_x2.jpg">Hexapod positioner aka Stewart platform x2.jpg</a> by User Mike1024 on en.wikipedia, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Taylor_Spatial_Frame.jpg">Taylor Spatial Frame.jpg</a> by Pagemaker787, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Turnbuckle.jpg">Turnbuckle.jpg</a> by unknown, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ilizarov_apparatus.jpg">Ilizarov apparatus.jpg</a> by Dimmando, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "C", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20], ["h", -10, 10]], "lock": ["Lock struts", "Unlock struts"], "start": {"fx": 5}, "pivot": "mpt", "stroke": 12, "lockFreezes": false};</script>
 <script type="module" src="viewer.js"></script>
-<script>window.GAIT={"id": "C", "short": "foot too anterior", "bad": {"llx": 30, "kO": -6, "hOff": 0.05}};</script>
+<script>window.GAIT={"id": "C", "short": "foot too anterior", "bad": {"llx": 30, "kO": -6, "hOff": 0.05}, "corr": {"fx": 3, "ap": -8}, "tool": "six turnbuckle struts", "title": "Manual hexapod (Stewart / Taylor-frame style)"};</script>
 <script src="gait.js"></script>
 </body></html>

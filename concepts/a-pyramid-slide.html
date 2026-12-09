@@ -29,9 +29,9 @@
 </div></section>
 <section class="band" id="gait"><div class="in">
 <h2>Gait check: aligned vs. misaligned, foot too posterior</h2>
-<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<p>The clip runs in three steps: <b>1</b> the misaligned walk with its socket/coupling setting on top, <b>2</b> the correction on the socket (yellow arrows to the green target), <b>3</b> the aligned walk. Deviations are drawn exaggerated so they are easy to see; all numbers are the real values. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
 <div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
-<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-seq="0">1 · Misaligned</button><button data-seq="1">2 · Correction</button><button data-seq="2">3 · Aligned</button>
 <input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
 <div class="gcols">
 <div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
@@ -55,6 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg">US Navy 101112-N-7214P-006 A variety of custom carbon technology prosthetic feet are made in the prosthetic laboratory at Naval Medical Center San.jpg</a> by U.S. Navy photo by Mass Communication Specialist 1st Class Anastasia Puscian, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Ankle-foot_prosthesis.jpg">Ankle-foot prosthesis.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prosthetic_foot.jpg">Prosthetic foot.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "A", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Tighten set screws", "Loosen set screws"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
 <script type="module" src="viewer.js"></script>
-<script>window.GAIT={"id": "A", "short": "foot too posterior", "bad": {"llx": -32, "kO": 10, "hOff": -0.07}};</script>
+<script>window.GAIT={"id": "A", "short": "foot too posterior", "bad": {"llx": -32, "kO": 10, "hOff": -0.07}, "corr": {"fx": -2, "ap": 8}, "tool": "set screws + sliding adapter", "title": "Pyramid + sliding adapter"};</script>
 <script src="gait.js"></script>
 </body></html>

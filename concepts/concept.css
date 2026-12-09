@@ -71,5 +71,5 @@ th{color:var(--mut);font-weight:500;width:42%}
 .card.bad{border-left:4px solid var(--red)}.card.good{border-left:4px solid var(--ok)}
 .scroll{overflow-x:auto}
 
-#gaitcv{aspect-ratio:1/0.62}
+#gaitcv{aspect-ratio:1/0.85}
 .gpics canvas{aspect-ratio:1/1.05}
