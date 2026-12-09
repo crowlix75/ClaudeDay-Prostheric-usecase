@@ -137,8 +137,160 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
 </div></header>
 
-<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="home" aria-selected="true">Home</button><button role="tab" data-tab="main" aria-selected="false">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
 <nav class="nav subnav" aria-label="Sections on this tab"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
+<section class="band" id="home" hidden><div class="in">
+<div class="hm-hero slide" data-title="Free-Align">
+<p class="hm-kicker">Claude Build Day · Lab demo</p>
+<h2 class="hm-title">Free-Align</h2>
+<p class="hm-sub">Aligning a below-knee prosthesis from the patient, not from the catalogue: a free coupling, checked with photos and video, tuned safely at home.</p>
+<div class="hm-stats"><div><b>13</b><span>coupling concepts</span></div><div><b>28</b><span>alignment criteria from photos and video</span></div><div><b>3</b><span>real walking clips analysed</span></div><div><b>1</b><span>phone app for daily checks</span></div></div>
+<div class="hm-go"><button class="pri" id="hmPresent">▶ Present</button><a href="#tools" data-goto="main">Explore everything ↓</a></div>
+</div>
+
+<div class="hm-grid">
+<article class="hm-card slide" data-title="Problem">
+<div class="hm-num">1 · Problem</div>
+<h3>Every alignment starts at the same catalogue position, then reaches the patient by trial and error</h3>
+<div class="hm-two"><ul class="hm-list">
+<li><b>Coupled screws.</b> Tilting the pyramid also moves the foot; one change needs several adapters.</li>
+<li><b>Small steps.</b> Four set screws, 2 mm slides: loosen, move, tighten, walk again.</li>
+<li><b>Judged by eye.</b> Gait is watched, not measured.</li>
+<li><b>Not recorded.</b> The next prosthesis starts from zero again.</li>
+</ul>
+<svg class="hm-vis" viewBox="0 0 220 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M70 20h80l-12 70H82z" fill="var(--pan)"/><rect x="92" y="92" width="36" height="12" rx="3" fill="var(--blue)" stroke="none"/><path d="M110 104v96" stroke-width="10" stroke="var(--ti)"/><path d="M80 204h70q14 0 14 12H80z" fill="var(--pan)"/></g><g stroke="var(--red)" stroke-width="3" fill="none"><path d="M150 40a60 60 0 0 1 10 70" marker-end="url(#hmA)"/><path d="M60 120a60 60 0 0 1 -6-50" marker-end="url(#hmA)"/></g><text x="110" y="232" text-anchor="middle" font-size="13" fill="var(--mut)">loosen · move · tighten · walk · repeat</text><defs><marker id="hmA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs></svg></div>
+<a class="hm-open" href="#tools" data-goto="main" data-scroll="problem">Problem and literature →</a>
+</article>
+
+<article class="hm-card slide" data-title="Solution concepts">
+<div class="hm-num">2 · Solution concepts</div>
+<h3>A coupling that takes any position inside a safe envelope, locks with one action and records where it is</h3>
+<div class="hm-chips">
+<span><b>B</b> Ball-lock + X–Y slide <i class="m-guided"></i></span><span><b>C</b> Manual hexapod <i class="m-guided"></i></span><span><b>G</b> Serrated teeth: count to adjust <i class="m-guided"></i></span>
+<span><b>J</b> Hydraulic lock: one valve <i class="m-semi"></i></span><span><b>K</b> Heat-and-set alloy <i class="m-semi"></i></span><span><b>E</b> Sensors on B or C <i class="m-semi"></i></span>
+<span><b>I</b> Alignment robot (clinic) <i class="m-auto"></i></span><span><b>M</b> Printed patient adapter <i class="m-clinic"></i></span><span>+ 5 more</span>
+</div>
+<p class="hm-key"><i class="m-auto"></i>fully automated <i class="m-semi"></i>semi-automated <i class="m-guided"></i>manual, guided <i class="m-clinic"></i>clinic only</p>
+<p><b>Best path:</b> find the alignment fast with B or C + sensors in the clinic, wear a light printed adapter (M) daily, fine-tune at home with indexed teeth (G).</p>
+<a class="hm-open" href="#tools" data-goto="main" data-scroll="concepts">13 concepts with 3D models →</a> <a class="hm-open" href="#compare" data-goto="compare">Build, weight, cost →</a>
+</article>
+
+<article class="hm-card slide" data-title="Video analysis">
+<div class="hm-num">3 · Analysis via video</div>
+<h3>A phone video of a walk is enough to measure lean, pelvis, timing and knee position</h3>
+<figure class="hm-img"><img src="docs/walk/strip-clip1.jpg" alt="Filmstrip of one stride, front view, privacy-blurred" loading="lazy"><figcaption>One stride, front view. Markerless pose tracking, face and background removed.</figcaption></figure>
+<div class="hm-facts"><div><b>8.4° vs 4.0°</b><span>trunk lean over prosthesis vs sound side (Clip 1)</span></div><div><b>32 mm</b><span>knee inside the foot at midstance: foot set too far out</span></div><div><b>Clip 3</b><span>best of three settings: 8 of 11 criteria in target</span></div></div>
+<a class="hm-open" href="#walk" data-goto="walk">Walk analysis →</a> <a class="hm-open" href="#gaitcmp" data-goto="gaitcmp">Gait comparison →</a>
+</article>
+
+<article class="hm-card slide" data-title="Photo analysis">
+<div class="hm-num">4 · Analysis via pictures</div>
+<h3>Standing photos give the static alignment: mark six points, get the angles and the load line</h3>
+<div class="hm-two"><div class="hm-pics"><img src="docs/walk/clip1-pros-stance.jpg" alt="Prosthetic stance, front view" loading="lazy"><img src="docs/walk/clip3-pros-stance.jpg" alt="Prosthetic stance, front view, other setting" loading="lazy"></div>
+<ul class="hm-list">
+<li><b>Socket flexion</b> ≈ 5° + contracture</li>
+<li><b>Load line</b> ⅓ foot length from heel, at or just in front of the knee</li>
+<li><b>Pylon vertical</b> ±2° in both planes</li>
+<li><b>Foot flat, pelvis level, toe-out</b> like the sound side</li>
+<li><b>28 criteria</b> in all: 11 measured, 17 waiting for photos and side clips</li>
+</ul></div>
+<a class="hm-open" href="#tools" data-goto="main" data-scroll="validate">Photo validation tool →</a> <a class="hm-open" href="#criteria" data-goto="criteria">All criteria →</a>
+</article>
+
+<article class="hm-card slide" data-title="Mobile app">
+<div class="hm-num">5 · Mobile app for daily use</div>
+<h3>Gait Check: the phone films a walk, spots drift and guides small, safe adjustments</h3>
+<div class="hm-two"><div class="hm-phone"><iframe src="prototype/Main.dc.html" title="Gait Check app, home screen" loading="lazy" tabindex="-1"></iframe></div>
+<ol class="hm-list">
+<li>Baseline video at the prosthetist's fitting.</li>
+<li>Weekly check: film 10 steps, say how it feels.</li>
+<li>Drift found → one guided step, e.g. a quarter turn.</li>
+<li>Check walk again; worse → undo.</li>
+<li>Outside the prosthetist's limits → locked, go to the clinic. Every change is logged.</li>
+</ol></div>
+<a class="hm-open" href="#prototype" data-goto="prototype">Click through the app →</a>
+</article>
+
+<article class="hm-card slide" data-title="Customization">
+<div class="hm-num">6 · Customization</div>
+<h3>Make it yours: covers, colours, shapes and your own pictures, designed by typing</h3>
+<svg class="hm-legs" viewBox="0 0 420 220" aria-hidden="true"><defs>
+<pattern id="hmL" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#111214"/><path d="M0 0v16M0 0h16" stroke="#ff6a13" stroke-width="3"/></pattern>
+<pattern id="hmS" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="22" height="22" fill="#f4f5f6"/><rect width="8" height="22" fill="#d42a24"/></pattern>
+<pattern id="hmW" width="40" height="18" patternUnits="userSpaceOnUse"><rect width="40" height="18" fill="#0e4c7a"/><path d="M0 9q10-8 20 0t20 0" stroke="#39c6d8" stroke-width="3" fill="none"/></pattern></defs>
+<g id="hmLeg"><path d="M-22 10q-10 50 0 90q8 50 6 80h32q-2-30 6-80q10-40 0-90z"/></g>
+<use href="#hmLeg" x="70" fill="#e0b896"/><use href="#hmLeg" x="160" fill="url(#hmL)"/><use href="#hmLeg" x="250" fill="url(#hmS)"/><use href="#hmLeg" x="340" fill="url(#hmW)"/>
+<g font-size="12" fill="var(--mut)" text-anchor="middle"><text x="70" y="210">skin-match</text><text x="160" y="210">lattice</text><text x="250" y="210">sporty stripes</text><text x="340" y="210">“ocean theme”</text></g></svg>
+<p class="hm-prompt">“slim matte black calf with orange lattice, my logo on the socket”</p>
+<p>Prompt or manual controls, 3D preview, weight and cost estimate. Covers end below the coupling, so adjustment stays reachable.</p>
+<a class="hm-open" href="#custom" data-goto="custom">Design a cover →</a>
+</article>
+
+<article class="hm-card hm-wide slide" data-title="How it fits together">
+<div class="hm-num">7 · How it fits together</div>
+<h3>From fitting to daily life, every step measured and recorded</h3>
+<ol class="hm-flow">
+<li><b>Fit</b><span>Free coupling placed for this patient, not the catalogue</span></li>
+<li><b>Photo check</b><span>Static alignment from two standing photos</span></li>
+<li><b>Video check</b><span>Dynamic alignment from a walking clip</span></li>
+<li><b>Record</b><span>Angles and offsets saved as the baseline</span></li>
+<li><b>Daily app</b><span>Drift spotted, safe guided tuning at home</span></li>
+<li><b>Personalise</b><span>A cover the user designs</span></li>
+</ol>
+</article>
+</div>
+</div></section>
+<div class="hm-pbar" id="hmBar" hidden><button id="hmPrev" aria-label="Previous slide">←</button><span id="hmPos"></span><button id="hmNext" aria-label="Next slide">→</button><button id="hmExit">Exit (Esc)</button></div>
+<style>
+.hm-hero{padding:28px 0 34px}.hm-kicker{color:var(--blue);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0}
+.hm-title{font-size:clamp(44px,8vw,88px);line-height:1;margin:8px 0 12px;letter-spacing:-.02em}.hm-sub{font-size:clamp(18px,2.2vw,24px);max-width:48ch;color:var(--mut);margin:0}
+.hm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0}.hm-stats div{border-left:3px solid var(--blue);padding:4px 12px}.hm-stats b{display:block;font-size:36px;line-height:1.1}.hm-stats span{color:var(--mut);font-size:14px}
+.hm-go{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hm-go .pri{font-size:17px;padding:10px 20px}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.hm-card{border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.hm-card h3{font-size:21px;line-height:1.25;margin:0}.hm-num{font-size:13px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.hm-card p{margin:0}.hm-open{font-weight:700;margin-right:14px}.hm-card>a.hm-open{margin-top:auto;display:inline}.hm-card>a.hm-open+a.hm-open{margin-top:-12px}
+.hm-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}.hm-list{margin:0;padding-left:20px;display:grid;gap:6px}
+.hm-vis{width:100%;max-height:220px;color:var(--ink)}
+.hm-chips{display:flex;flex-wrap:wrap;gap:6px}.hm-chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.hm-chips i,.hm-key i{width:10px;height:10px;border-radius:3px;display:inline-block}.hm-key{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.hm-key i{margin-left:6px}
+.hm-img{margin:0}.hm-img img{width:100%;height:auto;border-radius:8px;display:block}.hm-img figcaption{font-size:13px;color:var(--mut);padding-top:4px}
+.hm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hm-facts b{display:block;font-size:20px}.hm-facts span{font-size:13px;color:var(--mut)}
+.hm-pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hm-pics img{width:100%;height:auto;border-radius:8px;display:block}
+.hm-phone{width:min(100%,220px);aspect-ratio:390/844;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;justify-self:center}
+.hm-phone iframe{width:390px;height:844px;border:0;transform:scale(var(--ps,.56));transform-origin:0 0;pointer-events:none}
+.hm-legs{width:100%;max-height:230px}.hm-prompt{font-style:italic;border-left:3px solid var(--blue);padding:6px 12px;background:var(--pan)}
+.hm-wide{grid-column:1/-1}.hm-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;counter-reset:f}
+.hm-flow li{counter-increment:f;border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}.hm-flow li::before{content:counter(f);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-bottom:6px}
+.hm-flow b{display:block}.hm-flow span{font-size:13px;color:var(--mut)}
+@media(max-width:640px){.hm-two{grid-template-columns:minmax(0,1fr)}.hm-facts{grid-template-columns:minmax(0,1fr)}}
+header.top[hidden]{display:none}
+/* presenter mode */
+body.presenting header.top,body.presenting .tabbar,body.presenting .subnav,body.presenting footer,body.presenting section.band:not(#home){display:none!important}
+body.presenting #home{padding:0}body.presenting #home>.in{max-width:none;padding:0}body.presenting .hm-grid{display:block}
+body.presenting .slide{display:none;min-height:100vh;box-sizing:border-box;padding:6vh 8vw 12vh;border:0;border-radius:0;justify-content:center;font-size:clamp(17px,1.6vw,24px)}
+body.presenting .slide.cur{display:flex;flex-direction:column}
+body.presenting .hm-card h3{font-size:clamp(28px,3.4vw,48px)}body.presenting .hm-num{font-size:clamp(14px,1.2vw,18px)}
+body.presenting .hm-two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}body.presenting .hm-phone{width:min(30vh,300px)}body.presenting .hm-vis,body.presenting .hm-legs{max-height:40vh}
+body.presenting .hm-pics img{max-height:48vh;width:auto;justify-self:center}body.presenting .hm-img img{max-height:32vh;object-fit:contain}
+body.presenting .hm-chips span{font-size:.85em;padding:6px 14px}body.presenting .hm-key,body.presenting .hm-facts span,body.presenting .hm-img figcaption,body.presenting .hm-flow span{font-size:.75em}body.presenting .hm-stats span{font-size:.8em}body.presenting .hm-stats b{font-size:clamp(36px,4vw,64px)}
+body.presenting .hm-open,body.presenting .hm-go{display:none}body.presenting .hm-facts b{font-size:clamp(22px,2.4vw,36px)}
+.hm-pbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:14px}
+.hm-pbar[hidden]{display:none}.hm-pbar button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}#hmPos{min-width:150px;text-align:center;color:var(--mut)}
+</style>
+<script>
+(()=>{const body=document.body,S=()=>[...document.querySelectorAll('#home .slide')],bar=document.getElementById('hmBar');let i=0;
+const fit=()=>document.querySelectorAll('.hm-phone').forEach(p=>p.style.setProperty('--ps',p.clientWidth/390));
+function go(k){const s=S();i=Math.max(0,Math.min(s.length-1,k));s.forEach((x,j)=>x.classList.toggle('cur',j===i));document.getElementById('hmPos').textContent=(i+1)+' / '+s.length+' · '+s[i].dataset.title;fit();window.scrollTo(0,0);}
+function start(){body.classList.add('presenting');bar.hidden=false;go(0);document.documentElement.requestFullscreen?.().catch(()=>{});}
+function stop(){body.classList.remove('presenting');bar.hidden=true;S().forEach(x=>x.classList.remove('cur'));if(document.fullscreenElement)document.exitFullscreen();fit();}
+document.getElementById('hmPresent').onclick=start;document.getElementById('hmExit').onclick=stop;
+document.getElementById('hmPrev').onclick=()=>go(i-1);document.getElementById('hmNext').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(!body.classList.contains('presenting'))return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1);}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='Escape')stop();});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&body.classList.contains('presenting'))stop();});
+document.querySelectorAll('#home [data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=a.dataset.goto;document.querySelector('.tabbar [data-tab="'+t+'"]').click();if(a.dataset.scroll)setTimeout(()=>document.getElementById(a.dataset.scroll)?.scrollIntoView(),30);}));
+addEventListener('resize',fit);new ResizeObserver(fit).observe(document.getElementById('home'));})();
+</script>
 <section class="band" id="sim"><div class="in">
 <div class="sim">
 <div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
@@ -793,10 +945,10 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
-function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';if(window.setH)setH();}
-const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
-B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['home','walk','gaitcmp','criteria','prototype','compare','custom'],hdr=document.querySelector('header.top');
+function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';hdr.hidden=t==='home';if(window.setH)setH();}
+const cur=()=>{const h=location.hash.slice(1);return P.includes(h)?h:(!h?'home':'main');};
+B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='home'?location.pathname:'#'+(b.dataset.tab==='main'?'tools':b.dataset.tab));show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
 window.setH=()=>{const r=document.documentElement.style,h=document.querySelector('.tabbar').offsetHeight,n=nav.hidden?0:nav.offsetHeight;r.setProperty('--tbh',h+'px');r.setProperty('--stk',(h+n+8)+'px')};setH();addEventListener('resize',setH);addEventListener('hashchange',()=>show(cur()));show(cur());})();
 </script>
 <script type="module" src="custom/designer.js"></script>
