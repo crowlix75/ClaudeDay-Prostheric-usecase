@@ -164,6 +164,13 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <li><b>Not recorded.</b> The next prosthesis starts from zero again.</li>
 <li><b>Drift at home.</b> Socket fit and the limb change; the user waits weeks for the next clinic visit.</li>
 </ul></div>
+<div class="hs-nums">
+<div><b>≈ 70,000</b><span>leg amputations a year in Germany, ≈ 17,000 of them above the ankle</span></div>
+<div><b>≈ 100–150k</b><span>people in Germany walking on a leg prosthesis <em>(estimate)</em></span></div>
+<div><b>≈ 0.5–1 M</b><span>leg-prosthesis users in Europe <em>(estimate)</em></span></div>
+<div><b>57.7 M</b><span>people worldwide living with an amputation after injury alone</span></div>
+</div>
+<p class="hs-src">Sources: Destatis via Dt. Ärzteblatt 2025; Global Burden of Disease 2017 (Prosthet Orthot Int 2021). Estimates derived from amputation counts.</p>
 <a class="sl-open" href="#tools" data-goto="main" data-scroll="problem">Problem and literature →</a>
 </div>
 
@@ -291,6 +298,11 @@ header.top[hidden]{display:none}
 .wall-msg .sl-h{color:#fff;max-width:none}.wall-msg .sl-num{color:#7fb2ff}
 @media(max-width:900px){.hs-wall{min-height:90vh}.wall{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:22vh;position:relative;inset:auto}.wall figure.w{grid-column:span 2}.wall-msg{position:absolute}}
 body.presenting .hs-wall{padding:0}
+.hs-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hs-nums div{border-left:3px solid var(--red);padding-left:12px}
+.hs-nums b{display:block;font-size:clamp(22px,2.4vw,38px);line-height:1.1}.hs-nums span{font-size:clamp(12px,1vw,15px);color:var(--mut)}.hs-nums em{font-style:normal;opacity:.75}
+.hs-src{margin:0;font-size:12px;color:var(--mut)}
+@media(max-width:900px){.hs-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.presenting .sl-2 .sl-photo img{max-height:38vh}
 /* presenter mode */
 body.presenting header.top,body.presenting .tabbar,body.presenting .subnav,body.presenting footer,body.presenting section.band:not(#home){display:none!important}
 body.presenting #home{padding:0}body.presenting #home>.in{max-width:none;padding:0;display:block}
