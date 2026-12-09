@@ -136,33 +136,6 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <nav class="nav subnav" aria-label="Sections on this tab"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 <section class="band" id="home" hidden><div class="in">
 
-<div class="hs slide hs-hook" data-title="Hook">
-<div class="hk-cols">
-<div class="hk-side">
-<p class="sl-num">Your car</p>
-<svg class="hk-car" viewBox="0 0 420 300" role="img" aria-label="Wheel alignment readout: all values green">
-<rect x="0" y="0" width="420" height="300" rx="16" fill="#0b1a12"/>
-<text x="20" y="34" fill="#7fe3a8" font-size="15" font-weight="800" letter-spacing="1.5">WHEEL ALIGNMENT · REPORT</text>
-<g font-family="ui-monospace,Menlo,monospace">
-<g transform="translate(20,62)"><text fill="#9fb7a8" font-size="13">FRONT LEFT</text><text y="26" fill="#3ccf7f" font-size="20">Toe   +0.08°</text><text y="52" fill="#3ccf7f" font-size="20">Camber −0.42°</text></g>
-<g transform="translate(220,62)"><text fill="#9fb7a8" font-size="13">FRONT RIGHT</text><text y="26" fill="#3ccf7f" font-size="20">Toe   +0.07°</text><text y="52" fill="#3ccf7f" font-size="20">Camber −0.45°</text></g>
-<g transform="translate(20,160)"><text fill="#9fb7a8" font-size="13">REAR LEFT</text><text y="26" fill="#3ccf7f" font-size="20">Toe   +0.12°</text><text y="52" fill="#3ccf7f" font-size="20">Camber −1.10°</text></g>
-<g transform="translate(220,160)"><text fill="#9fb7a8" font-size="13">REAR RIGHT</text><text y="26" fill="#3ccf7f" font-size="20">Toe   +0.11°</text><text y="52" fill="#3ccf7f" font-size="20">Camber −1.08°</text></g>
-</g>
-<text x="20" y="276" fill="#7fe3a8" font-size="14">✓ Measured by laser · printed on your invoice</text>
-</svg>
-<p class="hk-cap">Lasers, a tenth of a degree, every value on record.</p>
-</div>
-<div class="hk-vs">vs</div>
-<div class="hk-side">
-<p class="sl-num hk-red">A person's leg</p>
-<figure class="hk-leg"><img src="docs/walk/clip1-pros-stance.jpg" alt="Real walking clip: standing on the prosthesis, privacy-blurred"><div class="hk-tag"><b>8.4°</b> lean over the prosthesis<br><b>4.0°</b> over the sound leg</div><div class="hk-q">?</div></figure>
-<p class="hk-cap">Loosen a screw, watch the walk, guess. Recorded nowhere.</p>
-</div>
-</div>
-<h2 class="hk-h">We align car wheels to a tenth of a degree.<br><span>We align legs by eye.</span></h2>
-</div>
-
 <div class="hs slide sl-hero" data-title="Free-Align">
 <div class="sl-txt">
 <p class="sl-kick">Claude Build Day · Lab demo</p>
@@ -326,20 +299,6 @@ body.presenting .hs-wall{padding:0}
 .hs-src{margin:0;font-size:12px;color:var(--mut)}
 @media(max-width:900px){.hs-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.presenting .sl-2 .sl-photo img{max-height:38vh}
-.hs-hook{justify-content:center;gap:clamp(16px,2.4vw,32px);background:linear-gradient(160deg,var(--pan),var(--bg))}
-.hk-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,40px);align-items:center}
-.hk-side{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
-.hk-car{width:100%;max-width:520px;height:auto;display:block;box-shadow:0 12px 40px rgba(0,0,0,.3);border-radius:16px}
-.hk-vs{font-size:clamp(28px,3vw,48px);font-weight:800;color:var(--mut)}
-.hk-red{color:var(--red)}
-.hk-leg{margin:0;position:relative;height:clamp(240px,26vw,380px);aspect-ratio:308/520;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.3)}
-.hk-leg img{width:100%;height:100%;object-fit:cover;display:block}
-.hk-tag{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(224,50,43,.92);color:#fff;border-radius:10px;padding:8px 10px;font-size:clamp(12px,1vw,15px);text-align:left;line-height:1.35}
-.hk-q{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
-.hk-cap{margin:0;font-size:clamp(14px,1.3vw,19px);color:var(--mut);max-width:32ch}
-.hk-h{margin:0;text-align:center;font-size:clamp(26px,3.4vw,54px);line-height:1.12;letter-spacing:-.01em}.hk-h span{color:var(--red)}
-@media(max-width:900px){.hk-cols{grid-template-columns:minmax(0,1fr)}.hk-vs{text-align:center}}
-body.presenting .hk-leg{height:46vh}body.presenting .hk-car{max-width:min(46vw,640px)}
 /* presenter mode */
 body.presenting header.top,body.presenting .tabbar,body.presenting .subnav,body.presenting footer,body.presenting section.band:not(#home){display:none!important}
 body.presenting #home{padding:0}body.presenting #home>.in{max-width:none;padding:0;display:block}
