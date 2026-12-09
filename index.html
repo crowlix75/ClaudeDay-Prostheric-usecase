@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-Align Transtibial Coupling</title>
+<meta name="claude:search" content="A lab-day concept page for aligning a below-knee (transtibial) prosthesis freely within a limited envelope instead of from fixed start positions. It has a live side and front view simulator of socket, coupling, pylon and foot with a red load line, a comparison of coupling concepts, a short literature review, and a photo and video landmark tool that measures socket angle, pylon tilt and load-line position. Similar to an O&P alignment sheet or a clinical gait-analysis tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: clinical engineering, shown to a lab-day audience
+   IDEA the O&P workshop alignment sheet: plumb line, reference points, envelope limits
+   PICTURE live side + front view of the prosthesis with a red laser plumb line and the start pose as a ghost
+   COLOUR white / night graphite, titanium grey, anodised blue coupling, laser red load line, green in-envelope
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT title strip, then simulator full width (two views + controls), then bands: problem, literature, concepts, validation tool, demo script */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--ink:light-dark(#12171c,#e8edf2);--mut:light-dark(#5b6670,#9aa6b2);--pan:light-dark(#f2f5f8,#171d23);--line:light-dark(#d5dce3,#2a333c);--ti:light-dark(#8a96a3,#7d8995);--blue:light-dark(#1f6fd1,#5b9dff);--red:light-dark(#e0322b,#ff5a4f);--ok:light-dark(#18864b,#3ccf7f);--skin:light-dark(#e9d2bf,#6b5546);--carb:light-dark(#2b3138,#c9d1d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--mut);max-width:62ch}
+.alt{background:var(--pan)}
+.top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.nav a{color:var(--blue);text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.sim{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,300px);gap:16px;align-items:stretch}
+.fig{position:relative;min-height:440px;background:var(--pan);border:1px solid var(--line);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:12px;top:8px;font-size:14px;font-weight:700}
+svg text{paint-order:stroke;stroke:var(--pan);stroke-width:4px;font:13px Archivo,sans-serif;fill:var(--ink)}
+.ctl{display:flex;flex-direction:column;gap:10px}
+.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.sl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl.out label{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,.file{font:500 15px Archivo,sans-serif;min-height:40px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover,.file:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:14px}
+.kpi{border-top:2px solid var(--line);padding-top:6px}
+.kpi b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.good{border-color:var(--ok)}.kpi.bad{border-color:var(--red)}
+.status{font-weight:700;font-size:15px}
+.status.good{color:var(--ok)}.status.bad{color:var(--red)}
+.note{font-size:13px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
+.cause{border-left:3px solid var(--ti);padding-left:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+tr.rec td{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.dots{white-space:nowrap;letter-spacing:2px;color:var(--blue)}
+.scroll{overflow-x:auto}
+.lit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.lit div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px}
+.lit a{color:var(--blue);font-size:14px}
+.tool{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.stage{position:relative;background:#1a1f24;border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%}
+.panel{display:flex;flex-direction:column;gap:12px}
+.lms{list-style:none;margin:0;padding:0;font-size:15px}
+.lms li{display:flex;gap:8px;align-items:center;padding:4px 0}
+.lms i{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff}
+.lms li.next{font-weight:700}
+.lms li.done{color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row label{font-size:14px;display:flex;flex-direction:column;gap:2px}
+.row input[type=number],select{font:16px Archivo,sans-serif;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:7.5em}
+.file input{display:none}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:8px;max-width:75ch}
+.src{font-size:14px;columns:2 320px}
+.src a{color:var(--blue);overflow-wrap:anywhere}
+@media(max-width:980px){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl{grid-column:1/-1}.tool{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sim{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>Free-Align: aligning a below-knee prosthesis from the patient, not from the catalogue</h1>
+<p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
+<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<section class="band" id="sim"><div class="in">
+<div class="sim">
+<div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
+<div class="fig" id="figC"><svg id="svgC" aria-label="Front view of the prosthesis"></svg><div class="cap">Front view (coronal), lateral →</div></div>
+<div class="ctl">
+<div class="sl" data-k="th"><label for="th">Socket flexion <output></output></label><input id="th" type="range" min="-20" max="20" step="0.5"></div>
+<div class="sl" data-k="dx"><label for="dx">A–P slide <output></output></label><input id="dx" type="range" min="-25" max="25" step="1"></div>
+<div class="sl" data-k="pf"><label for="pf">Foot dorsi/plantar <output></output></label><input id="pf" type="range" min="-14" max="14" step="0.5"></div>
+<div class="sl" data-k="ph"><label for="ph">Socket abd/adduction <output></output></label><input id="ph" type="range" min="-14" max="14" step="0.5"></div>
+<div class="sl" data-k="dz"><label for="dz">M–L slide <output></output></label><input id="dz" type="range" min="-18" max="18" step="1"></div>
+<div class="btns">
+<button data-p="start">Start position</button><button data-p="contr">Flexion contracture</button><button data-p="varus">Varus limb</button><button data-p="bad">Misaligned</button>
+</div>
+<div class="status" id="env"></div>
+</div>
+</div>
+<div class="read" id="read"></div>
+<p class="note" style="margin-top:10px">Grey ghost = catalogue start position. Red dashed = plumb (load) line from socket centre at MPT level. Green band = example target zone; real targets come from the foot manufacturer and the prosthetist. Envelope limits are a proposed design range, not clinical norms.</p>
+</div></section>
+
+<section class="band alt" id="problem"><div class="in">
+<h2>The problem: every alignment starts in the same place, then walks toward the patient by trial and error</h2>
+<p>Transtibial alignment runs in three stages: bench, static (standing) and dynamic (walking, observed gait). Bench alignment places every adapter at its catalogue reference so the later stages start mid-range. With a perfect socket, the remaining mismatch is the limb itself: flexion contracture, varus/valgus of the residual tibia, limb length and walking style. Those are known before the first fitting, but the hardware cannot be set to them directly.</p>
+<div class="cols" style="margin-top:18px">
+<div class="cause"><h3>Coupled adjustments</h3><p>Tilting a pyramid also shifts the foot under the socket; the sliding adapter shifts without tilting. One target change needs several screws on several adapters.</p></div>
+<div class="cause"><h3>Discrete, screw-by-screw</h3><p>Four set screws per pyramid, slide steps of about 2 mm. Each change is loosen, move, retighten, walk again.</p></div>
+<div class="cause"><h3>Fixed start, not patient start</h3><p>The catalogue position ignores measurable limb geometry, so known corrections are rediscovered in the walking trials every time.</p></div>
+<div class="cause"><h3>Subjective and unrecorded</h3><p>Dynamic alignment relies on observational gait analysis. The final angles and offsets are rarely measured or stored, so a replacement prosthesis starts from zero again.</p></div>
+</div>
+<p style="margin-top:14px"><b>Goal.</b> A coupling between socket and pylon that can take any position inside a defined envelope (tilt in two planes, translation in two planes, rotation), locks with one action, reads out its position, and is verified by photo and video.</p>
+</div></section>
+
+<section class="band" id="lit"><div class="in">
+<h2>What the literature says: small changes matter, tolerance differs by person, and measurement is still mostly visual</h2>
+<div class="lit">
+<div><h3>Alignment changes the load on the limb</h3><p>Ten transtibial users walked in 25 alignment conditions (2°, 4°, 6° tilts; 5, 10, 15 mm shifts) with an instrumented pyramid. Coronal angle, coronal shift and sagittal shift clearly changed socket reaction moments; sagittal angle less so.</p><a href="https://journals.sagepub.com/doi/10.1177/0309364614545421">Prosthet Orthot Int, 2015</a></div>
+<div><h3>Planes interact; finish in the coronal plane</h3><p>Sagittal changes also altered coronal moments, so the authors recommend finalising coronal alignment last. A free 3D coupling avoids redoing one plane after the other.</p><a href="https://www.nature.com/articles/s41598-023-27438-1.pdf">Sci Rep, 2023</a></div>
+<div><h3>No single correct alignment</h3><p>Reviews find a range of alignments acceptable to users, with large differences between people. That argues for a target zone and an envelope, not a single catalogue point.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3997505">Review, PMC</a></div>
+<div><h3>Socket pressure studies are inconsistent</h3><p>A systematic review found 11 studies measuring socket pressure under alignment perturbation, with method and validity concerns.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5325859">Review, PMC 2017</a></div>
+<div><h3>Hardware today</h3><p>Pyramid adapters (four set screws), sliding adapters (e.g. up to 20 mm in 2 mm steps), double adapters and torsion adapters. Patented self-aligning 3-plane adapters and alignment methods exist.</p><a href="https://www.cascade-usa.com/Sliding-Adapter-with-Pyramid-and-Pyramid-Receiver/6A54">Sliding adapter spec</a></div>
+<div><h3>Camera-based assessment is emerging</h3><p>Smartphone video systems are validated for prosthetic gait; markerless pose models still struggle to locate joints on prosthetic limbs, so markers or manual landmarks remain more reliable.</p><a href="https://www.nature.com/articles/s41598-024-53217-7.pdf">Sci Rep, 2024</a></div>
+</div>
+</div></section>
+
+<section class="band alt" id="concepts"><div class="in">
+<h2>Connection concepts: a lockable ball joint on an X–Y slide gives free placement with one lock</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Concept</th><th>Degrees of freedom</th><th>How it locks</th><th>Free in envelope</th><th>Height / mass</th><th>Re-adjustable</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>A · Pyramid + sliding adapter</b> (today)</td><td>2 tilts, 2 shifts in separate parts</td><td>4 set screws + slide clamp</td><td class="dots">●○○</td><td>Low</td><td>Yes, stepwise</td><td>Baseline; coupled and stepwise</td></tr>
+<tr class="rec"><td><b>B · Ball-lock + X–Y cross-slide</b></td><td>3 rotations + 2 shifts</td><td>One clamping collar (taper) + 2 slide screws</td><td class="dots">●●●</td><td>Medium, ~45 mm</td><td>Yes, continuous</td><td>Recommended for the demo</td></tr>
+<tr><td><b>C · Hexapod alignment unit</b></td><td>6 (incl. height)</td><td>6 lockable struts with length scales</td><td class="dots">●●●</td><td>High</td><td>Yes, and readable</td><td>Good as a clinic alignment jig, then transfer</td></tr>
+<tr><td><b>D · Set-and-cure coupling</b></td><td>Any, set in a jig</td><td>Resin, low-temp thermoplastic or granular jamming</td><td class="dots">●●○</td><td>Low</td><td>No (or re-heat)</td><td>For the definitive leg after alignment</td></tr>
+<tr><td><b>E · Instrumented B</b></td><td>As B</td><td>As B, plus IMU / angle encoders</td><td class="dots">●●●</td><td>Medium</td><td>Yes, with read-out</td><td>Next step: records the final alignment</td></tr>
+</tbody></table>
+</div>
+<div class="cols" style="margin-top:20px">
+<div><h3>Proposed operating envelope (concept B)</h3><p>Sagittal tilt ±15°, coronal tilt ±10°, A–P shift ±15 mm, M–L shift ±10 mm, rotation ±20°, foot dorsi/plantar ±10°. Chosen to cover the 6° and 15 mm perturbations used in the studies with margin; to be confirmed with a prosthetist.</p></div>
+<div><h3>Workflow with B</h3><p>Measure limb geometry, pre-set the ball and slides to it (not to the catalogue point), patient stands, fine-tune freely, one lock, photo check, walk, video check, record the values.</p></div>
+<div><h3>Risks to test</h3><p>Lock slip under cyclic load (ISO 10328 test loads), build height for long limbs, ball-joint wear, and that "free" does not mean "unbounded": hard stops at the envelope.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="validate"><div class="in">
+<h2>Validation tool: mark six points on a photo or video frame, get the alignment numbers</h2>
+<p>Load a side or front photo, or a walking video, of the prosthesis. Click the landmarks in order (drag to correct). The sample opens with a rendered image of the simulator above, so its measured values should equal the simulator's: that checks the method before real photos.</p>
+<div class="tool">
+<div>
+<div class="stage" id="stage"><canvas id="cv"></canvas></div>
+<div class="row" id="vidrow" style="margin-top:10px;display:none">
+<button id="vb">◀ frame</button><button id="vp">Play</button><button id="vf">frame ▶</button>
+<input id="vt" type="range" min="0" max="1000" value="0" style="flex:1 1 160px" aria-label="Video position">
+<span id="vtime" class="note"></span>
+</div>
+</div>
+<div class="panel">
+<div class="row">
+<label class="file">Load photo or video<input id="file" type="file" accept="image/*,video/*"></label>
+<button id="sample">Sample from simulator</button>
+</div>
+<div class="row">
+<label>View<select id="mode"><option value="sag">Side (sagittal)</option><option value="cor">Front (coronal)</option></select></label>
+<label><span id="szl">Foot length mm</span><input id="fsz" type="number" value="260" min="40" max="400"></label>
+<label>Camera tilt °<input id="tilt" type="number" value="0" step="0.5" min="-10" max="10"></label>
+</div>
+<ul class="lms" id="lms"></ul>
+<div class="read" id="vread" style="margin-top:0"></div>
+<div class="btns"><button class="pri" id="rec">Record measurement</button><button id="clr">Clear points</button><button id="copy">Copy table</button></div>
+</div>
+</div>
+<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Source</th><th>View</th><th>Socket angle</th><th>Pylon tilt</th><th>Load line</th></tr></thead><tbody id="tb"><tr><td colspan="5" class="note">No measurements yet. Record the start position and the free-aligned position to compare.</td></tr></tbody></table></div>
+<h3 style="margin-top:22px">Photo and video protocol</h3>
+<ol class="steps">
+<li>Camera at knee height, 3 m away, perpendicular to the plane, level (check with the phone's level; enter any residual tilt above).</li>
+<li>Coloured tape markers: socket centre at MPT level, socket distal end, pylon top and base, heel and toe (side) or foot medial and lateral edges (front).</li>
+<li>Static: patient stands with equal weight on both legs (two scales). One side and one front photo for the start position, one for the free-aligned position.</li>
+<li>Dynamic: walk 10 m at self-selected speed, filmed at 60 fps from side and front. Record midstance and heel-strike frames over three steps.</li>
+<li>Pass if the load line is in the target zone, socket angle matches the planned value within ±1°, and step length and stance time differ by less than 10% between legs.</li>
+</ol>
+</div></section>
+
+<section class="band alt" id="demo"><div class="in">
+<h2>Five-minute demo script</h2>
+<ol class="steps">
+<li>Show the problem: press <b>Start position</b>, then <b>Flexion contracture</b> (socket must sit at 12°); the load line leaves the target zone.</li>
+<li>Free-align: move the A–P slide (about −12 mm) until the line is back in the green band; for <b>Varus limb</b>, use the M–L slide (about +8 mm). Everything stays inside the envelope.</li>
+<li>Show the concept table and the recommended ball-lock + X–Y slide coupling.</li>
+<li>Validation: <b>Sample from simulator</b>, show the measured numbers matching; then load a real photo or a short walking video and mark the points live.</li>
+<li>Close with the next steps: build concept B, lock-slip test, instrumented version E.</li>
+</ol>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+<h2>Sources</h2>
+<div class="src">
+<p><a href="https://journals.sagepub.com/doi/10.1177/0309364614545421">Socket reaction moments vs alignment, Smart Pyramid (Prosthet Orthot Int)</a></p>
+<p><a href="https://www.nature.com/articles/s41598-023-27438-1.pdf">Sequence of dynamic alignment (Sci Rep 2023)</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3997505">Alignment review (PMC3997505)</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5325859">Socket pressure under alignment perturbation, systematic review (PMC5325859)</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9831980">Alignment study (PMC9831980)</a></p>
+<p><a href="https://research.polyu.edu.hk/en/publications/effect-of-alignment-changes-on-sagittal-and-coronal-socket-reacti/">Sagittal and coronal socket moment interactions (PolyU)</a></p>
+<p><a href="https://www.nature.com/articles/s41598-024-53217-7.pdf">Portable smartphone gait system for prosthesis users (Sci Rep 2024)</a></p>
+<p><a href="https://www.mdpi.com/2227-7080/13/8/319">Smartphone vision for leg-length compensation (MDPI)</a></p>
+<p><a href="https://arxiv.org/html/2312.07854v1">Pose estimation for lower-limb prosthesis users (arXiv)</a></p>
+<p><a href="https://etd.auburn.edu/handle/10415/6808">Low-cost fiducial tracking for alignment (Auburn thesis)</a></p>
+<p><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10857008">Patent: self-alignment adapter in 3 planes</a></p>
+<p><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10478121">Patent: detecting incorrect alignment of prostheses</a></p>
+<p><a href="https://www.ottobock.com/en-au/product/6A53">Ottobock 6A53 sliding adapter</a> · <a href="https://www.cascade-usa.com/Sliding-Adapter-with-Pyramid-and-Pyramid-Receiver/6A54">Cascade 6A54</a></p>
+<p><a href="https://digital.wpi.edu/downloads/2227mr222?locale=en">WPI thesis: quantitative alignment adaptor</a></p>
+</div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ENV={th:[-15,15],dx:[-15,15],pf:[-10,10],ph:[-10,10],dz:[-10,10]};
+const UNIT={th:'°',dx:' mm',pf:'°',ph:'°',dz:' mm'};
+const PRE={start:{th:5,dx:0,pf:0,ph:0,dz:0},contr:{th:12,dx:0,pf:0,ph:0,dz:0},varus:{th:5,dx:0,pf:0,ph:-6,dz:0},bad:{th:-4,dx:14,pf:6,ph:-7,dz:-12}};
+const P={th:5,dx:0,pf:0,ph:0,dz:0};
+const FOOT={heel:-85,toe:175,w:90};
+const TGT={lo:30,hi:42,ml:10};
+const D2R=Math.PI/180;
+const R=(r,u,a)=>[r*Math.cos(a)+u*Math.sin(a),-r*Math.sin(a)+u*Math.cos(a)];
+const add=(p,v)=>[p[0]+v[0],p[1]+v[1]];
+function geo(plane,p){
+  const sag=plane==='sag';
+  const tilt=sag?p.pf*D2R:0, rel=(sag?p.th:p.ph)*D2R, d=sag?p.dx:p.dz;
+  const A=[0,70], C=add(A,R(0,250,tilt)), S=add(C,R(d,40,tilt)), s=tilt+rel;
+  const at=(r,u)=>add(S,R(r,u,s));
+  return {A,C,S,s,tilt,at,M:at(0,140),K:at(0,200),B:at(0,180)};
+}
+function loadLine(p){
+  const g=geo('sag',p), c=geo('cor',p);
+  return {pct:(g.M[0]-FOOT.heel)/(FOOT.toe-FOOT.heel)*100, sock:g.s/D2R, pyl:g.tilt/D2R, ml:c.M[0], cs:c.s/D2R};
+}
+function draw(svg,plane){
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H)return;
+  const sag=plane==='sag', x0=sag?-140:-150, x1=sag?220:150, y0=-20, y1=600;
+  const k=Math.min(W/(x1-x0),(H-30)/(y1-y0)), ox=(W-(x1-x0)*k)/2-x0*k, oy=H-12+y0*k;
+  const X=x=>ox+x*k, Y=y=>oy-y*k, pt=q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);
+  const body=(p,ghost)=>{
+    const g=geo(plane,p), st=ghost?`fill="none" stroke="var(--ti)" stroke-dasharray="4 4" stroke-width="1.5"`:'';
+    const sock=[g.at(-24,0),g.at(-56,180),g.at(56,180),g.at(24,0)];
+    const limb=[g.at(-50,30),g.at(-60,180),g.at(-66,250),g.at(66,250),g.at(60,180),g.at(50,30)];
+    const ang=g.tilt, pyl=[add(g.A,R(-15,0,ang)),add(g.C,R(-15,0,ang)),add(g.C,R(15,0,ang)),add(g.A,R(15,0,ang))];
+    const sl=[add(g.C,R(-32+(sag?p.dx:p.dz),26,ang)),add(g.C,R(-32+(sag?p.dx:p.dz),40,ang)),add(g.C,R(32+(sag?p.dx:p.dz),40,ang)),add(g.C,R(32+(sag?p.dx:p.dz),26,ang))];
+    const base=[add(g.C,R(-30,0,ang)),add(g.C,R(-30,14,ang)),add(g.C,R(30,14,ang)),add(g.C,R(30,0,ang))];
+    const ball=add(g.C,R(0,20,ang));
+    if(ghost) return `<polygon points="${sock.map(pt).join(' ')}" ${st}/><polygon points="${pyl.map(pt).join(' ')}" ${st}/>`;
+    return `<polygon points="${limb.map(pt).join(' ')}" fill="var(--skin)" opacity=".55"/>
+<polygon points="${sock.map(pt).join(' ')}" fill="var(--carb)" opacity=".9"/>
+<polygon points="${pyl.map(pt).join(' ')}" fill="var(--ti)"/>
+<polygon points="${base.map(pt).join(' ')}" fill="var(--blue)"/>
+<circle cx="${X(ball[0])}" cy="${Y(ball[1])}" r="${12*k}" fill="var(--blue)" opacity=".75"/>
+<polygon points="${sl.map(pt).join(' ')}" fill="var(--blue)"/>
+<circle cx="${X(g.M[0])}" cy="${Y(g.M[1])}" r="5" fill="var(--red)"/>`;
+  };
+  const g=geo(plane,P);
+  const foot=sag?[[FOOT.heel,0],[FOOT.heel-5,30],[-40,70],[25,70],[FOOT.toe-10,18],[FOOT.toe,0]]:[[-FOOT.w/2,0],[-FOOT.w/2,45],[-25,70],[25,70],[FOOT.w/2,45],[FOOT.w/2,0]];
+  const tz=sag?[FOOT.heel+(FOOT.toe-FOOT.heel)*TGT.lo/100,FOOT.heel+(FOOT.toe-FOOT.heel)*TGT.hi/100]:[-TGT.ml,TGT.ml];
+  const inT=g.M[0]>=tz[0]&&g.M[0]<=tz[1];
+  const lx=X(g.M[0]), lab=sag?`${loadLine(P).pct.toFixed(0)}% from heel`:`${g.M[0]>0?'lat':'med'} ${Math.abs(g.M[0]).toFixed(0)} mm`;
+  svg.innerHTML=`<rect x="${X(tz[0])}" y="${Y(0)}" width="${(tz[1]-tz[0])*k}" height="10" fill="var(--ok)" opacity=".8"/>
+<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2"/>
+${body(PRE.start,true)}
+<polygon points="${foot.map(q=>pt(sag?R(q[0],q[1],0):q)).join(' ')}" fill="var(--carb)" opacity=".85"/>
+${body(P,false)}
+<line x1="${lx}" x2="${lx}" y1="${Y(g.M[1])}" y2="${Y(0)+10}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="${Math.min(Math.max(lx+8,8),W-130)}" y="${Y(0)+26}" style="fill:${inT?'var(--ok)':'var(--red)'};font-weight:700">${lab}</text>
+<text x="${X(g.K[0])+70*k}" y="${Y(g.K[1])}">Residual limb</text>
+<text x="${X(g.C[0])+40*k}" y="${Y(g.C[1]+30)}" style="fill:var(--blue)">Ball-lock + slide</text>
+<text x="${X(g.A[0])+22*k}" y="${Y(g.A[1]+110)}">Pylon</text>`;
+}
+const svgS=$('svgS'),svgC=$('svgC');
+function update(){
+  let out=false;
+  for(const el of document.querySelectorAll('.sl')){
+    const k=el.dataset.k, v=P[k], o=v<ENV[k][0]||v>ENV[k][1]; out=out||o;
+    el.classList.toggle('out',o); el.querySelector('output').textContent=(v>0?'+':'')+v+UNIT[k];
+    el.querySelector('input').value=v;
+  }
+  draw(svgS,'sag'); draw(svgC,'cor');
+  const L=loadLine(P), okS=L.pct>=TGT.lo&&L.pct<=TGT.hi, okC=Math.abs(L.ml)<=TGT.ml;
+  const S=loadLine(PRE.start);
+  $('read').innerHTML=[
+    ['Socket flexion (to vertical)',L.sock.toFixed(1)+'°',null],
+    ['Load line, side',L.pct.toFixed(0)+'% of foot',okS],
+    ['Load line, front',(L.ml>0?'lat ':'med ')+Math.abs(L.ml).toFixed(0)+' mm',okC],
+    ['Socket abd/add (to vertical)',L.cs.toFixed(1)+'°',null],
+    ['Change vs start',`${(L.pct-S.pct).toFixed(0)} % / ${(L.ml-S.ml).toFixed(0)} mm`,null]
+  ].map(([t,v,g])=>`<div class="kpi ${g===true?'good':g===false?'bad':''}"><b>${v}</b><span>${t}</span></div>`).join('');
+  $('env').className='status '+(out?'bad':'good');
+  $('env').textContent=out?'Outside envelope: the coupling would hit its hard stop.':'Inside the operating envelope.';
+}
+for(const el of document.querySelectorAll('.sl input')) el.addEventListener('input',e=>{P[e.target.id]=+e.target.value;update()});
+for(const b of document.querySelectorAll('[data-p]')) b.addEventListener('click',()=>{
+  const q=PRE[b.dataset.p]; Object.assign(P,{th:q.th,dx:q.dx,pf:q.pf,ph:q.ph,dz:q.dz});
+  update();
+});
+const ro=new ResizeObserver(update); ro.observe(svgS); ro.observe(svgC);
+
+/* ---------- validation tool ---------- */
+const cv=$('cv'), ctx=cv.getContext('2d'), stage=$('stage');
+const LM0=[['K','Socket centre at MPT level','#ff4d4d'],['S','Socket distal end','#ff9f43'],['C','Pylon top (coupling)','#4da3ff'],['A','Pylon base (ankle)','#ffd23f']];
+const LM={sag:[...LM0,['H','Heel','#3ccf7f'],['T','Toe','#c77dff']],cor:[...LM0,['H','Foot medial edge','#3ccf7f'],['T','Foot lateral edge','#c77dff']]};
+const V={mode:'sag',src:null,mw:900,mh:1000,pts:{},label:'Sample',rows:[],drag:null};
+const vid=document.createElement('video'); vid.muted=true; vid.playsInline=true;
+function renderSample(){
+  const c=document.createElement('canvas'); c.width=900;c.height=1000; const x=c.getContext('2d');
+  const sag=V.mode==='sag', plane=sag?'sag':'cor', g=geo(plane,P);
+  const k=1.55, ox=sag?330:450, oy=930, X=q=>[ox+q[0]*k,oy-q[1]*k];
+  const gr=x.createLinearGradient(0,0,0,1000); gr.addColorStop(0,'#d9dee3');gr.addColorStop(.93,'#c3cad1');gr.addColorStop(.93,'#9aa3ab');gr.addColorStop(1,'#8d959c');
+  x.fillStyle=gr;x.fillRect(0,0,900,1000);
+  const poly=(pts,f)=>{x.beginPath();pts.map(X).forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=f;x.fill()};
+  const ang=g.tilt;
+  poly([g.at(-50,30),g.at(-60,180),g.at(-66,330),g.at(66,330),g.at(60,180),g.at(50,30)],'#c9a58a');
+  poly([g.at(-24,0),g.at(-56,180),g.at(56,180),g.at(24,0)],'#2b3138');
+  poly([add(g.A,R(-15,0,ang)),add(g.C,R(-15,0,ang)),add(g.C,R(15,0,ang)),add(g.A,R(15,0,ang))],'#a7b0b9');
+  const d=sag?P.dx:P.dz;
+  poly([add(g.C,R(-30,0,ang)),add(g.C,R(-30,14,ang)),add(g.C,R(30,14,ang)),add(g.C,R(30,0,ang))],'#1f6fd1');
+  poly([add(g.C,R(-32+d,26,ang)),add(g.C,R(-32+d,40,ang)),add(g.C,R(32+d,40,ang)),add(g.C,R(32+d,26,ang))],'#1f6fd1');
+  const foot=sag?[[FOOT.heel,0],[FOOT.heel-5,30],[-40,70],[25,70],[FOOT.toe-10,18],[FOOT.toe,0]]:[[-FOOT.w/2,0],[-FOOT.w/2,45],[-25,70],[25,70],[FOOT.w/2,45],[FOOT.w/2,0]];
+  poly(foot,'#3a4047');
+  const tape=(q,col)=>{const p=X(q);x.fillStyle=col;x.fillRect(p[0]-7,p[1]-7,14,14)};
+  const hp=sag?[FOOT.heel,8]:[-FOOT.w/2,8], tp=sag?[FOOT.toe,8]:[FOOT.w/2,8];
+  const L=LM[V.mode];
+  [g.M,g.S,g.C,g.A,hp,tp].forEach((q,i)=>tape(q,L[i][2]));
+  x.fillStyle='#3a4047';x.font='22px Archivo,sans-serif';x.fillText('Rendered sample · '+(sag?'side view':'front view'),24,40);
+  V.src=c; V.mw=900;V.mh=1000; V.label='Sample'; $('vidrow').style.display='none';
+  V.pts={}; [g.M,g.S,g.C,g.A,hp,tp].forEach((q,i)=>{const p=X(q);V.pts[L[i][0]]={x:p[0],y:p[1]}});
+  $('fsz').value=sag?FOOT.toe-FOOT.heel:FOOT.w;
+  fit();
+}
+function fit(){
+  const w=stage.clientWidth||600, h=Math.min(w*V.mh/V.mw, innerHeight*0.75), ww=h*V.mw/V.mh, dpr=devicePixelRatio||1;
+  cv.style.width=ww+'px'; cv.style.height=h+'px'; cv.style.margin='0 auto';
+  cv.width=Math.round(ww*dpr); cv.height=Math.round(h*dpr); paint();
+}
+function paint(){
+  const s=cv.width/V.mw, dpr=devicePixelRatio||1;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  if(V.src) ctx.drawImage(V.src,0,0,cv.width,cv.height);
+  const P2=V.pts, L=LM[V.mode], sc=q=>[q.x*s,q.y*s];
+  ctx.lineWidth=2*dpr;
+  const seg=(a,b,c)=>{if(P2[a]&&P2[b]){ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(...sc(P2[a]));ctx.lineTo(...sc(P2[b]));ctx.stroke()}};
+  seg('K','S','#ff4d4d'); seg('C','A','#ffd23f'); seg('H','T','#3ccf7f');
+  if(P2.K){const t=(+$('tilt').value||0)*D2R, q=sc(P2.K), len=cv.height;
+    ctx.setLineDash([8*dpr,6*dpr]);ctx.strokeStyle='#ff2d2d';ctx.beginPath();ctx.moveTo(...q);ctx.lineTo(q[0]+Math.sin(t)*len,q[1]+Math.cos(t)*len);ctx.stroke();ctx.setLineDash([])}
+  L.forEach(([k,,c])=>{if(!P2[k])return;const q=sc(P2[k]);ctx.fillStyle=c;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(q[0],q[1],7*dpr,0,7);ctx.fill();ctx.stroke()});
+  measure();
+}
+function rot(p){const t=-(+$('tilt').value||0)*D2R;return {x:p.x*Math.cos(t)-p.y*Math.sin(t),y:p.x*Math.sin(t)+p.y*Math.cos(t)}}
+function measure(){
+  const L=LM[V.mode], nxt=L.find(([k])=>!V.pts[k]);
+  $('lms').innerHTML=L.map(([k,n,c])=>`<li class="${V.pts[k]?'done':nxt&&nxt[0]===k?'next':''}"><i style="background:${c}"></i>${n}${V.pts[k]?' ✓':''}</li>`).join('');
+  const q={}; for(const k in V.pts) q[k]=rot(V.pts[k]);
+  const m={};
+  if(q.K&&q.S){const dir=q.H&&q.T?Math.sign(q.T.x-q.H.x)||1:1; m.sock=Math.atan2((q.K.x-q.S.x)*dir,q.S.y-q.K.y)/D2R}
+  if(q.C&&q.A){const dir=q.H&&q.T?Math.sign(q.T.x-q.H.x)||1:1; m.pyl=Math.atan2((q.C.x-q.A.x)*dir,q.A.y-q.C.y)/D2R}
+  if(q.K&&q.H&&q.T){const span=q.T.x-q.H.x, sz=+$('fsz').value||1;
+    if(V.mode==='sag'){m.pct=(q.K.x-q.H.x)/span*100; m.ll=m.pct.toFixed(0)+'% from heel'; m.ok=m.pct>=TGT.lo&&m.pct<=TGT.hi}
+    else{const off=(q.K.x-(q.H.x+q.T.x)/2)/span*sz; m.ll=(off>0?'lat ':'med ')+Math.abs(off).toFixed(0)+' mm'; m.ok=Math.abs(off)<=TGT.ml}}
+  V.m=m;
+  const f=v=>v==null?'–':v.toFixed(1)+'°';
+  $('vread').innerHTML=[[V.mode==='sag'?'Socket flexion':'Socket abd/add',f(m.sock),null],['Pylon tilt',f(m.pyl),null],['Load line',m.ll||'–',m.ll?m.ok:null]]
+    .map(([t,v,g])=>`<div class="kpi ${g===true?'good':g===false?'bad':''}"><b>${v}</b><span>${t}</span></div>`).join('');
+}
+const toMedia=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*V.mw,y:(e.clientY-r.top)/r.height*V.mh}};
+cv.addEventListener('pointerdown',e=>{
+  const p=toMedia(e), tol=24*V.mw/cv.getBoundingClientRect().width; let best=null,bd=tol;
+  for(const k in V.pts){const d=Math.hypot(V.pts[k].x-p.x,V.pts[k].y-p.y); if(d<bd){bd=d;best=k}}
+  if(!best){const n=LM[V.mode].find(([k])=>!V.pts[k]); if(!n)return; best=n[0]; V.pts[best]=p}
+  V.drag=best; cv.setPointerCapture(e.pointerId); paint();
+});
+cv.addEventListener('pointermove',e=>{if(!V.drag)return; V.pts[V.drag]=toMedia(e); paint()});
+cv.addEventListener('pointerup',()=>{V.drag=null});
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return; const url=URL.createObjectURL(f); V.pts={}; V.label=f.name;
+  if(f.type.startsWith('video')){
+    vid.src=url; vid.onloadeddata=()=>{V.src=vid;V.mw=vid.videoWidth;V.mh=vid.videoHeight;$('vidrow').style.display='flex';fit();vtime()};
+  }else{const im=new Image(); im.onload=()=>{V.src=im;V.mw=im.naturalWidth;V.mh=im.naturalHeight;$('vidrow').style.display='none';fit()}; im.src=url}
+});
+const vtime=()=>{$('vtime').textContent=vid.currentTime.toFixed(2)+' s'; if(vid.duration)$('vt').value=vid.currentTime/vid.duration*1000};
+vid.addEventListener('seeked',()=>{paint();vtime()});
+let raf=0; const loop=()=>{paint();vtime();if(!vid.paused)raf=requestAnimationFrame(loop)};
+$('vp').addEventListener('click',()=>{if(vid.paused){vid.play().catch(()=>{});$('vp').textContent='Pause';loop()}else{vid.pause();$('vp').textContent='Play'}});
+$('vb').addEventListener('click',()=>{vid.pause();vid.currentTime=Math.max(0,vid.currentTime-1/30)});
+$('vf').addEventListener('click',()=>{vid.pause();vid.currentTime=Math.min(vid.duration||0,vid.currentTime+1/30)});
+$('vt').addEventListener('input',e=>{if(vid.duration)vid.currentTime=e.target.value/1000*vid.duration});
+$('mode').addEventListener('change',e=>{V.mode=e.target.value;$('szl').textContent=V.mode==='sag'?'Foot length mm':'Foot width mm';if(V.label==='Sample')renderSample();else{V.pts={};paint()}});
+$('tilt').addEventListener('input',paint); $('fsz').addEventListener('input',paint);
+$('sample').addEventListener('click',()=>{V.mode=$('mode').value;renderSample()});
+$('clr').addEventListener('click',()=>{V.pts={};paint()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function table(){
+  $('tb').innerHTML=V.rows.length?V.rows.map(r=>`<tr><td>${esc(r.src)}</td><td>${r.view}</td><td>${r.sock}</td><td>${r.pyl}</td><td>${esc(r.ll)}</td></tr>`).join(''):'<tr><td colspan="5" class="note">No measurements yet.</td></tr>';
+}
+$('rec').addEventListener('click',()=>{const m=V.m||{},f=v=>v==null?'–':v.toFixed(1)+'°';
+  V.rows.push({src:V.src===vid?`${V.label} @ ${vid.currentTime.toFixed(2)} s`:V.label==='Sample'?`Sample (sim θ ${P.th}°)`:V.label,view:V.mode==='sag'?'Side':'Front',sock:f(m.sock),pyl:f(m.pyl),ll:m.ll||'–'});table()});
+$('copy').addEventListener('click',()=>{const t=['Source\tView\tSocket\tPylon\tLoad line',...V.rows.map(r=>[r.src,r.view,r.sock,r.pyl,r.ll].join('\t'))].join('\n');
+  navigator.clipboard?.writeText(t).then(()=>{$('copy').textContent='Copied'},()=>{$('copy').textContent='Copy blocked'})});
+const ro2=new ResizeObserver(()=>fit()); ro2.observe(stage);
+update(); renderSample();
+}
+</script>
+</body>
+</html>
