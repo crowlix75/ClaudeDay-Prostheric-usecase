@@ -7,7 +7,7 @@
 </head><body>
 <header class="band top"><div class="in">
 <nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html" aria-current=page>C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
-<p class="fam">6-DOF parallel mechanisms · recommended</p>
+<p class="fam"><a href="#gait">Gait check ↓</a> · 6-DOF parallel mechanisms · recommended</p>
 <h1>C · Manual hexapod (Stewart / Taylor-frame style)</h1>
 <p class="lede">Six lockable struts with mm scales; software sets the pivot anywhere, e.g. at the MPT point.</p>
 </div></header>
@@ -27,6 +27,24 @@
 <div><h2>How it works</h2><ol><li>Six struts with ball ends connect a base ring on the pylon to a top ring under the socket.</li><li>Like the Taylor Spatial Frame in bone correction, software converts a planned correction about a chosen virtual pivot into six strut lengths.</li><li>The prosthetist turns each turnbuckle to the printed length, then locks it.</li><li>With the pivot at the MPT point, a tilt leaves the load line where it was.</li></ol></div>
 <div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>6 (incl. height)</td></tr><tr><th>Pivot</th><td>Any, chosen in software</td></tr><tr><th>Lock</th><td>6 turnbuckle lock nuts</td></tr><tr><th>Stroke</th><td>±12 mm per strut (sketch)</td></tr><tr><th>Read-out</th><td>Strut lengths = the alignment record</td></tr></table></div>
 </div></section>
+<section class="band" id="gait"><div class="in">
+<h2>Gait check: aligned vs. misaligned, foot too anterior</h2>
+<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<div class="gcols">
+<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
+<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+</div>
+<h3>Pictures at key moments</h3>
+<div id="gpics" class="gpics"></div>
+<div class="gcols" style="margin-top:18px">
+<div class="card bad"><h3>What the analysis shows</h3><ul><li>Extension moment at midstance: knee hyperextends</li><li>Delayed heel-off</li><li>Load line about 30 mm further anterior than in the aligned clip</li></ul></div>
+<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol><li>Planned correction about the MPT pivot: +3° socket flexion and socket +8 mm anterior (foot relatively posterior).</li><li>Strut changes from the start setting (5° flexion): S1 -0.6 mm, S2 +0.4 mm, S3 +2.4 mm, S4 +2.4 mm, S5 +0.4 mm, S6 -0.6 mm.</li><li>Set each turnbuckle to its new length, lock, film again; because the pivot is at the MPT point, the flexion change itself does not move the load line.</li></ol></div>
+</div>
+<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+</div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul><li>Full 6-DOF, decoupled by software</li><li>Alignment planned from the photo measurement</li><li>Strut lengths are a complete, transferable record</li></ul></div>
 <div><h3>Weaknesses</h3><ul><li>Six struts to set; all change together</li><li>A remote pivot needs more stroke</li><li>Heavier and taller than a pyramid</li></ul></div>
@@ -37,4 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Hexapod_positioner_aka_Stewart_platform_x2.jpg">Hexapod positioner aka Stewart platform x2.jpg</a> by User Mike1024 on en.wikipedia, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Taylor_Spatial_Frame.jpg">Taylor Spatial Frame.jpg</a> by Pagemaker787, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Turnbuckle.jpg">Turnbuckle.jpg</a> by unknown, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ilizarov_apparatus.jpg">Ilizarov apparatus.jpg</a> by Dimmando, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "C", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20], ["h", -10, 10]], "lock": ["Lock struts", "Unlock struts"], "start": {"fx": 5}, "pivot": "mpt", "stroke": 12, "lockFreezes": false};</script>
 <script type="module" src="viewer.js"></script>
+<script>window.GAIT={"id": "C", "short": "foot too anterior", "bad": {"llx": 30, "kO": -6, "hOff": 0.05}};</script>
+<script src="gait.js"></script>
 </body></html>

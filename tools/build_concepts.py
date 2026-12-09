@@ -114,6 +114,81 @@ C = [
   val='IMU socket angle vs. photo socket angle during standing: difference under 1°.',
   photos=[('imu', '9-DoF IMU board'), ('encoder', 'Rotary encoder')]),
 ]
+
+import math
+def _rot(fx, ab, rz):
+    a, b, c = math.radians(-fx), math.radians(ab), math.radians(rz)
+    Rz = [[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]
+    Rx = [[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]]
+    Ry = [[math.cos(c), 0, math.sin(c)], [0, 1, 0], [-math.sin(c), 0, math.cos(c)]]
+    mm = lambda A, B: [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    return mm(Ry, mm(Rx, Rz))
+def struts(pose, tripod=False, pivot='mpt'):
+    """Strut lengths (mm) for the viewer's hexapod/tripod geometry. pose: fx, ab, ap, ml, h, rot."""
+    y0 = 334 if tripod else 300
+    yb, yt = y0 + 12, y0 + 70
+    ys = yt + 14
+    pv = [0, ys + 130, 0] if pivot == 'mpt' else [0, (yb + yt) / 2, 0]
+    ang = [0, 120, 240] if tripod else [15, 105, 135, 225, 255, 345]
+    angT = [0, 120, 240] if tripod else [45, 75, 165, 195, 285, 315]
+    R = _rot(pose.get('fx', 0), pose.get('ab', 0), 0 if tripod else pose.get('rot', 0))
+    t = [0 if tripod else pose.get('ap', 0), pose.get('h', 0), 0 if tripod else pose.get('ml', 0)]
+    out = []
+    for a, b in zip(ang, angT):
+        B = [50 * math.cos(math.radians(a)), yb, 50 * math.sin(math.radians(a))]
+        T = [38 * math.cos(math.radians(b)) - pv[0], yt - pv[1], 38 * math.sin(math.radians(b)) - pv[2]]
+        W = [sum(R[i][k] * T[k] for k in range(3)) + pv[i] + t[i] for i in range(3)]
+        out.append(math.dist(W, B))
+    return out
+def strut_change(p_from, p_to, **kw):
+    a, b = struts(p_from, **kw), struts(p_to, **kw)
+    return ', '.join(f'S{i + 1} {d:+.1f} mm' for i, d in enumerate(y - x for x, y in zip(a, b)))
+
+GAIT = {
+ 'A': dict(short='foot too posterior', bad={'llx': -32, 'kO': 10, 'hOff': -0.07},
+   signs=['Load line passes behind the knee at midstance: flexion moment, the knee feels like it gives way', 'Knee flexion 10° above the aligned curve in early stance', 'Early heel-off ("drop-off" at the end of stance)'],
+   fix=['Sliding adapter: move the foot anterior by about 8 mm (4 steps of 2 mm).', 'Socket pyramid: reduce socket flexion by about 2°: loosen the set screw on one side, tighten the opposite one, half a turn at a time.', 'Retighten all screws to the specified torque, walk 10 m, film again and compare with the aligned curve.']),
+ 'B': dict(short='foot too anterior', bad={'llx': 34, 'kO': -7, 'hOff': 0.06},
+   signs=['Load line well in front of the knee: strong extension moment, knee hyperextends at midstance', 'Delayed heel-off: patient reports "walking uphill"', 'Shorter step on the sound side'],
+   fix=['Release the collar and add about 3° socket flexion while the patient stands.', 'A–P slide: move the foot posterior by about 6 mm (read on the scale).', 'Lock the collar; compare a static photo before and after locking (change must be under 0.5°), then film again.']),
+ 'F': dict(short='foot too inset (lateral thrust)', bad={'lt': 14, 'llx': 5},
+   signs=['Front view: socket and knee move laterally over the foot during stance (lateral thrust)', 'Varus moment at the knee: pressure at the proximal-medial and distal-lateral residual limb', 'Sagittal plane looks normal: the error only shows from the front'],
+   fix=['M–L slide: move the foot lateral (outset) by about 6 mm; the coronal arc stays at 0°.', 'Because the arcs pivot at the MPT point, the sagittal alignment is not disturbed.', 'Film from the front again: lateral thrust should be under 5 mm.']),
+ 'G': dict(short='excessive toe-out', bad={'rot': 12, 'llx': 8},
+   signs=['Front view: prosthetic foot turned out about 19° vs about 7° on the sound side', 'Foot rolls over the medial edge; terminal stance feels unstable', 'Whip-like rotation of the heel at toe-off'],
+   fix=['Loosen the central bolt, turn the Hirth ring internally by about 12° (on a 360-tooth ring: 12 teeth).', 'Count and note the teeth: the new position is documented exactly.', 'Retighten, film from the front: toe-out should match the sound side within 3°.']),
+ 'C': dict(short='foot too anterior', bad={'llx': 30, 'kO': -6, 'hOff': 0.05},
+   signs=['Extension moment at midstance: knee hyperextends', 'Delayed heel-off', 'Load line about 30 mm further anterior than in the aligned clip'],
+   fix=['Planned correction about the MPT pivot: +3° socket flexion and socket +8 mm anterior (foot relatively posterior).',
+        'Strut changes from the start setting (5° flexion): ' + strut_change({'fx': 5}, {'fx': 8, 'ap': 8}) + '.',
+        'Set each turnbuckle to its new length, lock, film again; because the pivot is at the MPT point, the flexion change itself does not move the load line.']),
+ 'H': dict(short='prosthesis 15 mm too long', bad={'dl': 15, 'llx': 5},
+   signs=['Front view: pelvis rises on the prosthetic side during its stance (pelvic obliquity)', 'Sound side vaults: goes up on the toes to clear the long leg', 'Prosthetic side circumducts in swing'],
+   fix=['Lower the top ring by 15 mm. Strut changes: ' + strut_change({}, {'h': -15}, tripod=True, pivot='coupling') + '.',
+        'Check with a level on the iliac crests while standing, then film from the front.', 'Pelvic obliquity should be under 2°.']),
+ 'I': dict(short='asymmetric steps', bad={'asym': 0.18, 'llx': -15, 'kO': 5},
+   signs=['Prosthetic step 18% shorter than the sound step', 'Slight flexion moment and knee flexion in early stance', 'Load cell shows higher anterior socket moment than on the aligned clip'],
+   fix=['Start the controller search on the treadmill: it changes flexion and A–P shift in small steps and watches step symmetry and socket moments.', 'Example (simulated): after about 40 steps it settles near +2° flexion and +5 mm anterior shift.', 'Brakes on, record strut lengths, transfer the pose to the take-home coupling (B or M).']),
+ 'J': dict(short='foot too outset (medial thrust)', bad={'lt': -12, 'llx': 6},
+   signs=['Front view: socket moves medially during stance (medial thrust), wide walking base', 'Valgus moment at the knee', 'Sagittal view looks normal'],
+   fix=['Open the valve, guide the socket about 5 mm lateral relative to the foot (foot inset) and add about 1° adduction.', 'Close the valve with the patient standing evenly on both legs.', 'Film from the front: thrust should be under 5 mm; check the angle has not drifted after 10 minutes.']),
+ 'D': dict(short='foot plantarflexed in the jig', bad={'llx': 26, 'kO': -5, 'hOff': 0.05},
+   signs=['Trial walk before curing: knee hyperextends at midstance', 'Delayed heel-off and long stance on the prosthetic side', 'Would be permanent after curing'],
+   fix=['Do not cure. In the jig, dorsiflex the foot by about 3° (or move the socket about 6 mm anterior).', 'Trial walk and film again; cure only when all values are in the target range.', 'After curing, take a side photo and compare with the jig photo (difference under 1°).']),
+ 'K': dict(short='socket too abducted (lateral thrust)', bad={'lt': 10, 'llx': 4},
+   signs=['Front view: lateral thrust of about 10 mm at midstance', 'Varus moment; patient reports lateral distal pressure', 'Sagittal values are fine'],
+   fix=['Heat the sleeve above 62 °C (heater on, about 3 minutes).', 'Adduct the socket by about 2° while the patient stands, then switch the heater off and keep still until the alloy is solid.', 'Static front photo, then walking film: thrust under 5 mm.']),
+ 'L': dict(short='lock too soft: alignment drifts', bad={'drift': 2.2, 'llx': -10},
+   signs=['Socket angle drifts about 2° per step: knee flexion grows from step to step in the clip', 'Load line moves behind the knee as the socket tips forward', 'The aligned clip stays constant'],
+   fix=['The jamming lock is not stiff enough for walking: do not release the patient on it.', 'Use it only for static trial fitting, then transfer the pose to a rigid lock (B or K).', 'Validation: compare a static photo at the start and after 20 steps (drift must be under 1°).']),
+ 'M': dict(short='printed copy 2° too flexed', bad={'llx': -18, 'kO': 6},
+   signs=['Compared with the record of the adjustable unit, the printed leg walks with more knee flexion in early stance', 'Load line about 18 mm further posterior', 'Side photo of the printed part shows 2° more socket flexion than planned'],
+   fix=['Compare the STL angles with the recorded alignment: 2° extra flexion came from the export.', 'Correct the geometry by −2° flexion and reprint (trial print in CF-PA first).', 'Side photo of the new part must match the record within ±1°.']),
+ 'E': dict(short='collar slipped under load', bad={'llx': -20, 'kO': 7, 'drift': 0.6},
+   signs=['IMU: socket angle at midstance 9° instead of the planned 5°', 'Encoder on the ball shows 4° rotation since locking: the collar slipped', 'Knee flexion rises slowly from step to step'],
+   fix=['Re-align to the recorded encoder values (5° flexion), then lock the collar to the specified torque.', 'Log 50 steps: encoder change must stay under 0.5°.', 'If it slips again, the collar design fails the requirement: escalate to concept C or G.']),
+}
+
 ORDER = [c['id'] for c in C]
 
 LIC = {'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -144,7 +219,7 @@ def page(c, i):
 </head><body>
 <header class="band top"><div class="in">
 <nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids">{nav}</span></nav>
-<p class="fam">{e(c["fam"])}{" · recommended" if c.get("rec") else ""}</p>
+<p class="fam"><a href="#gait">Gait check ↓</a> · {e(c["fam"])}{" · recommended" if c.get("rec") else ""}</p>
 <h1>{e(c["id"])} · {e(c["title"])}</h1>
 <p class="lede">{e(c["tag"])}</p>
 </div></header>
@@ -164,6 +239,24 @@ def page(c, i):
 <div><h2>How it works</h2><ol>{li(c["how"])}</ol></div>
 <div><h2>Key data</h2><table>{spec}</table></div>
 </div></section>
+<section class="band" id="gait"><div class="in">
+<h2>Gait check: aligned vs. misaligned, {e(GAIT[c["id"]]["short"])}</h2>
+<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<div class="gcols">
+<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
+<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+</div>
+<h3>Pictures at key moments</h3>
+<div id="gpics" class="gpics"></div>
+<div class="gcols" style="margin-top:18px">
+<div class="card bad"><h3>What the analysis shows</h3><ul>{li(GAIT[c["id"]]["signs"])}</ul></div>
+<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol>{li(GAIT[c["id"]]["fix"])}</ol></div>
+</div>
+<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+</div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul>{li(c["pros"])}</ul></div>
 <div><h3>Weaknesses</h3><ul>{li(c["cons"])}</ul></div>
@@ -174,6 +267,8 @@ def page(c, i):
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p>{"<h3>Image credits</h3><ul class=credits>" + credits + "</ul>" if credits else ""}</div></footer>
 <script>window.CONCEPT={json.dumps(cfg)};</script>
 <script type="module" src="viewer.js"></script>
+<script>window.GAIT={json.dumps({"id": c["id"], "short": GAIT[c["id"]]["short"], "bad": GAIT[c["id"]]["bad"]})};</script>
+<script src="gait.js"></script>
 </body></html>'''
 
 for i, c in enumerate(C):

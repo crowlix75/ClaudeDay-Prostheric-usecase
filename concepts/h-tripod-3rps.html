@@ -7,7 +7,7 @@
 </head><body>
 <header class="band top"><div class="in">
 <nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html" aria-current=page>H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
-<p class="fam">6-DOF parallel mechanisms</p>
+<p class="fam"><a href="#gait">Gait check ↓</a> · 6-DOF parallel mechanisms</p>
 <h1>H · Tripod (3-RPS) + X–Y slide</h1>
 <p class="lede">Three struts give two tilts and height; a slide below adds the shifts.</p>
 </div></header>
@@ -27,6 +27,24 @@
 <div><h2>How it works</h2><ol><li>Three struts at 120° carry the top ring; changing their lengths tilts it and changes height.</li><li>A cross-slide underneath sets A–P and M–L offset.</li><li>Only three lengths to set and record.</li></ol></div>
 <div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>2 tilts + height, + 2 shifts</td></tr><tr><th>Lock</th><td>3 strut locks + slide screws</td></tr><tr><th>Pivot</th><td>Virtual, limited</td></tr><tr><th>Read-out</th><td>3 lengths + 2 scales</td></tr></table></div>
 </div></section>
+<section class="band" id="gait"><div class="in">
+<h2>Gait check: aligned vs. misaligned, prosthesis 15 mm too long</h2>
+<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<div class="gcols">
+<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
+<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+</div>
+<h3>Pictures at key moments</h3>
+<div id="gpics" class="gpics"></div>
+<div class="gcols" style="margin-top:18px">
+<div class="card bad"><h3>What the analysis shows</h3><ul><li>Front view: pelvis rises on the prosthetic side during its stance (pelvic obliquity)</li><li>Sound side vaults: goes up on the toes to clear the long leg</li><li>Prosthetic side circumducts in swing</li></ul></div>
+<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol><li>Lower the top ring by 15 mm. Strut changes: S1 -14.6 mm, S2 -14.6 mm, S3 -14.6 mm.</li><li>Check with a level on the iliac crests while standing, then film from the front.</li><li>Pelvic obliquity should be under 2°.</li></ol></div>
+</div>
+<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+</div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul><li>Simpler and cheaper than a hexapod</li><li>Less to set</li></ul></div>
 <div><h3>Weaknesses</h3><ul><li>No rotation adjustment</li><li>Less stiff sideways (needs the joint constraints of 3-RPS)</li></ul></div>
@@ -37,4 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Prototype_robot_parall%C3%A8le_PAR4.jpg">Prototype robot parallèle PAR4.jpg</a> by FrancoisPierrot34, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "H", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["h", -10, 10], ["ap", -15, 15], ["ml", -10, 10]], "lock": ["Lock struts", "Unlock struts"], "start": {}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
 <script type="module" src="viewer.js"></script>
+<script>window.GAIT={"id": "H", "short": "prosthesis 15 mm too long", "bad": {"dl": 15, "llx": 5}};</script>
+<script src="gait.js"></script>
 </body></html>

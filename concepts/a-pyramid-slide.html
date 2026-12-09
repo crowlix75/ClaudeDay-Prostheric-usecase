@@ -7,7 +7,7 @@
 </head><body>
 <header class="band top"><div class="in">
 <nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html" aria-current=page>A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
-<p class="fam">Serial joints</p>
+<p class="fam"><a href="#gait">Gait check ↓</a> · Serial joints</p>
 <h1>A · Pyramid + sliding adapter</h1>
 <p class="lede">Today&#x27;s standard: tilt at the pyramid with four set screws, shift with a slide in 2 mm steps.</p>
 </div></header>
@@ -27,6 +27,24 @@
 <div><h2>How it works</h2><ol><li>The socket carries a male pyramid; a receiver with four set screws holds it.</li><li>Tilting means loosening one screw and tightening the opposite one, in small steps.</li><li>A sliding adapter between two receivers shifts the foot under the socket.</li><li>Because the tilt happens at the pyramid, every angle change also moves the foot relative to the socket&#x27;s load line, so a second adapter has to compensate.</li></ol></div>
 <div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>2 tilts, 2 shifts, rotation (in separate parts)</td></tr><tr><th>Typical range</th><td>about ±15° tilt, slide about ±10–20 mm</td></tr><tr><th>Lock</th><td>4 set screws per pyramid + slide clamp</td></tr><tr><th>Pivot</th><td>Pyramid centre</td></tr><tr><th>Read-out</th><td>None, positions are not recorded</td></tr></table></div>
 </div></section>
+<section class="band" id="gait"><div class="in">
+<h2>Gait check: aligned vs. misaligned, foot too posterior</h2>
+<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<div class="gcols">
+<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
+<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+</div>
+<h3>Pictures at key moments</h3>
+<div id="gpics" class="gpics"></div>
+<div class="gcols" style="margin-top:18px">
+<div class="card bad"><h3>What the analysis shows</h3><ul><li>Load line passes behind the knee at midstance: flexion moment, the knee feels like it gives way</li><li>Knee flexion 10° above the aligned curve in early stance</li><li>Early heel-off (&quot;drop-off&quot; at the end of stance)</li></ul></div>
+<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol><li>Sliding adapter: move the foot anterior by about 8 mm (4 steps of 2 mm).</li><li>Socket pyramid: reduce socket flexion by about 2°: loosen the set screw on one side, tighten the opposite one, half a turn at a time.</li><li>Retighten all screws to the specified torque, walk 10 m, film again and compare with the aligned curve.</li></ol></div>
+</div>
+<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+</div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul><li>Industry standard, cheap, light, proven to ISO 10328</li><li>Every prosthetist knows it</li></ul></div>
 <div><h3>Weaknesses</h3><ul><li>Angle and translation are coupled</li><li>Stepwise and screw-by-screw, start always at catalogue position</li><li>Final alignment is not measured or stored</li></ul></div>
@@ -37,4 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg">US Navy 101112-N-7214P-006 A variety of custom carbon technology prosthetic feet are made in the prosthetic laboratory at Naval Medical Center San.jpg</a> by U.S. Navy photo by Mass Communication Specialist 1st Class Anastasia Puscian, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Ankle-foot_prosthesis.jpg">Ankle-foot prosthesis.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prosthetic_foot.jpg">Prosthetic foot.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "A", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Tighten set screws", "Loosen set screws"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
 <script type="module" src="viewer.js"></script>
+<script>window.GAIT={"id": "A", "short": "foot too posterior", "bad": {"llx": -32, "kO": 10, "hOff": -0.07}};</script>
+<script src="gait.js"></script>
 </body></html>

@@ -7,7 +7,7 @@
 </head><body>
 <header class="band top"><div class="in">
 <nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html" aria-current=page>M</a><a href="e-sensors.html">E</a></span></nav>
-<p class="fam">Digital and sensing</p>
+<p class="fam"><a href="#gait">Gait check ↓</a> · Digital and sensing</p>
 <h1>M · Patient-specific printed adapter</h1>
 <p class="lede">The found alignment becomes one printed titanium part with the exact angles.</p>
 </div></header>
@@ -27,6 +27,24 @@
 <div><h2>How it works</h2><ol><li>The alignment is found on an adjustable unit (B or C) and measured.</li><li>Software lofts a part from the pylon tube to the socket plate with exactly that pose.</li><li>The part is printed in titanium (or carbon-filled nylon for trials) and replaces the adjusters.</li></ol></div>
 <div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>Fixed</td></tr><tr><th>Material</th><td>Ti-6Al-4V (SLM) or CF-PA</td></tr><tr><th>Record</th><td>The geometry file</td></tr></table></div>
 </div></section>
+<section class="band" id="gait"><div class="in">
+<h2>Gait check: aligned vs. misaligned, printed copy 2° too flexed</h2>
+<p>Simulated walking of the same leg, correctly aligned (left) and with a typical error for this concept (right), seen from the side and the front. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
+<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-ph="0.02">Heel strike</button><button data-ph="0.3">Midstance</button><button data-ph="0.5">Heel-off</button>
+<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<div class="gcols">
+<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
+<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+</div>
+<h3>Pictures at key moments</h3>
+<div id="gpics" class="gpics"></div>
+<div class="gcols" style="margin-top:18px">
+<div class="card bad"><h3>What the analysis shows</h3><ul><li>Compared with the record of the adjustable unit, the printed leg walks with more knee flexion in early stance</li><li>Load line about 18 mm further posterior</li><li>Side photo of the printed part shows 2° more socket flexion than planned</li></ul></div>
+<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol><li>Compare the STL angles with the recorded alignment: 2° extra flexion came from the export.</li><li>Correct the geometry by −2° flexion and reprint (trial print in CF-PA first).</li><li>Side photo of the new part must match the record within ±1°.</li></ol></div>
+</div>
+<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+</div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul><li>Lightest, slimmest, nothing to loosen</li><li>Exact copy can be re-printed</li></ul></div>
 <div><h3>Weaknesses</h3><ul><li>Not adjustable after printing</li><li>Needs certified printing for definitive use</li></ul></div>
@@ -37,4 +55,6 @@
 </div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_1761_3D_printed_titanium_horseshoes.jpg">CSIRO ScienceImage 1761 3D printed titanium horseshoes.jpg</a> by , CSIRO, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li></ul></div></footer>
 <script>window.CONCEPT={"id": "M", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Freeze geometry", "Edit geometry"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": true};</script>
 <script type="module" src="viewer.js"></script>
+<script>window.GAIT={"id": "M", "short": "printed copy 2\u00b0 too flexed", "bad": {"llx": -18, "kO": 6}};</script>
+<script src="gait.js"></script>
 </body></html>
