@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A lab-day concept page for aligning a below-knee (transtibial) prosthesis freely within a limited envelope instead of from fixed start positions. It has a live side and front view simulator of socket, coupling, pylon and foot with a red load line, schematic drawings and a comparison of coupling concepts including 6-DOF hexapod (Stewart platform) couplings with a live strut-length panel, a short literature review, and a photo and video landmark tool that measures socket angle, pylon tilt and load-line position. Similar to an O&P alignment sheet or a clinical gait-analysis tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="custom/designer.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 /* VOICE work: clinical engineering, shown to a lab-day audience
    IDEA the O&P workshop alignment sheet: plumb line, reference points, envelope limits
@@ -104,7 +106,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 @media(max-width:600px){.sim{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
-.tabbar .in{display:flex;gap:4px}
+.tabbar .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabbar button{flex:none}
 .tabbar button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;cursor:pointer}
 .tabbar button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
 .wt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wt .ok{color:var(--ok)}.wt .no{color:var(--red);font-weight:700}
@@ -135,7 +137,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 </div></header>
 
-<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button></div></div>
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
 <section class="band" id="sim"><div class="in">
 <div class="sim">
 <div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
@@ -424,6 +426,60 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </div>
 </div></section>
 <!--CMP-END-->
+<section class="band" id="custom" hidden><div class="in">
+<h2>Customization: covers, colours, shapes</h2>
+<p class="lede">The cover is the part people see. It can look like the other leg or like nothing a leg has ever looked like. It must never block the coupling's adjustment.</p>
+<div class="scroll"><table class="wt stack"><thead><tr><th>Cover type</th><th>Look</th><th>Weight</th><th>Cost</th><th>Effort</th></tr></thead><tbody>
+<tr><td data-l="Cover type"><b>None</b> (exposed pylon)</td><td data-l="Look">Technical, honest</td><td class="num" data-l="Weight">0 g</td><td class="num" data-l="Cost">€0</td><td data-l="Effort">None. Trousers can catch on clamps.</td></tr>
+<tr><td data-l="Cover type"><b>Foam + skin-tone stocking</b></td><td data-l="Look">Classic, soft under trousers</td><td class="num" data-l="Weight">150–300 g</td><td class="num" data-l="Cost">€100–300</td><td data-l="Effort">2–4 h shaping. Stocking wears out in months.</td></tr>
+<tr><td data-l="Cover type"><b>Silicone skin-match</b></td><td data-l="Look">Painted to match the other leg</td><td class="num" data-l="Weight">400–900 g</td><td class="num" data-l="Cost">€2,000–6,000</td><td data-l="Effort">Weeks, specialist studio.</td></tr>
+<tr><td data-l="Cover type"><b>3D-printed fairing / shell</b></td><td data-l="Look">Mirror of the sound calf or free design</td><td class="num" data-l="Weight">100–250 g</td><td class="num" data-l="Cost">€150–800</td><td data-l="Effort">Scan + print, 1–2 weeks. Swappable.</td></tr>
+<tr><td data-l="Cover type"><b>Soft-goods sleeve</b></td><td data-l="Look">Neoprene or textile, zip or Velcro</td><td class="num" data-l="Weight">50–150 g</td><td class="num" data-l="Cost">€30–150</td><td data-l="Effort">Off the shelf, washable.</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:20px">
+<div class="card"><h3>Colours &amp; finishes</h3><ul>
+<li><b>Paint</b> (2K, on printed shells): any colour, matte to gloss. €50–150. Repaintable.</li>
+<li><b>Hydro-dip</b>: film pattern (carbon, camo, floral). €40–120.</li>
+<li><b>Anodised adapters</b>: aluminium or titanium parts in blue, red, black, gold.</li>
+<li><b>Carbon / laminate</b>: visible weave on the socket or shell.</li>
+<li><b>Fabric inlays</b> in the socket lamination: any print under clear resin. Decide before laminating.</li>
+</ul></div>
+<div class="card"><h3>Shapes</h3><ul>
+<li><b>Match the sound calf</b>: mirrored 3D scan, or photos + tape circumferences. Least visible under trousers.</li>
+<li><b>Sporty / geometric</b>: facets and ridges, a statement piece.</li>
+<li><b>Lattice / voronoi</b>: 30–50 % lighter, ventilated, pylon shows through. Harder to clean.</li>
+<li><b>Panels with cut-outs</b>: a window over the coupling, logos, initials.</li>
+</ul></div>
+<div class="card"><h3>Attachment</h3><ul>
+<li><b>Magnets</b>: discs in the shell + a clip on the pylon. Tool-free swap; can pop off on impact.</li>
+<li><b>Clip</b>: printed clamps snap onto the 30 mm tube. Secure; fit to the tube.</li>
+<li><b>Strap</b>: Velcro or dial strap. Fits anything, stays visible.</li>
+</ul></div>
+<div class="card bad"><h3>Constraints</h3><ul>
+<li><b>Keep adjustment reachable.</b> Collar, slides and screws of A–G, struts of C/H/I/J: the cover ends below the coupling or has a removable panel.</li>
+<li><b>Weight</b>: mass near the ankle feels heavy. Aim for under 250 g.</li>
+<li><b>Cleaning</b>: closed, smooth surfaces wipe clean; lattices trap dirt.</li>
+<li><b>Fit</b>: no wider than the sound calf, so trousers and boots still fit. Keep heel clearance for the foot.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:32px;font-size:22px">Design your cover</h3>
+<p class="note">Describe it in plain words. Everything runs in your browser; no AI service, no upload.</p>
+<div class="dz">
+<div class="dzL">
+<div class="dzStage" id="dzStage"><canvas id="dzCanvas" aria-label="3D preview of the cover"></canvas><span class="dzHint">Drag to turn</span></div>
+<p class="note" id="dzEst"></p>
+</div>
+<div class="dzR">
+<label for="dzPrompt" class="dzLab">Prompt</label>
+<textarea id="dzPrompt" rows="3">slim matte black calf with orange geometric lattice and a gloss finish</textarea>
+<div class="btns"><button class="pri" id="dzGo">Generate</button><button id="dzPng">Save PNG</button><button id="dzJson">Copy design JSON</button></div>
+<div class="dzChips" id="dzChips"></div>
+<p class="dzUnd" id="dzUnd"></p>
+<div class="dzCtl" id="dzCtl"></div>
+<p class="note">Paste a design JSON into the prompt box and press Generate to load it.</p>
+</div>
+</div>
+</div></section>
 <section class="band" id="sources"><div class="in">
 <h2>Sources</h2>
 <div class="src">
@@ -718,11 +774,12 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','prototype','compare'];
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
 function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';}
 const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
 B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,document.querySelector('.tabbar').offsetTop);});
 addEventListener('hashchange',()=>show(cur()));show(cur());})();
 </script>
+<script type="module" src="custom/designer.js"></script>
 </body>
 </html>
