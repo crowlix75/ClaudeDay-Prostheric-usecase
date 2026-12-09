@@ -128,16 +128,17 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 .hm.h0{color:var(--mut)}.hm.h1{color:#c08a00}.hm.h2{color:var(--blue)}.hm.h3{color:#a855f7}.hm.h4{color:var(--ok)}
 .bars2{display:grid;gap:5px}.br{display:grid;grid-template-columns:22px 1fr 110px;gap:8px;align-items:center;font-size:13px}
 .bt{position:relative;height:12px;background:var(--pan);border-radius:3px}.bt i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px}.bt em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mut)}
+.subnav{margin:0;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}section.band{scroll-margin-top:96px}
 </style>
 </head>
 <body>
 <header class="band top"><div class="in">
 <h1>Free-Align: aligning a below-knee prosthesis from the patient, not from the catalogue</h1>
 <p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
-<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 </div></header>
 
 <div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button><button role="tab" data-tab="custom" aria-selected="false">Customization</button></div></div>
+<nav class="nav subnav" aria-label="Sections on this tab"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 <section class="band" id="sim"><div class="in">
 <div class="sim">
 <div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
@@ -785,8 +786,8 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
-function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.style.visibility=t==='main'?'':'hidden';}
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
+function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';}
 const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
 B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
 addEventListener('hashchange',()=>show(cur()));show(cur());})();
