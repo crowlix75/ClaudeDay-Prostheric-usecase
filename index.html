@@ -132,10 +132,10 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <header class="band top"><div class="in">
 <h1>Free-Align: aligning a below-knee prosthesis from the patient, not from the catalogue</h1>
 <p class="lede">Bench alignment always starts from the same manufacturer positions. This concept lets the socket be placed freely inside a defined envelope, locked once, and checked from photos and video.</p>
-<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#prototype">User App Prototype</a><a href="#sources">Sources</a></nav>
+<nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 </div></header>
 
-<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button></div></div>
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button><button role="tab" data-tab="gaitcmp" aria-selected="false">Gait comparison</button><button role="tab" data-tab="criteria" aria-selected="false">Criteria</button><button role="tab" data-tab="prototype" aria-selected="false">User app prototype</button><button role="tab" data-tab="compare" aria-selected="false">Concept comparison</button></div></div>
 <section class="band" id="sim"><div class="in">
 <div class="sim">
 <div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
@@ -281,7 +281,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </ol>
 </div></section>
 
-<section class="band alt" id="prototype"><div class="in">
+<section class="band" id="prototype" hidden><div class="in">
 <h2>User App Prototype: Gait Check, a phone app that spots alignment drift and guides safe self-tuning</h2>
 <p class="lede">No sensors to buy: the phone films the walk and listens to how it feels. Baseline video is recorded at the prosthetist's alignment session. Self-tuning only happens within limits the prosthetist sets. All numbers are sample data.</p>
 <div class="protoRow">
@@ -298,7 +298,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <li>Past the safe range, tuning locks and the app sends you to the clinic.</li>
 <li>Every change is logged for the prosthetist.</li>
 </ol>
-<p class="note">Adjuster options come from the concepts A–M above. A, B and G can be self-tuned at home within limits (E adds sensors that log each change). Clinic-only parts (C, F, H, I, J, K, L) and fixed parts (D, M) get a report to the prosthetist instead.</p>
+<p class="note">Adjuster options come from concepts A–M on the Concepts &amp; tools tab. A, B and G can be self-tuned at home within limits (E adds sensors that log each change). Clinic-only parts (C, F, H, I, J, K, L) and fixed parts (D, M) get a report to the prosthetist instead.</p>
 </div></div>
 <style>.protoRow{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:18px}.phone{flex:none;width:392px;max-width:100%;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}.phone iframe{display:block;border:0;width:390px;max-width:100%;height:844px}.protoSide{flex:1 1 320px;max-width:560px}.protoBtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.protoBtns button{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.protoBtns button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}</style>
 <script>(()=>{const f=document.getElementById('protoFrame'),B=[...document.querySelectorAll('#protoBtns button')];B.forEach(b=>b.addEventListener('click',()=>{f.src='prototype/'+b.dataset.scr;B.forEach(x=>x.setAttribute('aria-pressed',x===b))}));B[0].setAttribute('aria-pressed','true')})()</script>
@@ -703,7 +703,7 @@ update(); renderSample();
 }
 </script>
 <script>
-(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','compare'];
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav'),P=['walk','gaitcmp','criteria','prototype','compare'];
 function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';}
 const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
 B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);window.scrollTo(0,document.querySelector('.tabbar').offsetTop);});
