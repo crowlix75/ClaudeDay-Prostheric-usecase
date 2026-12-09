@@ -471,11 +471,16 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <p class="note" id="dzEst"></p>
 </div>
 <div class="dzR">
-<label for="dzPrompt" class="dzLab">Prompt</label>
+<div class="dzTabs" role="tablist"><button role="tab" data-dzt="dzTp" aria-selected="true">Prompt</button><button role="tab" data-dzt="dzTm" aria-selected="false">Manual controls</button></div>
+<div id="dzTp" class="dzPane">
+<label for="dzPrompt" class="dzLab">Describe your cover</label>
 <textarea id="dzPrompt" rows="3">slim matte black calf with orange geometric lattice and a gloss finish</textarea>
-<div class="btns"><button class="pri" id="dzGo">Generate</button><button id="dzPng">Save PNG</button><button id="dzJson">Copy design JSON</button></div>
+<div class="btns"><button class="pri" id="dzGo">Generate</button><button id="dzNew">Start over</button></div>
+<p class="note dzTip">Short follow-ups change only what they name: “make the stripes red”, “no pattern”, “finer”, “gold adapters”, “logo on the socket”. Themes work too: ocean, forest, galaxy, futuristic, luxury, retro, tiger …</p>
 <div class="dzChips" id="dzChips"></div>
 <p class="dzUnd" id="dzUnd"></p>
+</div>
+<div id="dzTm" class="dzPane" hidden>
 <div class="dzCtl" id="dzCtl"></div>
 <fieldset class="dzPic" id="dzPic"><legend>Your picture</legend>
 <label class="dzFile"><input type="file" id="dzImg" accept="image/*"><span id="dzImgName">Upload a picture (logo, photo, drawing)</span></label>
@@ -488,6 +493,8 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <button type="button" id="dzImgDel" hidden>Remove picture</button>
 <p class="note">The picture stays in your browser and is not uploaded anywhere.</p>
 </fieldset>
+</div>
+<div class="btns"><button id="dzPng">Save PNG</button><button id="dzJson">Copy design JSON</button></div>
 <p class="note">Paste a design JSON into the prompt box and press Generate to load it.</p>
 </div>
 </div>

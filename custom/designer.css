@@ -28,3 +28,9 @@
 .dzFile::before{content:"⬆";font-size:16px;color:var(--blue)}
 .dzPic.on .dzFile{border-style:solid;border-color:var(--blue)}
 #dzImgDel{justify-self:start}
+.dzTabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.dzTabs button{font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer;border-radius:0;margin-bottom:-1px}
+.dzTabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.dzPane{display:flex;flex-direction:column;gap:12px}.dzPane[hidden]{display:none}
+.dzTip{margin:0;font-size:13px}
+.dzUnd .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:3px;vertical-align:-1px;border:1px solid var(--line)}

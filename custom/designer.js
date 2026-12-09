@@ -9,62 +9,100 @@ const $ = id => document.getElementById(id);
 
 /* ---------- vocabulary ---------- */
 const COLORS = {
-  black:'#111214', white:'#f4f5f6', grey:'#8b939c', gray:'#8b939c', silver:'#c4c9cf', charcoal:'#33383d', graphite:'#3a3f45',
-  titanium:'#8e9399', red:'#d42a24', crimson:'#b3152b', burgundy:'#6e1427', maroon:'#6b1a1a', orange:'#ff6a13', amber:'#ffb000',
-  yellow:'#ffd21f', gold:'#d4a62a', bronze:'#a86b32', copper:'#b8643a', brown:'#6f4a2f', tan:'#c8a27a', beige:'#d9c6a5',
-  cream:'#f1e6cc', khaki:'#b5a77a', olive:'#6b7330', green:'#1f9a4b', lime:'#8fd400', mint:'#98e2c0', teal:'#13827f',
-  turquoise:'#1fc3c0', cyan:'#14c8e6', skyblue:'#69b7ff', blue:'#1f6fd1', royal:'#2348c8', navy:'#14254d', purple:'#6b3fb8',
-  violet:'#7a44d6', lavender:'#b9a3e8', magenta:'#d1198a', pink:'#f27bb0', hotpink:'#ff2f92', coral:'#ff6f61', rose:'#e26d8a',
-  skin:'#e0b896', wood:'#9c6a3c', walnut:'#5e3b22', oak:'#b8864f', bamboo:'#d8b979',
+  black:'#111214', white:'#f4f5f6', grey:'#8b939c', silver:'#c4c9cf', charcoal:'#33383d', graphite:'#3a3f45', anthracite:'#2f3337',
+  titanium:'#8e9399', steel:'#7d858d', gunmetal:'#4a4f55', ivory:'#f3ecd8', offwhite:'#ece9e2', pearl:'#ece8e1', snow:'#fafafa',
+  red:'#d42a24', crimson:'#b3152b', scarlet:'#e0251b', ruby:'#a3122e', cherry:'#b0122f', wine:'#6b1a2b', burgundy:'#6e1427', maroon:'#6b1a1a',
+  orange:'#ff6a13', tangerine:'#ff8a1f', amber:'#ffb000', peach:'#ffb48a', apricot:'#fbb57a', salmon:'#f58b74', coral:'#ff6f61', rust:'#a6461d', terracotta:'#c0603f',
+  yellow:'#ffd21f', lemon:'#fff04a', mustard:'#d7a41c', gold:'#d4a62a', bronze:'#a86b32', copper:'#b8643a', brass:'#b5953a',
+  brown:'#6f4a2f', chocolate:'#4a2c1a', coffee:'#5b3a29', caramel:'#b5732f', tan:'#c8a27a', beige:'#d9c6a5', sand:'#d6c08f', cream:'#f1e6cc', khaki:'#b5a77a',
+  olive:'#6b7330', army:'#4b5320', forest:'#1e5631', emerald:'#119157', green:'#1f9a4b', lime:'#8fd400', mint:'#98e2c0', sage:'#9caf88', jade:'#2a9d78',
+  teal:'#13827f', turquoise:'#1fc3c0', aqua:'#1fd6d0', cyan:'#14c8e6', skyblue:'#69b7ff', babyblue:'#a8d4ff', blue:'#1f6fd1', cobalt:'#1f4fc2',
+  royal:'#2348c8', sapphire:'#1b3f9c', denim:'#3b5f8f', navy:'#14254d', midnight:'#0f1a33', indigo:'#3a2f8f', petrol:'#155e6e',
+  purple:'#6b3fb8', violet:'#7a44d6', lavender:'#b9a3e8', lilac:'#c4a6e0', plum:'#6e2b62', mauve:'#b07a9e',
+  magenta:'#d1198a', fuchsia:'#e0249a', pink:'#f27bb0', hotpink:'#ff2f92', rose:'#e26d8a', blush:'#f2b8c0',
+  skin:'#e0b896', fairskin:'#f0cfb4', darkskin:'#8d5a3b', oliveskin:'#c49a6c',
+  wood:'#9c6a3c', walnut:'#5e3b22', oak:'#b8864f', bamboo:'#d8b979', cherrywood:'#8b3f22',
   neongreen:'#39ff14', neonpink:'#ff2fa0', neonyellow:'#e7ff1f', neonorange:'#ff5e00', neonblue:'#1f51ff'
 };
 const PATTERNS = {
-  lattice:'lattice', mesh:'lattice', grid:'lattice', trellis:'lattice', diamond:'lattice', diamonds:'lattice', net:'lattice',
-  voronoi:'voronoi', organic:'voronoi', cells:'voronoi', cellular:'voronoi', bone:'voronoi', bubbles:'voronoi',
-  hex:'hex', hexagon:'hex', hexagons:'hex', hexagonal:'hex', honeycomb:'hex',
-  stripes:'stripes', stripe:'stripes', striped:'stripes', stripy:'stripes', lines:'stripes', pinstripe:'stripes',
-  waves:'waves', wave:'waves', wavy:'waves', flow:'waves', flowing:'waves', ripples:'waves',
-  dots:'dots', dot:'dots', dotted:'dots', spots:'dots', spotted:'dots', polka:'dots', perforated:'dots',
-  camo:'camo', camouflage:'camo', military:'camo',
-  solid:'solid', plain:'solid', clean:'solid', uni:'solid'
+  lattice:'lattice', mesh:'lattice', grid:'lattice', trellis:'lattice', diamond:'lattice', net:'lattice', crisscross:'lattice', argyle:'lattice', weave:'lattice', woven:'lattice',
+  voronoi:'voronoi', organic:'voronoi', cell:'voronoi', cellular:'voronoi', bone:'voronoi', bubble:'voronoi', biomimetic:'voronoi', cracked:'voronoi', leaf:'voronoi', veins:'voronoi', giraffe:'voronoi',
+  hex:'hex', hexagon:'hex', hexagonal:'hex', honeycomb:'hex', bee:'hex',
+  stripe:'stripes', stripes:'stripes', striped:'stripes', stripy:'stripes', line:'stripes', pinstripe:'stripes', zebra:'stripes', tiger:'stripes', candy:'stripes', diagonal:'stripes',
+  wave:'waves', waves:'waves', wavy:'waves', flow:'waves', flowing:'waves', ripple:'waves', swirl:'waves', water:'waves', ocean:'waves', sea:'waves', curve:'waves', curvy:'waves',
+  dot:'dots', dots:'dots', dotted:'dots', spot:'dots', spotted:'dots', polka:'dots', perforated:'dots', circle:'dots', leopard:'dots', dalmatian:'dots', bubbly:'dots',
+  camo:'camo', camouflage:'camo', military:'camo', blotch:'camo', splatter:'camo', marble:'camo', marbled:'camo',
+  solid:'solid', plain:'solid', clean:'solid', uni:'solid', simple:'solid'
 };
 const SHAPES = {
-  slim:'slim', thin:'slim', sleek:'slim', narrow:'slim', slender:'slim', minimal:'slim',
-  natural:'natural', realistic:'natural', anatomical:'natural', lifelike:'natural', match:'natural', matching:'natural', mirrored:'natural',
-  bulky:'bulky', chunky:'bulky', robust:'bulky', wide:'bulky', heavy:'bulky', big:'bulky', strong:'bulky',
-  geometric:'geometric', faceted:'geometric', lowpoly:'geometric', angular:'geometric', polygonal:'geometric', crystal:'geometric',
-  sporty:'sporty', athletic:'sporty', dynamic:'sporty', aero:'sporty', aerodynamic:'sporty', muscular:'sporty', racing:'sporty',
-  tube:'tube', cylinder:'tube', cylindrical:'tube', straight:'tube'
+  slim:'slim', thin:'slim', sleek:'slim', narrow:'slim', slender:'slim', minimal:'slim', minimalist:'slim', elegant:'slim', delicate:'slim',
+  natural:'natural', realistic:'natural', anatomical:'natural', lifelike:'natural', matching:'natural', mirrored:'natural', normal:'natural', human:'natural',
+  bulky:'bulky', chunky:'bulky', robust:'bulky', heavy:'bulky', strong:'bulky', massive:'bulky', thick:'bulky', armour:'bulky', armor:'bulky',
+  geometric:'geometric', faceted:'geometric', lowpoly:'geometric', angular:'geometric', polygonal:'geometric', crystal:'geometric', origami:'geometric', edgy:'geometric',
+  sporty:'sporty', athletic:'sporty', dynamic:'sporty', aero:'sporty', aerodynamic:'sporty', muscular:'sporty', racing:'sporty', sport:'sporty', running:'sporty', runner:'sporty',
+  tube:'tube', cylinder:'tube', cylindrical:'tube', straight:'tube', pipe:'tube', column:'tube'
 };
 const FINISHES = {
-  matte:'matte', matt:'matte', flat:'matte', rubber:'matte', rubberised:'matte', soft:'matte',
-  satin:'satin', silk:'satin', eggshell:'satin',
-  gloss:'gloss', glossy:'gloss', shiny:'gloss', polished:'gloss', lacquer:'gloss', lacquered:'gloss', piano:'gloss',
-  metallic:'metallic', metal:'metallic', chrome:'metallic', brushed:'metallic', anodised:'metallic', anodized:'metallic', pearl:'metallic',
-  carbon:'carbon', wood:'wood', wooden:'wood', walnut:'wood', oak:'wood', bamboo:'wood', woodgrain:'wood'
+  matte:'matte', matt:'matte', flat:'matte', rubber:'matte', rubberised:'matte', rubberized:'matte', soft:'matte', velvet:'matte', suede:'matte', powder:'matte',
+  satin:'satin', silk:'satin', silky:'satin', eggshell:'satin', semigloss:'satin',
+  gloss:'gloss', glossy:'gloss', shiny:'gloss', shine:'gloss', polished:'gloss', lacquer:'gloss', lacquered:'gloss', piano:'gloss', glass:'gloss', wet:'gloss', ceramic:'gloss',
+  metallic:'metallic', metal:'metallic', chrome:'metallic', brushed:'metallic', anodised:'metallic', anodized:'metallic', pearlescent:'metallic', glitter:'metallic', sparkle:'metallic', sparkly:'metallic', mirror:'metallic',
+  carbon:'carbon', wood:'wood', wooden:'wood', woodgrain:'wood', timber:'wood'
 };
 const COVERS = {
-  full:'full', fullcover:'full', complete:'full', wrap:'full', wraparound:'full', closed:'full', '360':'full',
+  full:'full', fullcover:'full', complete:'full', wraparound:'full', closed:'full', whole:'full', entire:'full',
   half:'half', halfshell:'half', back:'half', rear:'half', posterior:'half',
-  front:'front', frontshell:'front', shin:'front', anterior:'front',
-  openframe:'frame', frame:'frame', skeleton:'frame', exo:'frame', exoskeleton:'frame', cage:'frame', ribs:'frame',
-  nocover:'none', none:'none', bare:'none', exposed:'none', naked:'none'
+  front:'front', frontshell:'front', shin:'front', shinguard:'front', anterior:'front', fairing:'front',
+  openframe:'frame', frame:'frame', skeleton:'frame', exo:'frame', exoskeleton:'frame', cage:'frame', ribs:'frame', ribbed:'frame', robotic:'frame',
+  nocover:'none', bare:'none', exposed:'none', naked:'none', uncovered:'none'
 };
-const CUT = new Set(['cutouts','cutout','open','seethrough','holes','vents','vented','airy','ventilated','openwork','pierced']);
-const ROLE_ACCENT = new Set(['accent','accents','details','detail','trim','highlights','pattern','print','lining','edges','edge']);
-const ROLE_ADAPTER = new Set(['adapter','adapters','pyramid','coupling','clamp','clamps','hardware','fittings','metalwork']);
-const ROLE_BASE = new Set(['calf','cover','shell','body','base','leg','sleeve','fairing','background','main']);
-const STOP = new Set(['a','an','the','with','and','of','in','on','for','to','my','me','i','it','its','that','this','is','be','some','very','really','bit','little','lot','plus','style','styled','look','looking','finish','finished','colour','color','coloured','colored','tone','tones','like','please','make','design','want','give','prosthesis','prosthetic','below','knee','lower','also','but','has','have','using','made','from','light','dark','pale','deep','bright','neon','pattern','shape','shaped','cover','calf','shell','leg','sleeve','engraved','engraving','initials','text','name','or','as','at','by','all','over','around','paint','painted','other','one','side','just','only','sound','same','new','nice','cool']);
+// whole looks: palette + pattern + finish + shape (applied first, explicit words win)
+const THEMES = {
+  ocean:{base:'#0e4c7a',accent:'#39c6d8',pattern:'waves',finish:'gloss'}, beach:{base:'#e8d2a6',accent:'#2bb3c9',pattern:'waves',finish:'satin'},
+  forest:{base:'#1e5631',accent:'#8fbf5a',pattern:'voronoi',finish:'matte'}, jungle:{base:'#1f4d2b',accent:'#9ad14b',pattern:'camo',finish:'matte'},
+  nature:{base:'#5e7f3a',accent:'#c8dba0',pattern:'voronoi',finish:'matte'}, desert:{base:'#d2b07a',accent:'#8a5a32',pattern:'camo',finish:'matte'},
+  sunset:{base:'#ff6a3d',accent:'#7a2d8c',pattern:'waves',finish:'gloss'}, fire:{base:'#c41e12',accent:'#ffb000',pattern:'waves',finish:'gloss'}, flame:{base:'#c41e12',accent:'#ffb000',pattern:'waves',finish:'gloss'},
+  ice:{base:'#d8f1ff',accent:'#6cb8e6',pattern:'geometric',finish:'gloss',shape:'geometric'}, frozen:{base:'#d8f1ff',accent:'#6cb8e6',finish:'gloss',shape:'geometric'},
+  galaxy:{base:'#120d2e',accent:'#b38cff',pattern:'dots',finish:'gloss'}, space:{base:'#0d1026',accent:'#9fb4ff',pattern:'dots',finish:'gloss'}, night:{base:'#0f1a33',accent:'#ffd21f',pattern:'dots',finish:'satin'},
+  futuristic:{base:'#e9edf2',accent:'#1fb6ff',pattern:'hex',finish:'gloss',shape:'geometric'}, scifi:{base:'#e9edf2',accent:'#1fb6ff',pattern:'hex',finish:'gloss',shape:'geometric'},
+  cyberpunk:{base:'#16121f',accent:'#ff2fa0',pattern:'lattice',finish:'gloss',shape:'geometric'}, robot:{base:'#c4c9cf',accent:'#33383d',pattern:'hex',finish:'metallic',coverage:'frame'},
+  tech:{base:'#2a2f36',accent:'#1fb6ff',pattern:'hex',finish:'satin'}, industrial:{base:'#5a6068',accent:'#ffb000',pattern:'stripes',finish:'metallic'},
+  luxury:{base:'#111214',accent:'#d4a62a',pattern:'lattice',finish:'gloss'}, elegant:{base:'#111214',accent:'#d4a62a',finish:'gloss'}, classy:{base:'#14254d',accent:'#c4c9cf',finish:'satin'},
+  retro:{base:'#f1e6cc',accent:'#d4572a',pattern:'stripes',finish:'satin'}, vintage:{base:'#e4d3b0',accent:'#7a4b2a',pattern:'stripes',finish:'satin'},
+  sport:{base:'#f4f5f6',accent:'#d42a24',pattern:'stripes',finish:'gloss',shape:'sporty'}, racing:{base:'#f4f5f6',accent:'#d42a24',pattern:'stripes',finish:'gloss',shape:'sporty'},
+  superhero:{base:'#1f3fae',accent:'#d42a24',pattern:'hex',finish:'gloss',shape:'sporty'}, pirate:{base:'#2a1d14',accent:'#d4a62a',pattern:'stripes',finish:'wood'},
+  candy:{base:'#ffd1e6',accent:'#ff2f92',pattern:'stripes',finish:'gloss'}, unicorn:{base:'#f3d9ff',accent:'#7fd6ff',pattern:'waves',finish:'metallic'},
+  rainbow:{base:'#ffd21f',accent:'#6b3fb8',pattern:'stripes',finish:'gloss'}, party:{base:'#ff2f92',accent:'#ffd21f',pattern:'dots',finish:'gloss'},
+  military:{base:'#4b5320',accent:'#2e2a1d',pattern:'camo',finish:'matte'}, stealth:{base:'#1b1d20',accent:'#33383d',pattern:'hex',finish:'matte',shape:'geometric'},
+  nordic:{base:'#f1ece4',accent:'#3a5a7a',pattern:'dots',finish:'matte'}, zen:{base:'#e9e3d5',accent:'#6f7a5a',pattern:'waves',finish:'matte'},
+  tiger:{base:'#ff8a1f',accent:'#111214',pattern:'stripes',finish:'satin'}, zebra:{base:'#f4f5f6',accent:'#111214',pattern:'stripes',finish:'satin'},
+  leopard:{base:'#d9a75a',accent:'#3a2414',pattern:'dots',finish:'satin'}, giraffe:{base:'#f1d9a6',accent:'#9a5a24',pattern:'voronoi',finish:'satin'}, bee:{base:'#ffd21f',accent:'#111214',pattern:'hex',finish:'gloss'},
+  stone:{base:'#9a958c',accent:'#6a665e',pattern:'camo',finish:'matte'}, marble:{base:'#eeeeea',accent:'#9aa0a6',pattern:'camo',finish:'gloss'}, concrete:{base:'#a3a29d',accent:'#7f7e79',pattern:'dots',finish:'matte'}
+};
+const CUT = new Set(['cutouts','cutout','open','seethrough','hole','holes','vent','vents','vented','airy','ventilated','openwork','pierced','transparent','breathable','perforated','lightweight']);
+const ROLE_ACCENT = new Set(['accent','accents','detail','details','trim','highlight','highlights','pattern','print','lining','edge','edges','line','lines','stripe','stripes','dot','dots','spot','spots','lattice','mesh','hex','hexagon','wave','waves','cell','cells','camo','grid','net','second','secondary']);
+const ROLE_ADAPTER = new Set(['adapter','adapters','pyramid','coupling','clamp','clamps','hardware','fitting','fittings','metalwork','connector','connectors','joint','screws','pylon']);
+const ROLE_SOCKET = new Set(['socket','sockets','cup','liner','top']);
+const ROLE_BASE = new Set(['calf','cover','shell','body','base','leg','sleeve','fairing','background','main','skin','surface','everything','whole','it','overall','primary']);
+const NEG = new Set(['no','without','remove','not','none','drop','delete','lose','skip','minus','nothing','less']);
+const EDIT = new Set(['make','change','set','turn','add','remove','more','less','bigger','smaller','larger','finer','now','also','and','but','put','swap','replace','without','no','use','switch','try','keep','just','only','same','then','shinier','glossier','matter','darker','lighter','brighter','paint','give','increase','decrease','drop']);
+const STOP = new Set(['a','an','the','with','and','of','in','on','for','to','my','me','i','it','its','that','this','is','be','some','very','really','bit','little','lot','plus','style','styled','look','looking','finish','finished','colour','color','coloured','colored','tone','tones','like','please','make','design','want','give','prosthesis','prosthetic','below','knee','lower','also','but','has','have','using','made','from','light','dark','pale','deep','bright','neon','shape','shaped','engraved','engraving','initials','text','name','or','as','at','by','all','over','around','paint','painted','other','one','side','just','only','sound','same','new','nice','cool','would','could','should','can','something','kind','sort','looks','feel','feeling','theme','themed','inspired','vibe','vibes','mood','we','you','your','our','into','onto','up','down','so','too','much','them','they','are','was','were','will','some','any','want','wanted','need','let','lets','us','gives','write','written','reading','saying','says','printed','picture','photo','image','logo','pic','everywhere','both','instead','again','reset','scratch','start','fresh','new','pastel','vivid','mixed','mix','two','tone','duo','colours','colors','more','less','bigger','smaller','larger','finer','denser','pattern','patterns','big','large','small','tiny','fine','dense','sparse','bold','coarse','medium','random','shuffle','another','different','variation','version','change','set','turn','put','swap','replace','use','switch','try','keep','then','is','are']);
 const PHRASES = [
-  [/low[\s-]?poly/g,'lowpoly'],[/see[\s-]?through/g,'seethrough'],[/cut[\s-]?outs?/g,'cutouts'],[/carbon[\s-]?fib(?:re|er)/g,'carbon'],
-  [/open[\s-]?frame/g,'openframe'],[/front[\s-]?shell/g,'frontshell'],[/(?:half|calf)[\s-]?shell/g,'halfshell'],[/full[\s-]?cover/g,'fullcover'],
-  [/skin[\s-]?(?:tone|toned|coloured|colored|match(?:ed|ing)?|colour|color)/g,'skin'],[/polka[\s-]?dots?/g,'dots'],[/sky[\s-]?blue/g,'skyblue'],
-  [/navy[\s-]?blue/g,'navy'],[/royal[\s-]?blue/g,'royal'],[/hot[\s-]?pink/g,'hotpink'],[/racing[\s-]?stripes?/g,'stripes'],
-  [/no[\s-]?cover/g,'nocover'],[/wood[\s-]?grain/g,'woodgrain'],[/neon[\s-]?(green|pink|yellow|orange|blue)/g,'neon$1'],
-  [/(?:dark|charcoal)[\s-]?gr[ae]y/g,'charcoal'],[/wrap[\s-]?around/g,'wraparound'],[/open[\s-]?work/g,'openwork'],[/grey|gray/g,'grey']
+  [/low[\s-]?poly/g,'lowpoly'],[/see[\s-]?through/g,'seethrough'],[/cut[\s-]?outs?/g,'cutouts'],[/carbon[\s-]?fib(?:re|er)s?/g,'carbon'],
+  [/open[\s-]?frame/g,'openframe'],[/front[\s-]?shell/g,'frontshell'],[/(?:half|calf|back)[\s-]?shell/g,'halfshell'],[/full[\s-]?cover/g,'fullcover'],[/shin[\s-]?guard/g,'shinguard'],
+  [/(?:fair|light|pale)[\s-]?skin(?:[\s-]?(?:tone|toned))?/g,'fairskin'],[/(?:dark|deep|brown)[\s-]?skin(?:[\s-]?(?:tone|toned))?/g,'darkskin'],[/olive[\s-]?skin(?:[\s-]?(?:tone|toned))?/g,'oliveskin'],
+  [/skin[\s-]?(?:tone|toned|coloured|colored|match(?:ed|ing)?|colour|color)/g,'skin'],[/(?:match(?:ing)?|like) (?:the |my )?(?:other|sound|real) leg/g,'skin natural'],
+  [/polka[\s-]?dots?/g,'dots'],[/sky[\s-]?blue/g,'skyblue'],[/baby[\s-]?blue/g,'babyblue'],[/navy[\s-]?blue/g,'navy'],[/royal[\s-]?blue/g,'royal'],[/midnight[\s-]?blue/g,'midnight'],
+  [/hot[\s-]?pink/g,'hotpink'],[/racing[\s-]?stripes?/g,'racing stripes'],[/no[\s-]?cover/g,'nocover'],[/wood[\s-]?grain/g,'woodgrain'],[/cherry[\s-]?wood/g,'cherrywood'],
+  [/neon[\s-]?(green|pink|yellow|orange|blue)/g,'neon$1'],[/(?:dark|charcoal)[\s-]?gr[ae]y/g,'charcoal'],[/light[\s-]?gr[ae]y/g,'lightgrey'],[/off[\s-]?white/g,'offwhite'],
+  [/army[\s-]?green/g,'army'],[/forest[\s-]?green/g,'forest'],[/wrap[\s-]?around/g,'wraparound'],[/open[\s-]?work/g,'openwork'],[/sci[\s-]?fi/g,'scifi'],[/cyber[\s-]?punk/g,'cyberpunk'],
+  [/semi[\s-]?gloss/g,'semigloss'],[/grey|gray/g,'grey'],[/colou?rful/g,'rainbow'],[/start (?:over|again|fresh)|from scratch|brand new/g,'reset'],
+  [/(?:all|every)[\s-]?(?:round|around|over)/g,'allround']
 ];
+COLORS.lightgrey='#c9ced3';
+const THEME_ONLY = new Set(Object.keys(THEMES).filter(k=>!(k in PATTERNS)&&!(k in SHAPES)&&!(k in COLORS)));
 
-const DEFAULTS = { shape:'natural', coverage:'full', base:'#d9dde2', accent:'#1f6fd1', adapter:'#1f6fd1', finish:'satin', pattern:'solid', cutouts:false, density:2, text:'', seed:7 };
+const DEFAULTS = { shape:'natural', coverage:'full', base:'#d9dde2', accent:'#1f6fd1', adapter:'#1f6fd1', socket:'#24292f', finish:'satin', pattern:'solid', cutouts:false, density:2, text:'', seed:7 };
 const LABEL = {
   shape:{natural:'Natural calf',slim:'Slim',bulky:'Bulky',geometric:'Geometric (faceted)',sporty:'Sporty',tube:'Straight tube'},
   coverage:{full:'Full cover',half:'Half (calf shell)',front:'Front shell',frame:'Open frame',none:'No cover'},
@@ -81,88 +119,166 @@ function mix(a,b,t){ const A=hexN(a),B=hexN(b); const c=s=>Math.round(((A>>s)&25
 const lum = h => { const n=hexN(h); return (0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255; };
 const okHex = s => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s);
 const normHex = s => { s=s.replace('#',''); if(s.length===3) s=[...s].map(c=>c+c).join(''); return '#'+s.toLowerCase(); };
+// any CSS colour name (e.g. "tomato", "seagreen") via the browser
+const cssCtx = typeof document!=='undefined' ? document.createElement('canvas').getContext('2d') : null;
+const CSS_SKIP = new Set(['transparent','currentcolor','inherit','initial','unset','none','auto']);
+function cssColor(w){
+  if(!cssCtx || CSS_SKIP.has(w) || w.length<3 || /^\d/.test(w)) return null;
+  cssCtx.fillStyle='#010203'; cssCtx.fillStyle=w; const a=cssCtx.fillStyle;
+  cssCtx.fillStyle='#030201'; cssCtx.fillStyle=w; const b=cssCtx.fillStyle;
+  return a===b && a.startsWith('#') ? a : null;
+}
+
+/* ---------- typo tolerance ---------- */
+const VOCAB = [...new Set([...Object.keys(COLORS),...Object.keys(PATTERNS),...Object.keys(SHAPES),...Object.keys(FINISHES),...Object.keys(COVERS),...Object.keys(THEMES),...CUT,...ROLE_ACCENT,...ROLE_ADAPTER,...ROLE_SOCKET,...ROLE_BASE])];
+function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } const k=d[b.length];
+  // count one swapped pair of letters as a single typo
+  if(k===2 && a.length===b.length){ const x=[...a].map((c,i)=>c!==b[i]?i:-1).filter(i=>i>=0); if(x.length===2 && x[1]===x[0]+1 && a[x[0]]===b[x[1]] && a[x[1]]===b[x[0]]) return 1; } return k; }
+const known = t => t in COLORS||t in PATTERNS||t in SHAPES||t in FINISHES||t in COVERS||t in THEMES||CUT.has(t)||ROLE_ACCENT.has(t)||ROLE_ADAPTER.has(t)||ROLE_SOCKET.has(t)||ROLE_BASE.has(t);
+function normTok(t){
+  if(t[0]==='#'||known(t)||STOP.has(t)||NEG.has(t)||t.length<4) return t;
+  for(const s of [t.replace(/ies$/,'y'),t.replace(/es$/,''),t.replace(/s$/,''),t.replace(/ish$/,''),t.replace(/y$/,'')]) if(s!==t && known(s)) return s;
+  if(cssColor(t)) return t;
+  let best=null, bd=9; for(const v of VOCAB){ const k=lev(t,v); if(k<bd){ bd=k; best=v; } }
+  return (bd===1 && t.length>=4) || (bd===2 && t.length>=7) ? best : t;
+}
 
 /* ---------- prompt parser ---------- */
-export function parsePrompt(raw){
-  const d = { ...DEFAULTS, seed: Math.floor(Math.random()*9999) };
-  const got = {}; let text = raw;
-  // engraving text: quoted, or after initials/monogram/engraved/text/name
-  let m = text.match(/["“”]([^"“”]{1,16})["“”]/);
-  if(!m) m = text.match(/\b(?:initials?|monogram|engrav\w*|text|name|letters?|reading|saying)\s*(?:of|with|:|=)?\s*([A-Za-z0-9&.\-]{1,12})\b/i);
-  if(m && !STOP.has(m[1].toLowerCase())){ d.text = m[1].trim(); got.text = true; text = text.replace(m[0],' '); }
-  let s = ' '+text.toLowerCase()+' ';
-  for(const [re,rep] of PHRASES) s = s.replace(re,rep);
-  let toks = s.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|[a-z0-9]+(?:-[a-z0-9]+)*|,/g) || [];
-  toks = toks.flatMap(t => (t.includes('-') && !(t in COLORS)) ? t.split('-') : [t]);
-  const unknown = [];
-  const colorAt = i => { const t=toks[i]; if(!t) return null; if(t[0]==='#' && okHex(t)) return normHex(t); return COLORS[t] || null; };
-  const roles = []; // {i, hex, word}
-  toks.forEach((t,i)=>{
-    let c = colorAt(i); if(!c) return;
-    const prev = toks[i-1];
-    if(prev==='light'||prev==='pale'||prev==='pastel') c = mix(c,'#ffffff',.42);
-    if(prev==='dark'||prev==='deep') c = mix(c,'#000000',.42);
-    if(prev==='bright'||prev==='neon') c = mix(c,'#ffffff',.08);
-    roles.push({ i, hex:c, word:t });
-  });
-  // assign colour roles by the noun that follows (stop at another colour, "and", "with" or a comma)
-  const used = {};
-  for(const r of roles){
-    let role = null;
-    for(let j=r.i+1;j<=r.i+4 && j<toks.length;j++){
-      const t=toks[j]; if(colorAt(j)||t==='and'||t==='with'||t===',') break;
-      if(PATTERNS[t] && PATTERNS[t]!=='solid' || ROLE_ACCENT.has(t)){ role='accent'; break; }
-      if(ROLE_ADAPTER.has(t)){ role='adapter'; break; }
-      if(SHAPES[t] && toks[j+1] && PATTERNS[toks[j+1]]) continue;
-      if(ROLE_BASE.has(t) || SHAPES[t] || COVERS[t]){ role='base'; break; }
-    }
-    if(role && used[role]) role=null;
-    if(!role) role = !used.base ? 'base' : !used.accent ? 'accent' : null;
-    if(role){ d[role]=r.hex; used[role]=r.word; }
+// prev = the current design: short or edit-style prompts change only what they mention
+export function parsePrompt(raw, prev){
+  const lower = raw.toLowerCase();
+  let s0 = ' '+lower+' ';
+  for(const [re,rep] of PHRASES) s0 = s0.replace(re,rep);
+  const firstWords = s0.trim().split(/\s+/);
+  const reset = /\breset\b/.test(s0);
+  const picOnly = /^(?:(?:put|place|add|show)\s+)?(?:my|the|a|our)?\s*(?:picture|photo|image|logo|pic|drawing)\b/.test(s0.trim());
+  const edit = !!prev && !reset && (EDIT.has(firstWords[0]) || firstWords.length<=3 || picOnly);
+  const d = edit ? { ...prev } : { ...DEFAULTS, seed: Math.floor(Math.random()*9999) };
+  const got = { colors:{} }; const changes = [];
+  let text = raw;
+  // engraving text: quoted, or after initials / monogram / name / text / write
+  let m = text.match(/["“”‘’']([^"“”‘’']{1,16})["“”‘’']/);
+  if(!m) m = text.match(/\b(?:initials?|monogram|engrav\w*|text|name|letters?|reading|saying|says|write|writing|number)\s*(?:of|with|is|:|=)?\s*([A-Za-z0-9&.\-]{1,12})\b/i);
+  if(m && !STOP.has(m[1].toLowerCase()) && !NEG.has(m[1].toLowerCase())){ d.text = m[1].trim(); got.text = true; text = text.replace(m[0],' '); s0 = s0.replace(m[0].toLowerCase(),' '); }
+  let toks = s0.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|[a-z0-9]+(?:-[a-z0-9]+)*|,|\./g) || [];
+  toks = toks.flatMap(t => (t.includes('-') && !(t in COLORS)) ? t.split('-') : [t]).map(normTok);
+  const negAt = i => { for(let k=i-1;k>=Math.max(0,i-3);k--){ const t=toks[k]; if(NEG.has(t)) return true; if(t===','||t==='.'||t==='and'||t==='with'||t==='but') return false; } return false; };
+  // themes first
+  toks.forEach((t,i)=>{ if(THEMES[t] && !negAt(i) && (THEME_ONLY.has(t) || !got.theme)){ if(got.theme && !THEME_ONLY.has(t)) return; const th=THEMES[t]; for(const k in th) if(k in d && !(k==='pattern'&&th[k]==='geometric')) d[k]=th[k]; got.theme=t; } });
+  // colours with modifiers; adjacent words may form a CSS colour ("sea green")
+  const colorAt = i => { const t=toks[i]; if(!t) return null; if(t[0]==='#' && okHex(t)) return normHex(t); if(COLORS[t]) return COLORS[t]; if(STOP.has(t)||NEG.has(t)||known(t)) return null; return cssColor(t); };
+  const roles = [];
+  for(let i=0;i<toks.length;i++){
+    let c=null, w=toks[i], span=1;
+    const pair = toks[i+1] && /^[a-z]+$/.test(toks[i]) && /^[a-z]+$/.test(toks[i+1]) && !['light','dark','pale','deep','bright','neon'].includes(toks[i]) ? cssColor(toks[i]+toks[i+1]) : null;
+    if(pair && !COLORS[toks[i]]){ c=pair; w=toks[i]+' '+toks[i+1]; span=2; }
+    else c=colorAt(i);
+    if(!c) continue;
+    const pv=toks[i-1];
+    if(['light','pale','pastel','soft'].includes(pv)) c=mix(c,'#ffffff',.42), w=pv+' '+w;
+    if(['dark','deep'].includes(pv)) c=mix(c,'#000000',.42), w=pv+' '+w;
+    if(['bright','vivid','neon'].includes(pv)) c=mix(c,'#ffffff',.08);
+    roles.push({ i, end:i+span-1, hex:c, word:w }); i+=span-1;
   }
-  got.colors = used;
+  const roleOf = t => ROLE_ADAPTER.has(t)?'adapter':ROLE_SOCKET.has(t)?'socket':(PATTERNS[t]&&PATTERNS[t]!=='solid')||ROLE_ACCENT.has(t)?'accent':(ROLE_BASE.has(t)||SHAPES[t]||COVERS[t]||FINISHES[t]==='carbon')?'base':null;
+  const isColorIdx = j => roles.some(r=>j>=r.i&&j<=r.end);
+  for(const r of roles){
+    let role=null;
+    // forward: "<colour> [shape] <noun>"
+    for(let j=r.end+1;j<=r.end+4 && j<toks.length;j++){
+      const t=toks[j]; if(isColorIdx(j)||t==='and'||t==='with'||t===','||t==='.'||t==='on'||t==='in') break;
+      const ro=roleOf(t); if(ro){ role=ro; if(ro!=='base') break; }
+    }
+    // backward: "<noun> in|to|= <colour>", "<noun> <colour>", "make the <noun> <colour>"
+    if(!role){
+      for(let j=r.i-1, hop=0; j>=0 && hop<4; j--, hop++){
+        const t=toks[j]; if(isColorIdx(j)||t===','||t==='.') break;
+        if(['in','to','is','are','be','=','into','of','colour','color','coloured','colored','painted','paint'].includes(t)) continue;
+        if(t==='the'||t==='my'||t==='its') continue;
+        const ro=roleOf(t); if(ro){ role=ro; } break;
+      }
+    }
+    if(role && got.colors[role] && role!=='base' && role!=='accent') role=null;
+    if(role==='base' && got.colors.base) role = got.colors.accent ? null : 'accent';
+    if(role==='accent' && got.colors.accent) role = null;
+    if(!role) role = !got.colors.base ? 'base' : !got.colors.accent ? 'accent' : !got.colors.adapter ? 'adapter' : null;
+    if(role){ d[role]=r.hex; got.colors[role]=r.word; changes.push(`${role==='base'?'body':role==='accent'?'pattern':role} ${r.word}`); }
+  }
+  // edit mode: a lone colour on an existing pattern goes to the pattern when the prompt names it
+  // other attributes
+  let densWord=false;
   toks.forEach((t,i)=>{
-    const next = toks[i+1];
-    if(SHAPES[t] && !(next && PATTERNS[next] && PATTERNS[next]!=='solid')){ if(!got.shape){ d.shape=SHAPES[t]; got.shape=t; } }
-    if(PATTERNS[t] && !got.pattern){ d.pattern=PATTERNS[t]; got.pattern=t; if(t==='perforated'){ d.cutouts=true; got.cut=true; } }
-    if(FINISHES[t] && (!got.finish || next==='finish')){ d.finish=FINISHES[t]; got.finish=t; }
-    if(COVERS[t] && !got.coverage){ d.coverage=COVERS[t]; got.coverage=t; }
-    if(CUT.has(t)){ d.cutouts=true; got.cut=true; }
-    if(['dense','fine','tight','small','many'].includes(t)) d.density=3;
-    if(['large','big','bold','coarse','wide','sparse'].includes(t) && got.pattern!==undefined) d.density=1;
-    const known = colorAt(i)||SHAPES[t]||PATTERNS[t]||FINISHES[t]||COVERS[t]||CUT.has(t)||ROLE_ACCENT.has(t)||ROLE_ADAPTER.has(t)||ROLE_BASE.has(t)||STOP.has(t)||t===','||/^\d+$/.test(t)||t.length<3;
-    if(!known && !unknown.includes(t)) unknown.push(t);
+    const next=toks[i+1], neg=negAt(i);
+    if(SHAPES[t] && !neg && !(next && PATTERNS[next] && PATTERNS[next]!=='solid' && t!=='geometric' && !SHAPES[next]) && !got.shape){ d.shape=SHAPES[t]; got.shape=t; }
+    if(PATTERNS[t] && !THEME_ONLY.has(t)){
+      if(neg){ d.pattern='solid'; got.pattern='none'; }
+      else if(!got.pattern || got.pattern===got.theme){ d.pattern=PATTERNS[t]; got.pattern=t; if(t==='perforated'){ d.cutouts=true; got.cut=true; } }
+    }
+    if(FINISHES[t] && (!got.finish || next==='finish' || got.finish===got.theme) && !neg){ d.finish=FINISHES[t]; got.finish=t; }
+    if(FINISHES[t] && neg && d.finish===FINISHES[t]) d.finish='satin';
+    if(COVERS[t] && !got.coverage && !neg){ d.coverage=COVERS[t]; got.coverage=t; }
+    if(t==='cover' && neg){ d.coverage='none'; got.coverage='none'; }
+    if((t==='pattern'||t==='patterns'||t==='print') && neg){ d.pattern='solid'; got.pattern='none'; }
+    if(CUT.has(t)){ d.cutouts=!neg; got.cut=true; }
+    if(['text','initials','name','letters','engraving','monogram','writing'].includes(t) && neg){ d.text=''; got.text=true; }
+    if(['dense','fine','tight','small','tiny','many','finer','denser','smaller'].includes(t) && i+1<toks.length+1){ d.density = ['finer','denser','smaller'].includes(t)&&edit ? Math.min(3,d.density+1) : 3; densWord=true; }
+    if(['large','big','bold','coarse','sparse','bigger','larger','fewer','chunkier'].includes(t) && (got.pattern || edit || (next && PATTERNS[next] && PATTERNS[next]!=='solid')) && !SHAPES[next]){ d.density = ['bigger','larger','fewer','chunkier'].includes(t)&&edit ? Math.max(1,d.density-1) : 1; densWord=true; }
+    if(t==='medium') d.density=2;
+    if(['shinier','glossier'].includes(t)) d.finish = d.finish==='matte'?'satin':'gloss';
+    if(t==='matter' || (t==='shiny' && neg) || (t==='glossy' && neg)) d.finish = d.finish==='gloss'?'satin':'matte';
+    if(['random','shuffle','another','different','variation','remix'].includes(t)) d.seed=Math.floor(Math.random()*9999);
+    if(['darker','lighter','brighter'].includes(t)){ const tgt = toks.slice(i+1,i+4).map(roleOf).find(Boolean) || 'base'; d[tgt]=mix(d[tgt], t==='darker'?'#000000':'#ffffff', .3); changes.push(`${t} ${tgt==='accent'?'pattern':tgt==='base'?'body':tgt}`); }
   });
+  // picture placement
+  let picOn=null;
+  const pm = s0.match(/(?:picture|photo|image|logo|pic|drawing|sticker|graphic|it)\s+(?:on|onto|to|at|over)\s+(?:the\s+)?(socket|cup|cover|front|shin|calf|back|rear|allround|both|everywhere|shell|leg)/);
+  if(pm) picOn = {socket:'socket',cup:'socket',cover:'cover',front:'cover',shin:'cover',shell:'cover',leg:'cover',calf:'coverback',back:'coverback',rear:'coverback',allround:'wrap',everywhere:'wrap',both:'both'}[pm[1]];
+  if(!picOn && /(?:picture|photo|image|logo|pic)/.test(s0)){ if(/\bsocket\b/.test(s0) && /\b(cover|leg|shell)\b/.test(s0)) picOn='both'; else if(/\bsocket\b/.test(s0)) picOn='socket'; else if(/allround|everywhere|repeat|tiled|pattern of/.test(s0)) picOn='wrap'; }
   // sensible implications
   if(d.coverage==='frame') d.cutouts=false;
-  if(got.colors && !used.base){
-    if(d.finish==='wood') d.base = COLORS[got.finish] || COLORS.wood;
+  const used=got.colors;
+  if(!used.base && (got.finish || got.theme)){
+    if(d.finish==='wood' && got.finish) d.base = COLORS[got.finish] || COLORS.wood;
     else if(d.finish==='carbon') d.base='#1d2024';
-    else if(got.finish==='chrome') d.base=COLORS.silver;
+    else if(['chrome','metal','brushed','mirror'].includes(got.finish)) d.base=COLORS.silver;
   }
-  if(used.base==='skin' && !got.finish) d.finish='matte';
-  if(used.base==='skin' && !got.shape) d.shape='natural';
-  if(used.accent && !used.base && d.cutouts && ['lattice','hex','voronoi','waves'].includes(d.pattern)) d.base=d.accent;
-  if(d.pattern==='camo' && used.accent && !used.base) d.base=mix(d.accent,'#2b2a1e',.6);
-  if(!used.accent && d.pattern!=='solid') d.accent = lum(d.base)>.55 ? mix(d.base,'#000000',.55) : mix(d.base,'#ffffff',.55);
-  return { design:d, got, unknown };
+  if(/skin/.test(used.base||'') && !got.finish) d.finish='matte';
+  if(/skin/.test(used.base||'') && !got.shape) d.shape='natural';
+  if(/skin/.test(used.base||'') && !got.pattern && !edit) d.pattern='solid';
+  if(used.accent && !used.base && !edit && d.cutouts && ['lattice','hex','voronoi','waves'].includes(d.pattern)) d.base=d.accent;
+  if(d.pattern==='camo' && used.accent && !used.base && !got.theme) d.base=mix(d.accent,'#2b2a1e',.6);
+  if(used.base && !used.accent && d.pattern!=='solid' && (!edit || lum(d.base)===lum(d.accent) || Math.abs(lum(d.base)-lum(d.accent))<.12) && !got.theme) d.accent = lum(d.base)>.55 ? mix(d.base,'#000000',.55) : mix(d.base,'#ffffff',.55);
+  if(!edit && !used.accent && !got.theme && d.pattern!=='solid' && !used.base) d.accent = lum(d.base)>.55 ? mix(d.base,'#000000',.55) : mix(d.base,'#ffffff',.55);
+  // unknown words, with suggestions
+  const unknown=[];
+  toks.forEach((t,i)=>{
+    const ok = isColorIdx(i)||known(t)||STOP.has(t)||NEG.has(t)||EDIT.has(t)||t===','||t==='.'||/^\d+$/.test(t)||t.length<3||['dense','fine','tight','tiny','many','finer','denser','smaller','large','coarse','sparse','fewer','chunkier','medium','shinier','glossier','matter','darker','lighter','brighter','remix','allround','reset','pastel','vivid','soft'].includes(t);
+    if(!ok && !unknown.includes(t)) unknown.push(t);
+  });
+  return { design:d, got, unknown, edit, picOn, changes };
 }
 
 /* ---------- design text ---------- */
-const cName = h => NAME_OF[h] || h;
-function understood(d, got, unknown){
+const cName = h => NAME_OF[h] || `<i class="sw" style="background:${h}"></i>${h}`;
+function understood(d, got, unknown, r){
   const bits = [LABEL.shape[d.shape], LABEL.coverage[d.coverage]];
   if(d.coverage!=='none'){
     bits.push(`${cName(d.base)} body`);
     if(d.pattern!=='solid') bits.push(`${cName(d.accent)} ${LABEL.pattern[d.pattern].toLowerCase()}${d.cutouts?' (cut-outs)':''}`);
+    else if(d.cutouts) bits.push('cut-outs');
     bits.push(`${LABEL.finish[d.finish].toLowerCase()} finish`);
-    if(d.text) bits.push(`text “${d.text}”`);
+    if(d.text) bits.push(`text “${esc(d.text)}”`);
   }
   if(got && got.colors && got.colors.adapter) bits.push(`${cName(d.adapter)} adapters`);
-  let h = `<b>What I understood:</b> ${bits.join(' · ')}`;
+  if(got && got.colors && got.colors.socket) bits.push(`${cName(d.socket)} socket`);
+  let h = `<b>${r&&r.edit?'Changed:':'What I understood:'}</b> ${r&&r.edit&&r.changes&&r.changes.length?esc(r.changes.join(', '))+' → ':''}${bits.join(' · ')}`;
+  if(got && got.theme) h += `<span class="miss">Theme: ${esc(got.theme)}</span>`;
+  if(r && r.picOn) h += `<span class="miss">Picture: ${esc(PICLBL[r.picOn])}${pic.img?'':' (upload one under Manual controls)'}</span>`;
   if(unknown && unknown.length) h += `<span class="miss">Not used: ${unknown.slice(0,6).map(esc).join(', ')}</span>`;
   return h;
 }
+const PICLBL={cover:'cover, front',coverback:'cover, calf side',wrap:'cover, all round',socket:'socket',both:'cover + socket'};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function estimate(d){
@@ -359,7 +475,7 @@ function material(d, tex){
 }
 
 /* ---------- scene ---------- */
-let renderer, scene, camera, controls, cover, adapterMats=[], inited=false, sockMat=null;
+let renderer, scene, camera, controls, cover, adapterMats=[], inited=false, sockMat=null, sockBot=null;
 const stage=$('dzStage'), canvas=$('dzCanvas');
 function init(){
   inited=true;
@@ -382,7 +498,7 @@ function init(){
   const sock=new THREE.MeshPhysicalMaterial({color:0x24292f, roughness:.4, clearcoat:1, side:THREE.DoubleSide});
   sockMat=new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:.4, clearcoat:1, side:THREE.DoubleSide});
   mk(new THREE.CylinderGeometry(72,46,190,48,1,true,Math.PI),sockMat,507);     // socket wall (u=.5 = front)
-  mk(new THREE.SphereGeometry(46,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),sock,412); // socket bottom
+  sockBot=sock; mk(new THREE.SphereGeometry(46,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),sock,412); // socket bottom
   const foot=new THREE.Mesh(new RoundedBoxGeometry(92,52,250,4,18),new THREE.MeshStandardMaterial({color:0x5d656d, roughness:.75})); foot.position.set(0,28,55); scene.add(foot);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(220,48),new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.25})); shadow.rotation.x=-Math.PI/2; shadow.position.y=1; scene.add(shadow);
   resize(); build();
@@ -391,7 +507,7 @@ function resize(){ if(!renderer) return; const w=stage.clientWidth, h=stage.clie
 function render(){ if(renderer) renderer.render(scene,camera); }
 
 /* ---------- state + UI ---------- */
-let design={...DEFAULTS};
+let design={...DEFAULTS}, started=false;
 let pending=false;
 function build(){
   if(!inited) return;
@@ -402,8 +518,8 @@ function build(){
     cover=new THREE.Mesh(geo,mat); scene.add(cover);
   }
   adapterMats.forEach(m=>m.color.set(design.adapter));
-  sockMat.map?.dispose(); sockMat.map=null;
-  { const c=document.createElement('canvas'); c.width=1024; c.height=512; const g=c.getContext('2d'); g.fillStyle='#24292f'; g.fillRect(0,0,1024,512);
+  sockBot.color.set(design.socket); sockMat.map?.dispose(); sockMat.map=null;
+  { const c=document.createElement('canvas'); c.width=1024; c.height=512; const g=c.getContext('2d'); g.fillStyle=design.socket; g.fillRect(0,0,1024,512);
     if(picOnSocket()) drawPic(g, null, 512, 1024, 512, 2*Math.PI*60, 190, null);
     const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; sockMat.map=t; sockMat.needsUpdate=true; }
   render();
@@ -414,7 +530,7 @@ const CTL=[
   ['shape','Shape','sel',LABEL.shape],['coverage','Coverage','sel',LABEL.coverage],
   ['pattern','Pattern','sel',LABEL.pattern],['finish','Finish','sel',LABEL.finish],
   ['base','Body colour','col'],['accent','Pattern colour','col'],
-  ['adapter','Adapter colour','col'],['text','Text / initials','txt'],
+  ['adapter','Adapter colour','col'],['socket','Socket colour','col'],['text','Text / initials','txt'],
   ['density','Pattern size (big → fine)','rng'],['cutouts','Cut-outs (see-through)','chk']
 ];
 function buildControls(){
@@ -437,7 +553,7 @@ function syncControls(){ CTL.forEach(([k,,t])=>{ const el=$('dz_'+k); if(t==='ch
 function sanitize(o){
   const d={...DEFAULTS};
   for(const k of ['shape','coverage','pattern','finish']) if(o[k] in LABEL[k]) d[k]=o[k];
-  for(const k of ['base','accent','adapter']) if(typeof o[k]==='string' && okHex(o[k])) d[k]=normHex(o[k]);
+  for(const k of ['base','accent','adapter','socket']) if(typeof o[k]==='string' && okHex(o[k])) d[k]=normHex(o[k]);
   if(typeof o.text==='string') d.text=o.text.slice(0,12);
   d.cutouts=!!o.cutouts; d.density=Math.min(3,Math.max(1,Math.round(+o.density||2))); d.seed=Math.round(+o.seed||7);
   return d;
@@ -448,25 +564,30 @@ function generate(){
     try{ design=sanitize(JSON.parse(raw)); $('dzUnd').innerHTML='<b>Loaded design JSON:</b> '+understood(design).replace(/^<b>What I understood:<\/b> /,''); }
     catch{ $('dzUnd').innerHTML='<b>That JSON could not be read.</b> Check the brackets and quotes.'; return; }
   } else {
-    const r=parsePrompt(raw); design=r.design; $('dzUnd').innerHTML=understood(design,r.got,r.unknown);
+    const r=parsePrompt(raw, started?design:null); started=true; design=r.design;
+    if(r.picOn){ $('dzImgOn').value=r.picOn; pic.on=r.picOn; }
+    $('dzUnd').innerHTML=understood(design,r.got,r.unknown,r);
   }
   syncControls(); schedule();
 }
 
 const EXAMPLES=[
   'slim matte black calf with orange geometric lattice and a gloss finish',
-  'natural skin-tone calf, matte, matching the other leg',
-  'sporty white front shell with red racing stripes and red adapters',
+  'natural skin-tone cover, matching the other leg',
+  'ocean theme with my logo on the socket',
+  'sporty white front shell, red racing stripes, gold adapters',
   'carbon fibre half shell with initials "NK"',
-  'bulky navy cover with light blue hex cut-outs',
-  'open frame in brushed silver with gold adapters',
-  'teal voronoi see-through calf, glossy'
+  'futuristic open frame, cyan details',
+  'navy cover with light blue honeycomb cut-outs, black socket',
+  'make the pattern finer and the adapters silver'
 ];
 function setupUI(){
   buildControls();
   $('dzChips').innerHTML=EXAMPLES.map(e=>`<button type="button">${esc(e)}</button>`).join('');
   $('dzChips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ $('dzPrompt').value=EXAMPLES[i]; generate(); });
   $('dzGo').onclick=generate;
+  $('dzNew').onclick=()=>{ started=false; design={...DEFAULTS}; $('dzPrompt').value=''; $('dzPrompt').focus(); syncControls(); schedule(); $('dzUnd').innerHTML='<b>Started over.</b> Describe a new cover.'; };
+  document.querySelectorAll('.dzTabs [data-dzt]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.dzTabs [data-dzt]').forEach(x=>{ const on=x===b; x.setAttribute('aria-selected',on); $(x.dataset.dzt).hidden=!on; }); });
   $('dzPrompt').addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); generate(); } });
   $('dzPng').onclick=()=>{
     if(!renderer) return; render();
