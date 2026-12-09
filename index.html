@@ -128,7 +128,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 .hm.h0{color:var(--mut)}.hm.h1{color:#c08a00}.hm.h2{color:var(--blue)}.hm.h3{color:#a855f7}.hm.h4{color:var(--ok)}
 .bars2{display:grid;gap:5px}.br{display:grid;grid-template-columns:22px 1fr 110px;gap:8px;align-items:center;font-size:13px}
 .bt{position:relative;height:12px;background:var(--pan);border-radius:3px}.bt i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px}.bt em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mut)}
-.subnav{margin:0;position:sticky;top:var(--tbh,52px);z-index:4;background:var(--bg);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}section.band{scroll-margin-top:96px}
+.subnav{margin:0;position:sticky;top:var(--tbh,52px);z-index:4;background:var(--bg);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}section.band{scroll-margin-top:var(--stk,96px)}.tabbar .in{overflow-x:auto;scrollbar-width:none}.tabbar .in::-webkit-scrollbar{display:none}.tabbar button{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -787,10 +787,10 @@ update(); renderSample();
 </script>
 <script>
 (()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('.subnav'),P=['walk','gaitcmp','criteria','prototype','compare','custom'];
-function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';}
+function show(t){S.forEach(x=>x.hidden=P.includes(t)?x.id!==t:P.includes(x.id));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t!=='main';if(window.setH)setH();}
 const cur=()=>P.includes(location.hash.slice(1))?location.hash.slice(1):'main';
 B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='main'?location.pathname:'#'+b.dataset.tab);show(b.dataset.tab);const hh=document.querySelector('header.top').offsetHeight;if(scrollY>hh)window.scrollTo(0,hh);});
-const setH=()=>document.documentElement.style.setProperty('--tbh',document.querySelector('.tabbar').offsetHeight+'px');setH();addEventListener('resize',setH);addEventListener('hashchange',()=>show(cur()));show(cur());})();
+window.setH=()=>{const r=document.documentElement.style,h=document.querySelector('.tabbar').offsetHeight,n=nav.hidden?0:nav.offsetHeight;r.setProperty('--tbh',h+'px');r.setProperty('--stk',(h+n+8)+'px')};setH();addEventListener('resize',setH);addEventListener('hashchange',()=>show(cur()));show(cur());})();
 </script>
 <script type="module" src="custom/designer.js"></script>
 </body>
