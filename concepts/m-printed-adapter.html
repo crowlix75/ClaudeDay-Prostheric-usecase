@@ -28,22 +28,24 @@
 <div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>Fixed</td></tr><tr><th>Material</th><td>Ti-6Al-4V (SLM) or CF-PA</td></tr><tr><th>Record</th><td>The geometry file</td></tr></table></div>
 </div></section>
 <section class="band" id="gait"><div class="in">
-<h2>Gait check: aligned vs. misaligned, printed copy 2° too flexed</h2>
-<p>The clip runs in three steps: <b>1</b> the misaligned walk with its socket/coupling setting on top, <b>2</b> the correction on the socket (yellow arrows to the green target), <b>3</b> the aligned walk. Deviations are drawn exaggerated so they are easy to see; all numbers are the real values. The coloured dots are the same markers as in the photo/video tool on the main page. The dashed line is the load line: green when it passes in front of the knee (extension moment), red when it passes behind (flexion moment).</p>
-<div class="gwrap"><canvas id="gaitcv" aria-label="Walking simulation, aligned and misaligned"></canvas></div>
-<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button data-seq="0">1 · Misaligned</button><button data-seq="1">2 · Correction</button><button data-seq="2">3 · Aligned</button>
-<input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="Position in gait cycle"><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
-<div class="gcols">
-<div><h3>Prosthetic-side knee angle over one gait cycle</h3><svg id="gchart" class="gchart"></svg></div>
-<div><h3>Measured vs. target</h3><div class="scroll"><table class="gt"><thead><tr><th>Measure</th><th>Aligned</th><th>Misaligned</th><th>Target</th></tr></thead><tbody id="gtab"></tbody></table></div></div>
+<h2>Gait check: printed copy 2° too flexed</h2>
+<p class="note">Simulated walk of the same leg. Deviations are drawn exaggerated; numbers are real values. Dashed line = load line: green in front of the knee, red behind it.</p>
+<h3>1 · Walk</h3>
+<div class="ft">
+<figure class="fbad"><figcaption>✗ False: misaligned</figcaption><canvas id="gvF" aria-label="Misaligned walk"></canvas><ul class="sig"><li>Compared with the record of the adjustable unit, the printed leg walks with more knee flexion in early stance</li><li>Load line about 18 mm further posterior</li><li>Side photo of the printed part shows 2° more socket flexion than planned</li></ul></figure>
+<div class="farrow" aria-hidden="true">→</div>
+<figure class="fgood"><figcaption>✓ True: aligned</figcaption><canvas id="gvT" aria-label="Aligned walk"></canvas></figure>
 </div>
-<h3>Pictures at key moments</h3>
-<div id="gpics" class="gpics"></div>
-<div class="gcols" style="margin-top:18px">
-<div class="card bad"><h3>What the analysis shows</h3><ul><li>Compared with the record of the adjustable unit, the printed leg walks with more knee flexion in early stance</li><li>Load line about 18 mm further posterior</li><li>Side photo of the printed part shows 2° more socket flexion than planned</li></ul></div>
-<div class="card good"><h3>Feedback for fine-tuning with this concept</h3><ol><li>Compare the STL angles with the recorded alignment: 2° extra flexion came from the export.</li><li>Correct the geometry by −2° flexion and reprint (trial print in CF-PA first).</li><li>Side photo of the new part must match the record within ±1°.</li></ol></div>
+<div class="btns gctl"><button id="gplay" class="pri">Pause</button><button id="gslow">Slow motion</button><button id="gov">Hide analysis</button><button id="grec">Record clip (.webm)</button><a id="gdl" hidden>Download clip</a></div>
+<h3>2 · Alignment</h3>
+<div class="ft">
+<figure class="fbad"><figcaption>✗ False setting</figcaption><canvas id="gaF" aria-label="Misaligned socket setting"></canvas></figure>
+<div class="farrow chg"><b>Change</b><ul id="gchg"></ul><span class="note">reprint corrected part</span></div>
+<figure class="fgood"><figcaption>✓ True setting</figcaption><canvas id="gaT" aria-label="Aligned socket setting"></canvas></figure>
 </div>
-<p class="note">Loop for every concept: film side and front, mark the six points, compare with the targets, apply the concept-specific correction, film again. The simulation illustrates typical clinical signs of each error; it is not patient data, and numbers are examples to be confirmed by a prosthetist.</p>
+<p class="note">Side, front and top views of socket, coupling and foot.</p>
+<h3>3 · How to do it</h3>
+<ol><li>Compare the STL angles with the recorded alignment: 2° extra flexion came from the export.</li><li>Correct the geometry by −2° flexion and reprint (trial print in CF-PA first).</li><li>Side photo of the new part must match the record within ±1°.</li></ol>
 </div></section>
 <section class="band alt"><div class="in cols3">
 <div><h3>Strengths</h3><ul><li>Lightest, slimmest, nothing to loosen</li><li>Exact copy can be re-printed</li></ul></div>

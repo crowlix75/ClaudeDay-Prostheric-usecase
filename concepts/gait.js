@@ -204,107 +204,49 @@ function mini(c, x, y, w, h, plane, st, tg, mode) {
   c.fillStyle = '#e8edf2'; c.font = '700 12px Archivo,sans-serif'; c.fillText(plane === 's' ? 'Side' : plane === 'c' ? 'Front' : 'Top (foot)', x + 6, y + 15);
   c.restore();
 }
-const PH = [['1 · Misaligned walk', '#ff5a4f'], ['2 · Correction on the socket', '#ffd23f'], ['3 · Aligned walk', '#3ccf7f']];
-function panel(c, x, y, w, h, u, ph) {
-  c.fillStyle = '#14181d'; c.fillRect(x, y, w, h);
-  const st = setting(u), tg = setting(1), vy = y + 32, vh = h - 36, vw = Math.max(60, Math.min(vh * 0.8, (w - 330) / 3 - 6));
-  c.fillStyle = PH[ph][1]; c.font = '800 16px Archivo,sans-serif'; c.fillText(PH[ph][0], x + 8, y + 22);
-  ['s', 'c', 't'].forEach((pl, i) => mini(c, x + 8 + i * (vw + 6), vy, vw, vh, pl, st, tg, ph === 2 ? 2 : ph));
-  const tx = x + 8 + 3 * (vw + 6) + 10, rows = ROWS.filter(([k]) => CORR[k] || k === 'fx');
-  c.font = '13px Archivo,sans-serif';
-  const nw = Math.max(...rows.map(r => c.measureText(r[1]).width), 60), c2 = tx + nw + 14, c3 = c2 + 62;
-  let ty = vy + 12;
-  c.font = '700 13px Archivo,sans-serif'; c.fillStyle = '#e8edf2'; c.fillText('Setting', tx, ty); c.fillText('Now', c2, ty); c.fillText('Change', c3, ty);
-  c.font = '13px Archivo,sans-serif';
-  rows.forEach(([k, n, un]) => {
-    ty += 20; const ch = CORR[k] || 0, left = ch * (1 - u);
-    c.fillStyle = ch ? '#e8edf2' : '#8a96a3'; c.fillText(n, tx, ty);
-    c.fillText(`${Math.round(st[k] * 10) / 10}${un}`, c2, ty);
-    c.fillStyle = !ch ? '#8a96a3' : Math.abs(left) < 0.05 ? '#3ccf7f' : '#ffd23f';
-    c.fillText(!ch ? '–' : Math.abs(left) < 0.05 ? '✓ done' : `${sg(left)}${un}`, c3, ty);
-  });
-  if (CORR.lock) { ty += 20; c.fillStyle = u < 1 ? '#c77dff' : '#3ccf7f'; c.fillText(u < 1 ? 'Lock: jamming (soft, drifts)' : 'Lock: rigid (B or K)', tx, ty); }
-  ty += 26; c.font = '600 13px Archivo,sans-serif'; c.fillStyle = PH[ph][1];
-  c.fillText(ph === 0 ? `Error: ${G.short}` : ph === 1 ? `Adjusting: ${G.tool}` : `Corrected with: ${G.tool}`, tx, ty);
-  c.fillStyle = 'rgba(255,255,255,.5)'; c.font = '11px Archivo,sans-serif';
-  c.fillText('Green dashed = target · yellow arrow = needed change', tx, y + h - 22); c.fillText('Deviations drawn ×2–4; numbers are real values', tx, y + h - 8);
-}
-/* ---- sequence: misaligned walk -> correction -> aligned walk ---- */
-const CYC = 3, GR = 0.45, P1 = CYC / GR, P2 = 5, P3 = CYC / GR, TOT = P1 + P2 + P3;
-const smooth = q => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
-function at(S) {
-  if (S < P1) return {ph: 0, t: S * GR, e: BAD, u: 0};
-  if (S < P1 + P2) { const u = smooth((S - P1 - 0.7) / 3.4); return {ph: 1, t: 0.3, e: lerpE(BAD, GOOD, u), u}; }
-  return {ph: 2, t: (S - P1 - P2) * GR, e: GOOD, u: 1};
-}
-function frame(c, W, H, S, ov) {
-  const a = at(S), ph = H * 0.4, sw = W * 0.6;
-  panel(c, 0, 0, W, ph - 3, a.u, a.ph);
-  const lab = a.ph === 0 ? 'Misaligned (false)' : a.ph === 1 ? 'Standing: correcting…' : 'Aligned (true)';
-  side(c, 0, ph, sw - 2, H - ph, a.t, a.e, ov, lab, a.ph === 0);
-  front(c, sw + 2, ph, W - sw - 2, H - ph, a.t, a.e, ov, a.ph === 0, 'Front view');
-  c.fillStyle = '#56606b'; c.fillRect(0, H - 4, W, 4); c.fillStyle = PH[a.ph][1]; c.fillRect(0, H - 4, W * S / TOT, 4);
-  c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '11px Archivo,sans-serif'; c.textAlign = 'right'; c.fillText('Illustrative simulation, not patient data', W - 8, H - 10); c.textAlign = 'left';
-  return a;
-}
-
-/* ---- player ---- */
-const AR = 0.85;
-const cv = document.getElementById('gaitcv'), ctx = cv.getContext('2d');
-let S = 0, t = 0, playing = true, ov = true, sp = 1, last = 0;
-function size() { const w = cv.clientWidth, dpr = Math.min(devicePixelRatio, 2); cv.width = w * dpr; cv.height = w * AR * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-function draw() { const a = frame(ctx, cv.clientWidth, cv.clientWidth * AR, S, ov); t = a.t; document.getElementById('gscrub').value = S / TOT * 1000; chartMark(); }
-const ro = new ResizeObserver(() => { size(); draw(); }); ro.observe(cv);
-function loop(ts) { if (playing && last) { S += (ts - last) / 1000 * sp; if (S >= TOT) S -= TOT; draw(); } last = ts; requestAnimationFrame(loop); }
-requestAnimationFrame(loop);
+/* ---- simple layout: false walk -> true walk, false setting -> true setting ---- */
 const $ = id => document.getElementById(id);
-const pause = () => { playing = false; $('gplay').textContent = 'Play'; };
+const GR = 0.45; let t = 0, playing = true, ov = true, sp = 1, last = 0;
+function walk(c, W, H, e, bad) {
+  const sh = H * 0.64;
+  side(c, 0, 0, W, sh - 2, t, e, ov, bad ? 'Side view' : 'Side view', bad);
+  front(c, 0, sh + 2, W, H - sh - 2, t, e, ov, bad, 'Front view');
+}
+function fit(cv, ar) { const w = cv.clientWidth, dpr = Math.min(devicePixelRatio, 2); if (cv.width !== Math.round(w * dpr)) { cv.width = w * dpr; cv.height = w * ar * dpr; } const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [x, w, w * ar]; }
+const WAR = 1.15, SAR = 0.62;
+function drawWalks() {
+  [['gvF', BAD, true], ['gvT', GOOD, false]].forEach(([id, e, bad]) => { const [x, w, h] = fit($(id), WAR); walk(x, w, h, e, bad); });
+}
+function drawSettings() {
+  [['gaF', 0, 3], ['gaT', 1, 2]].forEach(([id, u, mode]) => {
+    const [x, w, h] = fit($(id), SAR); x.fillStyle = '#14181d'; x.fillRect(0, 0, w, h);
+    const vw = (w - 12) / 3; ['s', 'c', 't'].forEach((pl, i) => mini(x, i * (vw + 6), 0, vw, h, pl, setting(u), setting(1), mode));
+  });
+}
+const ro = new ResizeObserver(() => { drawWalks(); drawSettings(); });
+['gvF', 'gvT', 'gaF', 'gaT'].forEach(id => ro.observe($(id)));
+function loop(ts) { if (playing && last) { t += (ts - last) / 1000 * GR * sp; if (t > 6) t -= 6; drawWalks(); } last = ts; requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
 $('gplay').onclick = () => { playing = !playing; $('gplay').textContent = playing ? 'Pause' : 'Play'; };
-$('gov').onclick = () => { ov = !ov; $('gov').textContent = ov ? 'Hide analysis' : 'Show analysis'; draw(); };
+$('gov').onclick = () => { ov = !ov; $('gov').textContent = ov ? 'Hide analysis' : 'Show analysis'; drawWalks(); };
 $('gslow').onclick = () => { sp = sp > 0.6 ? 0.4 : 1; $('gslow').textContent = sp < 0.6 ? 'Normal speed' : 'Slow motion'; };
-$('gscrub').oninput = e => { pause(); S = e.target.value / 1000 * TOT; draw(); };
-document.querySelectorAll('[data-seq]').forEach(b => b.onclick = () => { S = [0, P1, P1 + P2][+b.dataset.seq]; playing = true; $('gplay').textContent = 'Pause'; draw(); });
-$('grec').onclick = async () => {
-  if (!cv.captureStream || !window.MediaRecorder) { $('grec').textContent = 'Not supported'; return; }
-  const st = cv.captureStream(30), mr = new MediaRecorder(st, {mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm'}), chunks = [];
+// change list
+const items = ROWS.filter(([k]) => CORR[k]).map(([k, n, un]) => `<li><b>${n}</b> ${sg(CORR[k])}${un}</li>`);
+if (CORR.lock) items.push('<li><b>Lock</b> jamming → rigid (B or K)</li>');
+$('gchg').innerHTML = items.join('');
+// record both walks side by side
+$('grec').onclick = () => {
+  const oc = document.createElement('canvas'); oc.width = 1000; oc.height = 600; const x = oc.getContext('2d');
+  if (!oc.captureStream || !window.MediaRecorder) { $('grec').textContent = 'Not supported'; return; }
+  const mr = new MediaRecorder(oc.captureStream(30), {mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm'}), chunks = [];
   mr.ondataavailable = ev => chunks.push(ev.data);
-  mr.onstop = () => { const a = $('gdl'); a.href = URL.createObjectURL(new Blob(chunks, {type: 'video/webm'})); a.download = `gait-${G.id}-misaligned-correction-aligned.webm`; a.hidden = false; $('grec').textContent = 'Record clip again'; };
-  $('grec').textContent = `Recording ${Math.round(TOT)} s…`; S = 0; sp = 1; playing = true; $('gplay').textContent = 'Pause'; mr.start(); setTimeout(() => mr.stop(), TOT * 1000);
+  mr.onstop = () => { clearInterval(iv); const a = $('gdl'); a.href = URL.createObjectURL(new Blob(chunks, {type: 'video/webm'})); a.download = `gait-${G.id}-false-vs-true.webm`; a.hidden = false; $('grec').textContent = 'Record clip again'; };
+  const iv = setInterval(() => {
+    x.fillStyle = '#0f1317'; x.fillRect(0, 0, 1000, 600);
+    x.save(); x.translate(0, 40); walk(x, 470, 540, BAD, true); x.restore(); x.save(); x.translate(530, 40); walk(x, 470, 540, GOOD, false); x.restore();
+    x.font = '800 22px Archivo,sans-serif'; x.fillStyle = '#ff5a4f'; x.fillText('✗ False: ' + G.short, 8, 28); x.fillStyle = '#3ccf7f'; x.fillText('✓ True: aligned', 538, 28);
+    x.fillStyle = '#e8edf2'; x.fillText('→', 488, 320);
+  }, 33);
+  $('grec').textContent = 'Recording 2 steps…'; t = 0; playing = true; sp = 1; mr.start(); setTimeout(() => mr.stop(), 2 / GR * 1000);
 };
-
-/* ---- knee chart ---- */
-const ch = $('gchart');
-function chart() {
-  const W = ch.clientWidth, H = ch.clientHeight, m = {l: 40, r: 12, t: 12, b: 26};
-  const X = p => m.l + p * (W - m.l - m.r), Yv = v => H - m.b - (v + 10) / 80 * (H - m.t - m.b);
-  const path = e => Array.from({length: 101}, (_, i) => `${i ? 'L' : 'M'}${X(i / 100).toFixed(1)},${Yv(legAngles(i / 100, true, e, 0).k).toFixed(1)}`).join('');
-  const band = Array.from({length: 61}, (_, i) => `${i ? 'L' : 'M'}${X(i / 100)},${Yv(legAngles(i / 100, true, GOOD, 0).k + 5)}`).join('') + Array.from({length: 61}, (_, i) => `L${X((60 - i) / 100)},${Yv(legAngles((60 - i) / 100, true, GOOD, 0).k - 5)}`).join('') + 'Z';
-  ch.innerHTML = `<path d="${band}" fill="#3ccf7f" opacity=".18"/>
-${[0, 20, 40, 60].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Yv(v) + 4}" text-anchor="end">${v}°</text>`).join('')}
-<line x1="${X(0.6)}" x2="${X(0.6)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${X(0.3)}" y="${H - 8}" text-anchor="middle">Stance</text><text x="${X(0.8)}" y="${H - 8}" text-anchor="middle">Swing</text>
-<path d="${path(GOOD)}" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="${path(BAD)}" fill="none" stroke="var(--red)" stroke-width="2.5"/>
-<line id="gmark" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--blue)" stroke-width="2"/>
-<text x="${W - m.r}" y="${m.t + 12}" text-anchor="end" fill="var(--red)">misaligned</text><text x="${W - m.r}" y="${m.t + 28}" text-anchor="end" fill="var(--mut)">aligned ± 5° band</text>`;
-  ch.dataset.l = m.l; ch.dataset.w = W - m.l - m.r;
-}
-function chartMark() { const mk = document.getElementById('gmark'); if (mk) { const x = +ch.dataset.l + fr(t) * +ch.dataset.w; mk.setAttribute('x1', x); mk.setAttribute('x2', x); } }
-const ro2 = new ResizeObserver(chart); ro2.observe(ch);
-
-/* ---- metrics table ---- */
-const mg = metrics(GOOD), mb = metrics(BAD);
-const ok = (v, lo, hi) => v >= lo - 1e-9 && v <= hi + 1e-9;
-$('gtab').innerHTML = TARGET.map(([k, n, u, lo, hi]) => `<tr><td>${n}</td><td class="num ${ok(mg[k], lo, hi) ? 'ok' : 'no'}">${mg[k].toFixed(0)}${u}</td><td class="num ${ok(mb[k], lo, hi) ? 'ok' : 'no'}">${mb[k].toFixed(0)}${u}</td><td class="num">${lo} to ${hi}${u}</td></tr>`).join('');
-
-/* ---- key frame pictures ---- */
-const KF = [[0.02, 'Heel strike'], [0.3, 'Midstance'], [0.5, 'Heel-off / push-off']];
-$('gpics').innerHTML = ['BAD', 'GOOD'].map(r => `<figure><canvas data-sock="${r}"></canvas><figcaption>Socket ${r === 'BAD' ? 'before (misaligned)' : 'after correction'}<a href="#" data-save>Save picture</a></figcaption></figure>`).join('') + KF.map(([p, n]) => ['BAD', 'GOOD'].map(r => `<figure><canvas data-r="${r}" data-p="${p}"></canvas><figcaption>${r === 'GOOD' ? 'Aligned' : 'Misaligned'} · ${n}<a href="#" data-save>Save picture</a></figcaption></figure>`).join('')).join('');
-function pics() {
-  document.querySelectorAll('#gpics canvas[data-sock]').forEach(c => { const w = c.clientWidth, h = w * 0.5, dpr = Math.min(devicePixelRatio, 2); c.width = w * dpr; c.height = h * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const u = c.dataset.sock === 'BAD' ? 0 : 1, vw = w / 3 - 4; ['s', 'c', 't'].forEach((pl, i) => mini(x, i * (vw + 6), 0, vw, h, pl, setting(u), setting(1), u ? 2 : 0)); });
-  document.querySelectorAll('#gpics canvas[data-r]').forEach(c => { const w = c.clientWidth, h = w * 1.05, dpr = Math.min(devicePixelRatio, 2); c.width = w * dpr; c.height = h * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const e = c.dataset.r === 'GOOD' ? GOOD : BAD, sh = h * 0.64;
-    side(x, 0, 0, w, sh, +c.dataset.p + 1, e, true, '', c.dataset.r === 'BAD'); front(x, 0, sh + 3, w, h - sh - 3, +c.dataset.p + 1, e, true, c.dataset.r === 'BAD'); });
-}
-const ro3 = new ResizeObserver(pics); ro3.observe($('gpics'));
-$('gpics').addEventListener('click', ev => { const a = ev.target.closest('[data-save]'); if (!a) return; const c = a.closest('figure').querySelector('canvas'); a.href = c.toDataURL('image/png'); a.download = c.dataset.sock ? `socket-${G.id}-${c.dataset.sock === 'BAD' ? 'before' : 'after'}.png` : `gait-${G.id}-${c.dataset.r === 'GOOD' ? 'aligned' : 'misaligned'}-${Math.round(c.dataset.p * 100)}pct.png`; });
 }

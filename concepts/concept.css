@@ -73,3 +73,14 @@ th{color:var(--mut);font-weight:500;width:42%}
 
 #gaitcv{aspect-ratio:1/0.85}
 .gpics canvas{aspect-ratio:1/1.05}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.ft figure{margin:0;border-radius:8px;padding:8px;border:2px solid var(--line)}
+.ft figure.fbad{border-color:var(--red)}.ft figure.fgood{border-color:var(--ok)}
+.ft figcaption{font-weight:800;font-size:17px;margin-bottom:6px}.fbad figcaption{color:var(--red)}.fgood figcaption{color:var(--ok)}
+.ft canvas{display:block;width:100%;border-radius:6px}
+#gvF,#gvT{aspect-ratio:1/1.15}#gaF,#gaT{aspect-ratio:1/0.62}
+.farrow{align-self:center;font-size:40px;font-weight:800;color:var(--mut);text-align:center}
+.farrow.chg{font-size:15px;color:var(--ink);min-width:150px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left}
+.farrow.chg ul{padding-left:18px;margin:6px 0;color:#d9a400}
+.sig{font-size:14px;padding-left:18px;margin:8px 0 0}
+@media(max-width:700px){.ft{grid-template-columns:minmax(0,1fr)}.farrow{transform:rotate(90deg)}.farrow.chg{transform:none}}
