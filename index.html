@@ -103,6 +103,15 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 @media(max-width:980px){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl{grid-column:1/-1}.tool{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sim{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.tabbar .in{display:flex;gap:4px}
+.tabbar button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;cursor:pointer}
+.tabbar button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.wt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wt .ok{color:var(--ok)}.wt .no{color:var(--red);font-weight:700}
+.wfigs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.wfigs figure{margin:0}.wfigs img{width:100%;height:auto;border-radius:6px;display:block}.wfigs figcaption{font-size:12px;color:var(--mut);padding-top:4px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 16px}.card.bad{border-left:4px solid var(--red)}.card.good{border-left:4px solid var(--ok)}
+@media(max-width:800px){.wfigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -112,6 +121,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 <nav class="nav"><a href="#sim">Simulator</a><a href="#problem">Problem</a><a href="#lit">Literature</a><a href="#concepts">Connection concepts</a><a href="#validate">Validation tool</a><a href="#demo">Demo script</a><a href="#sources">Sources</a></nav>
 </div></header>
 
+<div class="tabbar" role="tablist"><div class="in"><button role="tab" data-tab="main" aria-selected="true">Concepts &amp; tools</button><button role="tab" data-tab="walk" aria-selected="false">Walk analysis (real clips)</button></div></div>
 <section class="band" id="sim"><div class="in">
 <div class="sim">
 <div class="fig" id="figS"><svg id="svgS" aria-label="Side view of the prosthesis"></svg><div class="cap">Side view (sagittal), anterior →</div></div>
@@ -257,6 +267,30 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 </ol>
 </div></section>
 
+<section class="band" id="walk" hidden><div class="in">
+<h2>Walk analysis: three real clips, frontal view, left below-knee prosthesis</h2>
+<p class="lede" style="max-width:70ch">Three clips of the same person walking toward a fixed phone camera (WhatsApp, 9 Dec 2026, 478×850, 30 fps). Joints were tracked frame by frame with a markerless pose model (MediaPipe Pose). Midstance on each side was found from the foot that stays still while the other foot passes it. Only the frontal plane can be judged from these clips.</p>
+<div class="scroll"><table class="wt"><thead><tr><th>Clip</th><th>Trunk lean in own stance<br><span class="note">prosthetic / sound side</span></th><th>Lean asymmetry<br><span class="note">target ±2°</span></th><th>Pylon frontal angle, prosthetic midstance<br><span class="note">− = foot lateral of knee · target ±3°</span></th><th>Pelvic obliquity, mean<br><span class="note">length check · target ±2°</span></th><th>Step width<br><span class="note">× hip-joint distance</span></th><th>Single-support time<br><span class="note">prosthetic ÷ sound · target ≥ 0.8</span></th></tr></thead>
+<tbody><tr><td><b>Clip 1</b><br><span class="note">12:23:15</span></td><td class="num">7.5° / 3.1°</td><td class="num no">+4.4°</td><td class="num no">-7.6°</td><td class="num ok">-1.0°</td><td class="num no">1.2×</td><td class="num no">0.49</td></tr><tr><td><b>Clip 2</b><br><span class="note">12:23:16</span></td><td class="num">2.4° / 3.5°</td><td class="num ok">-1.1°</td><td class="num ok">+0.4°</td><td class="num ok">+1.2°</td><td class="num ok">1.1×</td><td class="num no">0.61</td></tr><tr><td><b>Clip 3</b><br><span class="note">12:23:16 (1)</span></td><td class="num">3.8° / 2.1°</td><td class="num ok">+1.7°</td><td class="num ok">-2.3°</td><td class="num ok">-0.7°</td><td class="num ok">1.0×</td><td class="num no">0.44</td></tr></tbody></table></div>
+<div class="wfigs"><figure><img src="docs/walk/clip1-pros-stance.jpg" alt="Clip 1, prosthetic midstance" loading="lazy" width="290" height="520"><figcaption>Clip 1 · prosthetic midstance</figcaption></figure><figure><img src="docs/walk/clip1-sound-stance.jpg" alt="Clip 1, sound-side midstance" loading="lazy" width="290" height="520"><figcaption>Clip 1 · sound-side midstance</figcaption></figure><figure><img src="docs/walk/clip2-pros-stance.jpg" alt="Clip 2, prosthetic midstance" loading="lazy" width="290" height="520"><figcaption>Clip 2 · prosthetic midstance</figcaption></figure><figure><img src="docs/walk/clip2-sound-stance.jpg" alt="Clip 2, sound-side midstance" loading="lazy" width="290" height="520"><figcaption>Clip 2 · sound-side midstance</figcaption></figure><figure><img src="docs/walk/clip3-pros-stance.jpg" alt="Clip 3, prosthetic midstance" loading="lazy" width="290" height="520"><figcaption>Clip 3 · prosthetic midstance</figcaption></figure><figure><img src="docs/walk/clip3-sound-stance.jpg" alt="Clip 3, sound-side midstance" loading="lazy" width="290" height="520"><figcaption>Clip 3 · sound-side midstance</figcaption></figure></div>
+<p class="note">Cyan: trunk line (mid-hip to mid-shoulder) against the vertical. Yellow: hip line. Red: prosthetic shank, grey: sound shank, each with a dashed plumb line from the knee. Stills are cropped below the face, background blurred and the badge pixelated.</p>
+<div class="cols" style="margin-top:20px">
+<div class="card bad"><h3>What the clips show</h3><ul>
+<li><b>Clip 1 is the least aligned.</b> The trunk leans 7.5° over the prosthesis in its stance, against 3.1° over the sound leg. The pylon leans with the foot about 8° lateral of the knee, and the step is the widest of the three. Together this is the typical picture of a <b>foot set too far out (outset)</b>: a wide base, and the body sways over the prosthesis to bring the load line over the foot.</li>
+<li><b>Clip 2 is the best.</b> The lean is symmetrical (2.4° / 3.5°), the pylon is vertical (+0.4°), and the prosthetic single-support time is the longest (0.61 of the sound side).</li>
+<li><b>Clip 3 is in between:</b> a small outset (−2.3°), the lean is slightly more on the prosthetic side, and single support on the prosthesis is the shortest (0.44).</li>
+<li><b>Length looks right in all clips.</b> The mean pelvic obliquity stays within ±1.3°, inside camera-tilt error. In each clip the pelvis tilts down toward the stance side on both legs, which goes with the side-to-side sway rather than a length difference.</li>
+<li><b>Single support on the prosthesis is short in every clip</b> (0.44–0.61 of the sound side). The patient still unloads the prosthesis early. Partly this is confidence and comfort, partly it is alignment.</li>
+</ul></div>
+<div class="card good"><h3>Feedback for fine-tuning</h3><ol>
+<li>Keep the setting of <b>Clip 2</b> as the reference. If Clip 1 was a separate setting, go back from it.</li>
+<li>From a Clip-1-like setting: <b>inset the foot by about 5 mm</b> (M–L slide, concept B/F) or <b>adduct the socket by 1–2°</b>. Then film again: the pylon should be vertical (±3°) in prosthetic midstance and the lean difference should be under 2°.</li>
+<li>To lengthen prosthetic single support, check the <b>sagittal plane</b> next: if the foot is too far anterior or plantarflexed, the patient leaves the prosthesis early. This cannot be seen in frontal clips.</li>
+<li>Next recording: a <b>side view</b> at hip height, phone on a tripod 3–4 m from a 6–8 m walkway, plus the same frontal view. Shorts or rolled-up trousers, with tape marks on the knee centre and the pylon.</li>
+</ol></div>
+</div>
+<p class="note" style="margin-top:14px"><b>Limits.</b> Markerless pose tracking follows clothing, so the knee point sits on the rolled-up jeans and the prosthetic ankle on the shoe, which means joint angles are ±2–3°. The camera is low and the person approaches it, so perspective changes during the clip; for that reason the clips are compared with each other and side with side, rather than read as absolute values. Only 10–23 single-support frames per side were measured. This is an engineering check for the demo, not a clinical assessment: a prosthetist should confirm any change.</p>
+</div></section>
 <section class="band" id="sources"><div class="in">
 <h2>Sources</h2>
 <div class="src">
@@ -549,6 +583,12 @@ $('copy').addEventListener('click',()=>{const t=['Source\tView\tSocket\tPylon\tL
 const ro2=new ResizeObserver(()=>fit()); ro2.observe(stage);
 update(); renderSample();
 }
+</script>
+<script>
+(()=>{const B=document.querySelectorAll('.tabbar [data-tab]'),S=[...document.querySelectorAll('section.band')],nav=document.querySelector('header .nav');
+function show(t){S.forEach(x=>x.hidden=(t==='walk')!==(x.id==='walk'));B.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));nav.hidden=t==='walk';}
+B.forEach(b=>b.onclick=()=>{history.replaceState(null,'',b.dataset.tab==='walk'?'#walk':location.pathname);show(b.dataset.tab);window.scrollTo(0,document.querySelector('.tabbar').offsetTop);});
+addEventListener('hashchange',()=>show(location.hash==='#walk'?'walk':'main'));show(location.hash==='#walk'?'walk':'main');})();
 </script>
 </body>
 </html>
