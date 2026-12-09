@@ -290,7 +290,7 @@ ol.steps li{margin-bottom:8px;max-width:75ch}
 .wall figure{margin:0;position:relative;overflow:hidden}.wall figure.w{grid-column:span 2}
 .wall img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.wall figure:hover img{transform:scale(1.05)}
 .wall figcaption{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000}
-.wall-msg{order:-1;flex:none;background:#0a0e12;color:#fff;padding:clamp(14px,1.8vw,26px) clamp(18px,2.6vw,38px);text-align:center}.hs-wall{gap:0;height:min(46vw,640px)}.hs-wall .wall{position:relative;inset:auto;flex:1;min-height:0}
+.wall-msg{order:-1;flex:none;background:#0a0e12;color:#fff;padding:clamp(14px,1.8vw,26px) clamp(18px,2.6vw,38px);text-align:center}.hs-wall{gap:0}.hs-wall .wall{grid-template-rows:none}.wall figure{aspect-ratio:10/13}.wall figure.w{aspect-ratio:20/13}.wall img[src*="lattice"]{object-position:center 25%}.wall img[src*="hero-walk"]{object-position:60% center}body.presenting .hs-wall .wall{grid-template-rows:repeat(3,minmax(0,1fr))}body.presenting .wall figure{aspect-ratio:auto}.hs-wall .wall{position:relative;inset:auto;flex:1;min-height:0}
 .wall-msg .sl-h{color:#fff;max-width:none}.wall-msg .sl-num{color:#7fb2ff}
 @media(max-width:900px){.hs-wall{min-height:90vh;height:auto}.wall{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:22vh;position:relative;inset:auto}.wall figure.w{grid-column:span 2}.wall-msg{position:static}}
 body.presenting .hs-wall{padding:0;height:100vh}
