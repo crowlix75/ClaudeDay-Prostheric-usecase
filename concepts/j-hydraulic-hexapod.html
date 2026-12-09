@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J · Hydraulic-lock hexapod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html" aria-current=page>J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">6-DOF parallel mechanisms</p>
+<h1>J · Hydraulic-lock hexapod</h1>
+<p class="lede">Six linked cylinders float freely; closing one valve locks all of them.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Hydraulic-lock hexapod"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button><label class="pv">Virtual pivot <select id="pivot"><option value="mpt">Socket MPT point</option><option value="coupling" selected>Coupling centre</option></select></label></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><figure><a href="https://commons.wikimedia.org/wiki/File:Innsbruck-Hansa_Flex-model_hydraulic_cylinder-01ASD.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Innsbruck-Hansa_Flex-model_hydraulic_cylinder-01ASD.jpg/960px-Innsbruck-Hansa_Flex-model_hydraulic_cylinder-01ASD.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Hydraulic cylinder cut model: piston, rod and seals" loading="lazy"></a><figcaption>Hydraulic cylinder cut model: piston, rod and seals<span>Photo: Asurnipal, CC BY-SA 4.0, Wikimedia Commons</span></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>Six passive hydraulic cylinders replace the turnbuckles, all connected to one manifold.</li><li>With the valve open, the socket floats and the prosthetist places it freely by hand.</li><li>Closing the valve traps the oil: all six struts lock in one action.</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>6</td></tr><tr><th>Lock</th><td>One valve</td></tr><tr><th>Pivot</th><td>Free hand placement</td></tr><tr><th>Read-out</th><td>Optional position sensors per cylinder</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Truly free placement, one-action lock</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Leaks and compliance under load</li><li>Weight; needs pressure sensors to record</li></ul></div>
+<div><h3>Build for the demo</h3><p>Small passive gas or hydraulic dampers with a lock valve (as in adjustable furniture) for a proof of concept.</p><h3>Validate with photos / video</h3><p>Lock, load with body weight, check angle drift in photos over 10 minutes.</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="i-motorised-hexapod.html">← I · Motorised hexapod alignment robot</a><a href="d-set-and-cure.html">D · Set-and-cure coupling →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Innsbruck-Hansa_Flex-model_hydraulic_cylinder-01ASD.jpg">Innsbruck-Hansa Flex-model hydraulic cylinder-01ASD.jpg</a> by Asurnipal, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li></ul></div></footer>
+<script>window.CONCEPT={"id": "J", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20], ["h", -10, 10]], "lock": ["Close valve", "Open valve"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": true};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

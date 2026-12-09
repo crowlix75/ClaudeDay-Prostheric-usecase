@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Pyramid + sliding adapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html" aria-current=page>A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">Serial joints</p>
+<h1>A · Pyramid + sliding adapter</h1>
+<p class="lede">Today&#x27;s standard: tilt at the pyramid with four set screws, shift with a slide in 2 mm steps.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Pyramid + sliding adapter"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><figure><a href="https://commons.wikimedia.org/wiki/File:US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg/960px-US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Carbon prosthetic feet with titanium pyramid adapters on top (US Navy prosthetics lab)" loading="lazy"></a><figcaption>Carbon prosthetic feet with titanium pyramid adapters on top (US Navy prosthetics lab)<span>Photo: U.S. Navy photo by Mass Communication Specialist 1st Class Anastasia Puscian, Public domain, Wikimedia Commons</span></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Ankle-foot_prosthesis.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ankle-foot_prosthesis.jpg/960px-Ankle-foot_prosthesis.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Prosthetic foot with its pyramid adapter" loading="lazy"></a><figcaption>Prosthetic foot with its pyramid adapter<span>Photo: Axiles Bionics, CC BY-SA 2.0, Wikimedia Commons</span></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Prosthetic_foot.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Prosthetic_foot.jpg/960px-Prosthetic_foot.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Pylon and adapter in use" loading="lazy"></a><figcaption>Pylon and adapter in use<span>Photo: Axiles Bionics, CC BY-SA 2.0, Wikimedia Commons</span></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>The socket carries a male pyramid; a receiver with four set screws holds it.</li><li>Tilting means loosening one screw and tightening the opposite one, in small steps.</li><li>A sliding adapter between two receivers shifts the foot under the socket.</li><li>Because the tilt happens at the pyramid, every angle change also moves the foot relative to the socket&#x27;s load line, so a second adapter has to compensate.</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>2 tilts, 2 shifts, rotation (in separate parts)</td></tr><tr><th>Typical range</th><td>about ±15° tilt, slide about ±10–20 mm</td></tr><tr><th>Lock</th><td>4 set screws per pyramid + slide clamp</td></tr><tr><th>Pivot</th><td>Pyramid centre</td></tr><tr><th>Read-out</th><td>None, positions are not recorded</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Industry standard, cheap, light, proven to ISO 10328</li><li>Every prosthetist knows it</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Angle and translation are coupled</li><li>Stepwise and screw-by-screw, start always at catalogue position</li><li>Final alignment is not measured or stored</li></ul></div>
+<div><h3>Build for the demo</h3><p>Buy one pyramid adapter, one receiver and one sliding adapter as the baseline for comparison measurements.</p><h3>Validate with photos / video</h3><p>Photograph start position and final position; count iterations and time needed to reach the target zone.</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="e-sensors.html">← E · Sensors on B or C</a><a href="b-ball-lock-slide.html">B · Ball-lock + X–Y cross-slide →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:US_Navy_101112-N-7214P-006_A_variety_of_custom_carbon_technology_prosthetic_feet_are_made_in_the_prosthetic_laboratory_at_Naval_Medical_Center_San.jpg">US Navy 101112-N-7214P-006 A variety of custom carbon technology prosthetic feet are made in the prosthetic laboratory at Naval Medical Center San.jpg</a> by U.S. Navy photo by Mass Communication Specialist 1st Class Anastasia Puscian, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Ankle-foot_prosthesis.jpg">Ankle-foot prosthesis.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Prosthetic_foot.jpg">Prosthetic foot.jpg</a> by Axiles Bionics, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li></ul></div></footer>
+<script>window.CONCEPT={"id": "A", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Tighten set screws", "Loosen set screws"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

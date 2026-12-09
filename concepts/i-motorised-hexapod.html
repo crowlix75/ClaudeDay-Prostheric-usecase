@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I · Motorised hexapod alignment robot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html" aria-current=page>I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">6-DOF parallel mechanisms</p>
+<h1>I · Motorised hexapod alignment robot</h1>
+<p class="lede">Clinic-only: the alignment changes while the patient walks, guided by a load cell.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Motorised hexapod alignment robot"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button><label class="pv">Virtual pivot <select id="pivot"><option value="mpt" selected>Socket MPT point</option><option value="coupling">Coupling centre</option></select></label><button id="auto">Walk cycle</button></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><figure><a href="https://commons.wikimedia.org/wiki/File:Micro_Hexapod.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Micro_Hexapod.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Motorised micro hexapod (size shown next to a mug)" loading="lazy"></a><figcaption>Motorised micro hexapod (size shown next to a mug)<span>Photo: Mdankowych, CC BY-SA 3.0, Wikimedia Commons</span></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Positioning_goniometer_stage.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Positioning_goniometer_stage.jpg/960px-Positioning_goniometer_stage.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Motor-driven positioning stage" loading="lazy"></a><figcaption>Motor-driven positioning stage<span>Photo: Rsteves00, Attribution, Wikimedia Commons</span></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>Each strut is driven by a small motor; a load cell under the socket measures socket reaction moments.</li><li>While the patient walks on a treadmill, the controller searches the alignment that minimises moments or asymmetry.</li><li>The final pose is read out as strut lengths and copied to a passive coupling (B, M).</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>6</td></tr><tr><th>Pivot</th><td>Any</td></tr><tr><th>Lock</th><td>Motor brakes</td></tr><tr><th>Sensing</th><td>Load cell + IMU</td></tr><tr><th>Use</th><td>Clinic / research, not worn home</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Objective dynamic alignment, no trial and error</li><li>Records the whole search</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Heavy, needs power and safety concept</li><li>Regulatory effort (active device)</li></ul></div>
+<div><h3>Build for the demo</h3><p>Research project; for the demo, use the &quot;Walk cycle&quot; button to show the concept.</p><h3>Validate with photos / video</h3><p>Compare moments at the start and optimised alignment from the load-cell log.</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="h-tripod-3rps.html">← H · Tripod (3-RPS) + X–Y slide</a><a href="j-hydraulic-hexapod.html">J · Hydraulic-lock hexapod →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Micro_Hexapod.jpg">Micro Hexapod.jpg</a> by Mdankowych, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Positioning_goniometer_stage.jpg">Positioning goniometer stage.jpg</a> by Rsteves00, Attribution</li></ul></div></footer>
+<script>window.CONCEPT={"id": "I", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20], ["h", -10, 10]], "lock": ["Brakes on", "Brakes off"], "start": {"fx": 5}, "pivot": "mpt", "stroke": 12, "lockFreezes": false};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

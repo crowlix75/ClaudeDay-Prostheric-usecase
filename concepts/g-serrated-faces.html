@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G · Serrated (Hirth) faces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html" aria-current=page>G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">Serial joints</p>
+<h1>G · Serrated (Hirth) faces</h1>
+<p class="lede">Form-fit teeth give indexed steps: very stiff, and the tooth count is the record.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Serrated (Hirth) faces"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><figure><a href="https://commons.wikimedia.org/wiki/File:Hirth_Verzahnungsringe.JPG"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Hirth_Verzahnungsringe.JPG/960px-Hirth_Verzahnungsringe.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Hirth indexing rings: serrated faces locate by form fit" loading="lazy"></a><figcaption>Hirth indexing rings: serrated faces locate by form fit<span>Photo: Pfedelbacher, Copyrighted free use, Wikimedia Commons</span></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Hirth_joint.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hirth_joint.jpg/960px-Hirth_joint.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Hirth joint on a bicycle crank: high torque in a small diameter" loading="lazy"></a><figcaption>Hirth joint on a bicycle crank: high torque in a small diameter<span>Photo: AndrewDressel (talk), CC BY-SA 3.0, Wikimedia Commons</span></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>A Hirth ring pair sets rotation in fixed steps (36 teeth shown; a fine ring has 360).</li><li>Two serrated rockers stacked at 90° set sagittal and coronal tilt in 1° steps.</li><li>One central bolt clamps the stack; the teeth carry the load by form fit, not friction.</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>2 tilts + rotation, indexed</td></tr><tr><th>Step size</th><td>1° tilt, 1–10° rotation</td></tr><tr><th>Lock</th><td>Form fit, one bolt</td></tr><tr><th>Pivot</th><td>Rocker centres</td></tr><tr><th>Read-out</th><td>Count teeth: perfectly repeatable</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Very stiff, cannot slip</li><li>Positions are repeatable and documentable</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Discrete steps, no shift</li><li>Rocker pivot again couples angle and load line</li></ul></div>
+<div><h3>Build for the demo</h3><p>Hirth rings exist as machine-tool indexing rings; rockers can be milled or printed for the demo.</p><h3>Validate with photos / video</h3><p>Re-assemble at the same tooth count and verify the same photo measurement (repeatability).</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="f-goniometer-cradle.html">← F · Goniometer cradle + X–Y + turntable</a><a href="c-manual-hexapod.html">C · Manual hexapod (Stewart / Taylor-frame style) →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Hirth_Verzahnungsringe.JPG">Hirth Verzahnungsringe.JPG</a> by Pfedelbacher, Copyrighted free use</li><li><a href="https://commons.wikimedia.org/wiki/File:Hirth_joint.jpg">Hirth joint.jpg</a> by AndrewDressel (talk), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li></ul></div></footer>
+<script>window.CONCEPT={"id": "G", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["rot", -20, 20]], "lock": ["Tighten bolt", "Loosen bolt"], "start": {}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

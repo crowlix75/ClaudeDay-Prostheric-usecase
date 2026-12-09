@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D · Set-and-cure coupling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html">F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html" aria-current=page>D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">Lock-anywhere couplings</p>
+<h1>D · Set-and-cure coupling</h1>
+<p class="lede">Align in a jig, then let resin fix the geometry for good.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Set-and-cure coupling"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><p class="note">No freely licensed photo found; the 3D model shows the part.</p></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>Socket and pylon are held in an alignment jig in the found pose.</li><li>A mould around the gap is filled with fibre-reinforced resin.</li><li>After curing, the block is the connection: no adjuster left on the leg.</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>Any, set in the jig</td></tr><tr><th>Lock</th><td>Curing</td></tr><tr><th>Re-adjust</th><td>No (cut and recast)</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Lightest and slimmest result</li><li>No parts can slip later</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Not adjustable</li><li>Needs a jig and curing time</li></ul></div>
+<div><h3>Build for the demo</h3><p>Hexapod or concept B as the jig, then cast; standard O&amp;P lamination resin.</p><h3>Validate with photos / video</h3><p>Photo of the jig pose vs. the cured leg: difference under 1°.</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="j-hydraulic-hexapod.html">← J · Hydraulic-lock hexapod</a><a href="k-phase-change-lock.html">K · Phase-change lock (low-melting alloy) →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p></div></footer>
+<script>window.CONCEPT={"id": "D", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Cure resin", "Undo (new block)"], "start": {"fx": 5}, "pivot": "coupling", "stroke": 12, "lockFreezes": true};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

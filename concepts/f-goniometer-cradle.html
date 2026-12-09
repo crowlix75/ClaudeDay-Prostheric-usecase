@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F · Goniometer cradle + X–Y + turntable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header class="band top"><div class="in">
+<nav class="crumbs"><a href="../index.html#concepts">← All concepts</a><span class="ids"><a href="a-pyramid-slide.html">A</a><a href="b-ball-lock-slide.html">B</a><a href="f-goniometer-cradle.html" aria-current=page>F</a><a href="g-serrated-faces.html">G</a><a href="c-manual-hexapod.html">C</a><a href="h-tripod-3rps.html">H</a><a href="i-motorised-hexapod.html">I</a><a href="j-hydraulic-hexapod.html">J</a><a href="d-set-and-cure.html">D</a><a href="k-phase-change-lock.html">K</a><a href="l-jamming-lock.html">L</a><a href="m-printed-adapter.html">M</a><a href="e-sensors.html">E</a></span></nav>
+<p class="fam">Serial joints</p>
+<h1>F · Goniometer cradle + X–Y + turntable</h1>
+<p class="lede">Two arc rails centred on the socket&#x27;s MPT point: tilting moves nothing else.</p>
+</div></header>
+<section class="band"><div class="in hero">
+<div class="viewwrap"><div id="view" aria-label="3D model of Goniometer cradle + X–Y + turntable"></div><p class="hint">Drag to orbit, scroll to zoom. Hover a part name to highlight it.</p><p id="status" class="status"></p><p id="struts" class="struts"></p></div>
+<div class="side">
+<div id="ctl"></div>
+<div class="btns"><button id="lock" class="pri"></button><button id="reset">Reset</button></div>
+<h3>Parts</h3><ul id="parts" class="parts"></ul>
+</div>
+</div></section>
+<section class="band alt"><div class="in">
+<h2>Real parts</h2>
+<div class="photos"><figure><a href="https://commons.wikimedia.org/wiki/File:Positioning_goniometer_stage.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Positioning_goniometer_stage.jpg/960px-Positioning_goniometer_stage.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Precision positioning stage with scale and drive: the building block of goniometer cradles" loading="lazy"></a><figcaption>Precision positioning stage with scale and drive: the building block of goniometer cradles<span>Photo: Rsteves00, Attribution, Wikimedia Commons</span></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="in cols">
+<div><h2>How it works</h2><ol><li>Two stacked arc rails (coronal, then sagittal) have their common centre at the socket&#x27;s MPT reference point.</li><li>Moving a carriage along an arc tilts the socket about that remote centre, so the load line does not move.</li><li>A turntable sets rotation and two slides set the offsets.</li><li>Every axis has its own scale and clamp: fully decoupled, readable alignment.</li></ol></div>
+<div><h2>Key data</h2><table><tr><th>Degrees of freedom</th><td>2 tilts, 2 shifts, rotation</td></tr><tr><th>Pivot</th><td>Remote centre at the MPT point</td></tr><tr><th>Lock</th><td>One clamp per axis</td></tr><tr><th>Build height</th><td>High (arc rails)</td></tr><tr><th>Read-out</th><td>Scales on every axis</td></tr></table></div>
+</div></section>
+<section class="band alt"><div class="in cols3">
+<div><h3>Strengths</h3><ul><li>Perfectly decoupled: each knob does one thing</li><li>Ideal teaching and research tool</li></ul></div>
+<div><h3>Weaknesses</h3><ul><li>Bulky and heavy, not for daily wear</li><li>Five clamps to set</li></ul></div>
+<div><h3>Build for the demo</h3><p>Clinic jig only. Could be built from two goniometer stages (optics catalogue) with a long radius.</p><h3>Validate with photos / video</h3><p>Tilt by 5° in the jig and check in the side photo that the load-line position on the foot stays constant.</p></div>
+</div></section>
+<footer class="band"><div class="in foot">
+<a href="b-ball-lock-slide.html">← B · Ball-lock + X–Y cross-slide</a><a href="g-serrated-faces.html">G · Serrated (Hirth) faces →</a>
+</div><div class="in"><p class="note">3D model is a schematic built from primitives, not a design. Proportions approximate.</p><h3>Image credits</h3><ul class=credits><li><a href="https://commons.wikimedia.org/wiki/File:Positioning_goniometer_stage.jpg">Positioning goniometer stage.jpg</a> by Rsteves00, Attribution</li></ul></div></footer>
+<script>window.CONCEPT={"id": "F", "sliders": [["fx", -15, 15], ["ab", -10, 10], ["ap", -15, 15], ["ml", -10, 10], ["rot", -20, 20]], "lock": ["Clamp all axes", "Release axes"], "start": {}, "pivot": "coupling", "stroke": 12, "lockFreezes": false};</script>
+<script type="module" src="viewer.js"></script>
+</body></html>
